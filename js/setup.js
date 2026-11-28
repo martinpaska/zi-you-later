@@ -79,7 +79,7 @@ function open(html){keyHandler=null;clearInterval(TIMER);stopAudio();
   const was=M().hidden?[]:[...M().querySelectorAll('.progress span')],from=was.map(e=>e.style.width),same=!!html.match(/class="card[^"]*" id="card"/)&&!!M().querySelector('#card');
   $('home').hidden=true;$('welcome').hidden=true;$('aboutpage').hidden=true;M().hidden=false;M().innerHTML=html;window.scrollTo(0,0);nudgeEnd();lessonRoundEnd();roundDone();
   if(!MOTION)return;
-  M().classList.remove('anim');void M().offsetWidth;if(!same)M().classList.add('anim');
+  M().classList.toggle('anim',!same);   // new children start their entrance animation by themselves, no forced reflow
   [...M().querySelectorAll('.progress span')].forEach((pb,k)=>{if(from[k]==null)return;const to=pb.style.width;pb.style.transition='none';pb.style.width=from[k];void pb.offsetWidth;pb.style.transition='';pb.style.width=to});
   const sc=M().querySelector('.score');if(sc){const m=sc.textContent.match(/^(\d+)(.*)$/);if(m){const n=+m[1],rest=m[2],t0=performance.now();
     const tick=t=>{const k=Math.min(1,(t-t0)/700);sc.textContent=Math.round(n*(1-Math.pow(1-k,3)))+rest;if(k<1&&sc.isConnected)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
