@@ -543,7 +543,7 @@ footer{border-top:1px solid var(--line);padding-top:14px}
 #welcome.anim>*{animation:rise .38s cubic-bezier(.2,.8,.3,1) backwards}
 
 /* ---- Forbidden City: rice paper, cinnabar and ink ---- */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 0%,transparent 55%,rgb(62 54 54/.08)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .21 0 0 0 0 .21 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E"),var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg)}
 h1{letter-spacing:.01em}
 .eyebrow{color:var(--accent-fg,var(--accent))}
 .section>h2::before,.section>.row>h2::before{content:"";flex:none;align-self:center;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}
@@ -1244,7 +1244,7 @@ details.gegd>.geg{padding-bottom:12px}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .ia1{--a1:url(../art/ink1.webp?v=2)}.ia2{--a1:url(../art/ink2.webp?v=2)}.ia3{--a1:url(../art/ink3.webp?v=2)}.ia4{--a1:url(../art/ink4.webp?v=2)}.ia5{--a1:url(../art/ink5.webp?v=2)}.ia6{--a1:url(../art/ink6.webp?v=2)}.ia7{--a1:url(../art/ink7.webp?v=2)}.ia8{--a1:url(../art/ink8.webp?v=2)}.ia9{--a1:url(../art/ink9.webp?v=2)}.ia10{--a1:url(../art/ink10.webp?v=2)}.ia11{--a1:url(../art/ink11.webp?v=2)}.ia12{--a1:url(../art/ink12.webp?v=2)}.ia13{--a1:url(../art/ink13.webp?v=2)}.ia14{--a1:url(../art/ink14.webp?v=2)}.ia15{--a1:url(../art/ink15.webp?v=2)}.ia16{--a1:url(../art/ink16.webp?v=2)}.ia17{--a1:url(../art/ink17.webp?v=2)}.ia18{--a1:url(../art/ink18.webp?v=2)}.ia19{--a1:url(../art/ink19.webp?v=2)}.ia20{--a1:url(../art/ink20.webp?v=2)}.ia21{--a1:url(../art/ink21.webp?v=2)}.ia22{--a1:url(../art/ink22.webp?v=2)}.ib1{--a2:url(../art/ink1.webp?v=2)}.ib2{--a2:url(../art/ink2.webp?v=2)}.ib3{--a2:url(../art/ink3.webp?v=2)}.ib4{--a2:url(../art/ink4.webp?v=2)}.ib5{--a2:url(../art/ink5.webp?v=2)}.ib6{--a2:url(../art/ink6.webp?v=2)}.ib7{--a2:url(../art/ink7.webp?v=2)}.ib8{--a2:url(../art/ink8.webp?v=2)}.ib9{--a2:url(../art/ink9.webp?v=2)}.ib10{--a2:url(../art/ink10.webp?v=2)}.ib11{--a2:url(../art/ink11.webp?v=2)}.ib12{--a2:url(../art/ink12.webp?v=2)}.ib13{--a2:url(../art/ink13.webp?v=2)}.ib14{--a2:url(../art/ink14.webp?v=2)}.ib15{--a2:url(../art/ink15.webp?v=2)}.ib16{--a2:url(../art/ink16.webp?v=2)}.ib17{--a2:url(../art/ink17.webp?v=2)}.ib18{--a2:url(../art/ink18.webp?v=2)}.ib19{--a2:url(../art/ink19.webp?v=2)}.ib20{--a2:url(../art/ink20.webp?v=2)}.ib21{--a2:url(../art/ink21.webp?v=2)}.ib22{--a2:url(../art/ink22.webp?v=2)}
 :root[data-theme="dark"] .umap::before{filter:invert(1) sepia(.15) brightness(.85);mix-blend-mode:screen;opacity:.35}
-.unodes{position:relative;z-index:1}
+.unodes{position:relative;z-index:1;content-visibility:auto}
 .ulink{position:absolute;left:50%;top:0;overflow:visible;pointer-events:none}
 .ulink path{fill:none;stroke-linecap:round}.ulink .todo{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:1 9;opacity:.4}.ulink .ink{stroke:var(--accent);stroke-width:6}
 .urow{position:relative;height:118px;width:max-content;margin:0 auto;display:flex;flex-direction:column;align-items:center;transform:translateX(var(--x,0))}
@@ -1262,7 +1262,7 @@ details.gegd>.geg{padding-bottom:12px}
 .ustart{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%) rotate(calc(var(--r,0deg) * -1));white-space:nowrap;background:#000;color:#fff;font:800 .74rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:8px}
 .ustart::after{content:"";position:absolute;right:100%;top:50%;margin-top:-5px;border:5px solid transparent;border-right-color:#000}
 @media (prefers-reduced-motion:no-preference){.unode.cur .ustart{animation:ubob 1.6s ease-in-out infinite}}
-@keyframes ubob{50%{margin-left:4px}}
+@keyframes ubob{50%{translate:4px 0}}
 .uname{margin-top:20px;font:700 .72rem var(--f-display);color:var(--muted);white-space:nowrap;background:var(--paper);padding:0 4px;border-radius:4px}
 .unode.cur+.uname{color:var(--accent-fg,var(--accent))}
 .ulesson.locked .ulh{opacity:.75}
