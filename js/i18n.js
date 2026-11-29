@@ -184,7 +184,7 @@ CS_P.push(
 Object.assign(CS,{"Privacy":"Soukromí","Report a problem":"Nahlásit chybu","Report a problem on this screen":"Nahlásit chybu na téhle obrazovce",
  "What is stored and who can see it:":"Co se ukládá a kdo to vidí:","Home":"Domů",
  "Add it to your Home Screen":"Přidej si ji na plochu",
- "Stamped!":"Orazítkováno!","Stamped · level 3 of 3":"Orazítkováno · úroveň 3 ze 3","Play it at all three levels to get its stamp.":"Zahraj ho na všech třech úrovních a dostaneš razítko.",
+ "‹ Back to":"‹ Zpět na", "Stamped!":"Orazítkováno!","Stamped · level 3 of 3":"Orazítkováno · úroveň 3 ze 3","Play it at all three levels to get its stamp.":"Zahraj ho na všech třech úrovních a dostaneš razítko.",
  "Install the app":"Nainstaluj si aplikaci","Install":"Nainstalovat","Add to Home Screen":"Přidat na plochu","The app is on your Home Screen ✓":"Aplikace je na ploše ✓",
  "It gets its own icon and opens full screen, like any other app. Reminders also come more reliably.":"Dostane vlastní ikonu a otevře se přes celou obrazovku jako každá jiná aplikace. Připomínky pak chodí spolehlivěji.",
  "Install the app: it gets its own icon, opens full screen and reminders come more reliably.":"Nainstaluj si aplikaci: dostane vlastní ikonu, otevře se přes celou obrazovku a připomínky chodí spolehlivěji.",

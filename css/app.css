@@ -1319,3 +1319,5 @@ body.nopy :is(.ucard,.udone,.usheet) .rb small{visibility:hidden}
 .uhome{flex:none;width:40px;height:40px;margin:-2px 0 -2px -4px;border-radius:11px;display:grid;place-items:center;color:var(--ink);background:var(--sunk);border:0}
 .uhome svg{width:22px;height:22px}
 .uhome:active{transform:scale(.94)}
+.ifback{align-self:flex-start;padding:2px 0;font-size:.95rem}.ifback .han{font-size:1.1rem}
+.relw{cursor:pointer}

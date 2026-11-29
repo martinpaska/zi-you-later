@@ -21,4 +21,20 @@ module.exports=[
   const a=await open(t,{pack:'hsk1'});
   try{await a.page.evaluate(()=>{for(const x of ALLITEMS.filter(x=>x.s==='吃'))toggleStar(x);goHome();store.set('ic-vlesson','star');vocab()});
     const z=await rows(a);assert.equal(z.filter(x=>x==='吃').length,1,'吃 in the ★ list: '+z);assert.deepEqual(a.errors,[])}finally{await a.close()}
+}],
+['details: a word under "Words with this character" opens in the same sheet, and ‹ goes back to the character',async t=>{
+  const a=await open(t,{pack:'cin1',lang:'cs'});
+  try{const p=a.page;
+    await p.evaluate(()=>{const x=CH.find(c=>c.s==='机');infoSheet([x],0)});await p.waitForSelector('.wsheet .relw');
+    const first=await p.$eval('.wsheet .relw .han',e=>e.textContent);
+    await p.click('.wsheet .relw');
+    assert.equal(await p.$$eval('.wsheet',e=>e.length),1,'still one sheet');
+    assert.equal(await p.$eval('.wsheet .infop>.han',e=>e.textContent),first,'the sheet shows the word');
+    assert.match(await a.text('.wsheet #ifb'),/‹ Zpět na 机/);
+    await p.click('.wsheet #ifb');assert.equal(await p.$eval('.wsheet .infop>.han',e=>e.textContent),'机','back to the character');
+    assert.equal(await p.$('.wsheet #ifb'),null);
+    // outside a details sheet (Learn), the word opens its own sheet
+    await p.keyboard.press('Escape');await p.evaluate(()=>{const d=document.createElement('div');d.id='tmp';d.innerHTML=relatedHtml(CH.find(c=>c.s==='机'));M().hidden=false;M().appendChild(d)});
+    await p.click('#tmp .relw');await p.waitForSelector('.wsheet .infop');assert.equal(await p.$eval('.wsheet .infop>.han',e=>e.textContent),first);
+    assert.deepEqual(a.errors,[])}finally{await a.close()}
 }]];
