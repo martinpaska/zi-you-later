@@ -18,7 +18,7 @@ function vPy(p){const syl=(p.replace(/\([^)]*\)/g,'').toLowerCase().normalize('N
 const VIDX=new Map();const vIdx=x=>{if(!VIDX.has(x.k)){const a=vPy(x.p),b=vPy(x.p.replace(/[()]/g,''));VIDX.set(x.k,{b:[a.b,b.b],n:[a.n,b.n],en:x.en.toLowerCase()})}return VIDX.get(x.k)};
 function vSearch(q){
   q=q.trim().normalize('NFC');if(!q)return [];
-  const all=vUniq([...CH,...WD]),han=[...q].filter(isHan).join(''),out=[];
+  const all=vUniq([...CH,...WD,...WX]),han=[...q].filter(isHan).join(''),out=[];
   if(han){for(const x of all){const z=[x.s,x.t].map(s=>s.replace(/[()…]/g,''));const sc=z.includes(han)?0:z.some(s=>s.startsWith(han))?1:z.some(s=>s.includes(han))?2:-1;if(sc>=0)out.push([sc,x])}}
   else{
     const lo=q.toLowerCase().replace(/u:/g,'ü').replace(/([lnjqxy])v/g,'$1ü').replace(/^v/,'ü'),tones=/[1-5]/.test(lo)||/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(lo);
@@ -40,8 +40,8 @@ function vWordsWith(x,upto){const c=[x.s,x.t];return vUniq(WD.filter(w=>ORD(w.l)
 function vocab(){
   const ls=LESSONS.filter(l=>CH.some(x=>x.l===l)||WD.some(x=>x.l===l));let l=store.get('ic-vlesson','1');if(l!=='star'&&!ls.includes(l))l=ls[0];
   let hp=store.get('ic-vhp',false),he=store.get('ic-vhe',false),q='';
-  const favs=()=>vUniq([...WD,...CH].filter(starred)).sort(vAlpha);
-  const row=(x,j,tag,with_)=>`<li class="vrow m${mastery(x)}${with_&&with_.length?' vch':''}" data-i="${j}"><span class="vz han">${hzHtml(x)}</span><span class="vp">${pyHtml(x.p)}${x.pos?` <small>${esc(x.pos)}</small>`:''}</span><span class="ve">${esc(x.en)}${tag?` <small class="vl">· ${tag}</small>`:''}</span>${with_&&with_.length?`<span class="vw" data-nosay><small>in words:</small> ${with_.map(w=>`<button class="vwb han" data-vw="${esc(w.k)}" lang="zh-Hans">${esc(hz(w))}</button>`).join('')}</span>`:''}<button class="vstar" data-st="${j}" aria-pressed="${starred(x)}" aria-label="Star">★</button><button class="mini" data-say="${j}" aria-label="Play">${PLAY}</button></li>`;
+  const favs=()=>vUniq([...WD,...WX,...CH].filter(starred)).sort(vAlpha);
+  const row=(x,j,tag,with_)=>`<li class="vrow m${mastery(x)}${with_&&with_.length?' vch':''}" data-i="${j}"><span class="vz han">${hzHtml(x)}</span><span class="vp">${pyHtml(x.p)}${x.pos?` <small>${esc(x.pos)}</small>`:''}</span><span class="ve">${esc(x.en)}${extraTag(x)}${tag?` <small class="vl">· ${tag}</small>`:''}</span>${with_&&with_.length?`<span class="vw" data-nosay><small>in words:</small> ${with_.map(w=>`<button class="vwb han" data-vw="${esc(w.k)}" lang="zh-Hans">${esc(hz(w))}</button>`).join('')}</span>`:''}<button class="vstar" data-st="${j}" aria-pressed="${starred(x)}" aria-label="Star">★</button><button class="mini" data-say="${j}" aria-label="Play">${PLAY}</button></li>`;
   const kindTag=x=>`${x.kind==='c'?'Character':'Word'} · ${x.l==='I'?'Intro':'L'+x.l}`;
   let list=[],shown=new Set();
   function body(){
@@ -54,8 +54,8 @@ function vocab(){
         ${list.length?`<div class="vprac"><span class="hint">Practise only these:</span><div class="vpbtns">${[['cards','Flashcards'],['learn','Learn'],['write','Writing'],['match','Match']].map(([m,n])=>`<button class="btn ghost" data-pm="${m}">${n}</button>`).join('')}</div></div>`
           :`<div class="card vempty"><span class="vbig">★</span><p>Nothing starred yet. Tap ★ next to a word in any lesson and it is saved here, ready to practise.</p></div>`}
         <ol class="vlist" id="vl">${list.map((x,j)=>row(x,j,kindTag(x))).join('')}</ol>`}
-    else{const cs=vUniq(CH.filter(x=>x.l===l)),ws=vUniq(WD.filter(x=>x.l===l));list=vOnce([...cs,...ws]).sort(vAlpha);
-      h=`<p class="vtitle"><b>${LNAME(l)}</b> · ${LTITLE[l]} <span class="han">${LZH[l]}</span> · ${cs.length} characters${ws.length?` · ${ws.length} words`:''}</p>
+    else{const cs=vUniq(CH.filter(x=>x.l===l)),ws=vUniq(WD.filter(x=>x.l===l)),xs=vUniq(WX.filter(x=>x.l===l));list=vOnce([...cs,...ws,...xs]).sort(vAlpha);
+      h=`<p class="vtitle"><b>${LNAME(l)}</b> · ${LTITLE[l]} <span class="han">${LZH[l]}</span> · ${cs.length} characters${ws.length?` · ${ws.length} words`:''}${xs.length?`<span> · ${xs.length} extra</span>`:''}</p>
         <p class="hint vsh">Characters and words together, in pinyin order. Under a character: the words of this and earlier lessons that use it.</p>
         <ol class="vlist" id="vl">${list.map((x,j)=>row(x,j,'',x.kind==='c'||[...x.s].filter(isHan).length===1?vWordsWith(x,l):null)).join('')}</ol>`}
     $('vbody').innerHTML=h;$('vbody').className=(hp?'hp ':'')+(he?'he':'');

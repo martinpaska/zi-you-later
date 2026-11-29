@@ -1,6 +1,6 @@
 /* ---------- Progress ---------- */
 function progress(){
-  const st=ALLITEMS.filter(starred);
+  const st=[...ALLITEMS,...WX].filter(starred);
   const rowsFor=src=>LESSONS.map(l=>{const a=[...new Map(src.filter(x=>x.l===l).map(x=>[x.k,x])).values()];if(!a.length)return '';const m2=a.filter(x=>mastery(x)===2).length,m1=a.filter(x=>mastery(x)===1).length;
       return `<div class="prow"><b>${LNAME(l)}</b><span class="mbar"><i class="m2" style="width:${m2/a.length*100}%"></i><i class="m1" style="width:${m1/a.length*100}%"></i></span><span class="count">${m2} / ${a.length}</span></div>`}).join('');
   open(bar(0,'','‹ Back')+`<h2>Progress</h2>${!stats.total?`<div class="notice pempty"><p>Nothing here yet. Your progress fills in as you review cards.</p><button class="btn" id="pstart">Start today's review</button></div>`:''}<div class="pstats">${SUPA_ON&&!uid?`<button class="stat statlink" data-go="account"><b>–</b><span>day streak, with an account ›</span></button>`:`<div class="stat"><b>${stats.streak||0}</b><span>day streak</span></div>`}<div class="stat"><b>${ALLITEMS.filter(x=>mastery(x)===2).length}</b><span>items known</span></div><div class="stat"><b>${stats.total||0}</b><span>cards reviewed</span></div></div><h3>Progress by lesson</h3><div class="keys"><span><i style="background:var(--accent)"></i>Known (interval 7+ days)</span><span><i style="background:var(--accent);opacity:.4"></i>Learning</span><span><i style="background:var(--sunk)"></i>New</span></div>

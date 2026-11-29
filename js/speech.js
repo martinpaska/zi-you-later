@@ -48,7 +48,7 @@ function speakSent(s){sayText(s.zh.join(''))}
 // pinyin of a word or phrase split into syllables (used by writing and the tone exercises)
 const sylsOf=p=>p.replace(/[()…]/g,' ').match(SYL)||[];
 /* tap any Chinese text to hear it, except where the sound would give away the answer or the element already plays */
-const BYHAN=new Map();for(const x of [...WD,...CH])for(const k of [x.s.replace(/[()…]/g,''),x.t.replace(/[()…]/g,'')])if(!BYHAN.has(k))BYHAN.set(k,x);
+const BYHAN=new Map();for(const x of [...WD,...WX,...CH])for(const k of [x.s.replace(/[()…]/g,''),x.t.replace(/[()…]/g,'')])if(!BYHAN.has(k))BYHAN.set(k,x);
 document.addEventListener('click',e=>{
   const h=e.target.closest&&e.target.closest('.han');if(!h||h.closest('[data-nosay],.opt,.tbtn,.cell,#card,.mt,[data-rk],[data-ss],.lesson,.acct,.seal,.wbox,.tdiff,.wsheet .wprompt'))return;
   const t=[...h.textContent].filter(c=>isHan(c)||isPunct(c)).join('');if(!t.replace(/[，。？！、,.?!]/g,''))return;

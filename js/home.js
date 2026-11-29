@@ -1,6 +1,7 @@
 /* home */
-function dueAll(){return ALLITEMS.filter(isDue)}
-function newAvail(){rollDay();const left=Math.max(0,state.newPerDay+(stats.extra||0)-stats.nw);return basePool().filter(x=>!seen(x)).slice(0,left)}
+// an extra word (WX) comes to Today's review only when starred
+function dueAll(){return [...ALLITEMS,...WX.filter(starred)].filter(isDue)}
+function newAvail(){rollDay();const left=Math.max(0,state.newPerDay+(stats.extra||0)-stats.nw);return [...basePool(),...extraPool().filter(starred)].filter(x=>!seen(x)).slice(0,left)}
 function renderHome(){
   { const r=resAll(),ms=Object.keys(RES_MODES).filter(m=>r[m]).sort((a,b)=>r[b].t-r[a].t);
     $('resume').innerHTML=ms.length?`<h2>Continue where you left off</h2>${ms.map(m=>{const x=r[m],ls=x.sel.length===LESSONS.length?'All lessons':x.sel.length===1?LNAME(x.sel[0]):x.sel.length+' lessons';
@@ -35,14 +36,14 @@ $('packbtn').onclick=()=>packSheet();
 function packSheet(){
   // a pack that is not loaded (HSK 2 and up, unless chosen) shows its size from PACKS, without the progress bar
   const dataOf=x=>x==='cin1'?DATA_CIN1:PACK_DATA[x]||null;
-  const items=d=>[...d.ch,...d.wd].map(r=>r.length===7?'c:'+r[1]+'|'+r[3]:'w:'+r[1]+'|'+r[2]);
+  const req=d=>d.wd.filter(r=>r[5]!=='s'),items=d=>[...d.ch,...req(d)].map(r=>r.length===7?'c:'+r[1]+'|'+r[3]:'w:'+r[1]+'|'+r[2]);
   const known=k=>{const r=srs[k];return r&&r.n&&r.i>=7};
   const saved=keyHandler,sh=document.createElement('div');sh.className='nsheet';
   sh.innerHTML=`<div class="npanel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="pkt" style="height:auto;max-height:92svh"><div class="nhead"><span class="ngrab" aria-hidden="true"></span>
     <button class="nclose" id="pkx" type="button">${T_('Close')}</button><h2 id="pkt">${T_('Course')}</h2><span></span></div>
     <div class="nbody">${PACKS.map(P=>{const d=dataOf(P.id),ks=d?[...new Set(items(d))]:[],k=ks.filter(known).length;
       return `<button class="pkcard${P.id===PACK?' on':''}" data-pack="${P.id}" type="button"><span class="pkzh" lang="zh-Hans">${P.zh}</span><span class="pkt"><b>${esc(T_(P.n))}</b><small>${esc(T_(P.d))}</small>
-        <small class="pkn">${esc(T_(d?`${new Set(d.ch.map(r=>r[2])).size} characters · ${d.wd.length} words · ${d.meta?d.meta.lessons.length:11} lessons`:`${P.c[0]} characters · ${P.c[1]} words · ${P.c[2]} lessons`))}</small>
+        <small class="pkn">${esc(T_(d?`${new Set(d.ch.map(r=>r[2])).size} characters · ${req(d).length} words · ${d.meta?d.meta.lessons.length:11} lessons`:`${P.c[0]} characters · ${P.c[1]} words · ${P.c[2]} lessons`))}</small>
         ${d?`<span class="mbar"><i class="m2" style="width:${ks.length?k/ks.length*100:0}%"></i></span><small>${esc(T_(`${k} of ${ks.length} known`))}</small>`:''}</span>${P.id===PACK?`<span class="pkon">✓</span>`:''}</button>`}).join('')}
       <p class="hint" style="margin:4px 4px 0">${T_('What you know counts in every course: a character or word you learnt in one is known in the others too.')}</p></div></div>`;
   document.body.appendChild(sh);document.body.style.overflow='hidden';sheetFocus(sh);

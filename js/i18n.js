@@ -99,7 +99,8 @@ const CS_P=[
  [/^You have done (\d+) reviews(?: and know (\d+) items)?(?:, with a (\d+)-day streak)?\. For now it is all only in this browser\.$/,(m,n,k,st)=>`Máš za sebou ${n} opakování${k?`, umíš ${k} ${csPl(k,'položku','položky','položek')}`:''}${st?` a držíš sérii ${st} ${csPl(st,'den','dny','dní')}`:''}. Zatím je to všechno jen v tomhle prohlížeči.`],
  [/^You have a (\d+)-day streak\. You see it and keep it only with an account, on your phone and computer too\.$/,(m,n)=>`Máš sérii ${n} ${csPl(n,'den','dny','dní')} v řadě. Uvidíš ji a nepřijdeš o ni, jen když si založíš účet, a pak ji máš i na telefonu a počítači.`],
  [/^(\d+) characters · (\d+) words · (\d+) lessons$/,(m,a,b,c)=>`${csN(a,'characters')} · ${csN(b,'words')} · ${c} ${csPl(c,'lekce','lekce','lekcí')}`],
- [/^(\d+) of (\d+) known$/,(m,a,b)=>`umíš ${a} z ${b}`]
+ [/^(\d+) of (\d+) known$/,(m,a,b)=>`umíš ${a} z ${b}`],
+ [/^(\d+) extra$/,(m,n)=>`${n} navíc`]
 ];
 /* Czech for the pinyin dictation trainer */
 Object.assign(CS,{"Chinese Phonetics – test":"Fonetika čínštiny – test","Test prep: initials, finals, tones, words":"Příprava na test: iniciály, finály, tóny, slova",

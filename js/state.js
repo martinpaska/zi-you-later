@@ -65,7 +65,10 @@ const seen=x=>{const r=rec(x);return r&&r.n>0};
 
 const setItems=()=>state.set==='w'?WD:CH;
 function basePool(set){const src=set==='c'?CH:set==='w'?WD:setItems(),u=new Set(),out=[];for(const x of src){if(!state.sel.has(x.l)||u.has(x.k))continue;u.add(x.k);out.push(x)}return out}
-function pool(){const b=basePool();return state.filter==='weak'?b.filter(x=>mastery(x)<2):state.filter==='star'?b.filter(starred):b}
+// voluntary practice (Flashcards, Learn, Match, Writing) adds the extra words of the chosen lessons; tests, Today's review
+// and the steps of a lesson on Your path (LESSON_CTX) use basePool, the required items only
+const extraPool=set=>(set||state.set)==='w'?WX.filter(x=>state.sel.has(x.l)):[];
+function pool(){const b=typeof LESSON_CTX!=='undefined'&&LESSON_CTX?basePool():[...basePool(),...extraPool()];return state.filter==='weak'?b.filter(x=>mastery(x)<2):state.filter==='star'?b.filter(starred):b}
 function twinGroups(items,noNeutral){
   const g={};for(const x of items){if(noNeutral&&!x.tone)continue;(g[x.syl]=g[x.syl]||[]).push(x)}
   return Object.entries(g).filter(([,a])=>new Set(a.map(x=>x.tone)).size>1).sort((a,b)=>a[0].localeCompare(b[0])).map(([syl,a])=>({syl,items:a.sort((p,q)=>(p.tone||5)-(q.tone||5))}));

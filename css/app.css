@@ -811,6 +811,10 @@ p,li,.hint{text-wrap:pretty}
 .cstar{position:absolute;top:6px;right:6px;z-index:3;width:44px;height:44px;display:grid;place-items:center;font-size:1.5rem;line-height:1;color:var(--icon-off,#8d8282);border-radius:50%;transition:color .15s,transform .2s cubic-bezier(.16,1,.3,1)}
 .cstar[aria-pressed="true"]{color:var(--accent-fg,var(--accent))}
 .cstar:active{transform:scale(.88)}
+/* an extra word ("navíc", supplementary in the textbook): not counted in tests or progress */
+.xtra{display:inline-block;padding:0 6px;border-radius:999px;background:var(--sunk);color:var(--muted);font-size:.75rem;font-weight:700;line-height:1.5;vertical-align:.1em}
+.cxtra{position:absolute;top:16px;left:14px;z-index:3}
+.cardwrap:has(.dragging,.swipe-l,.swipe-r) .cxtra{opacity:0}
 .cardwrap:has(.dragging,.swipe-l,.swipe-r) .cstar{opacity:0}
 /* flashcards: one fixed card size (front = back), everything on one phone screen */
 #mode:has(#card){gap:12px}
