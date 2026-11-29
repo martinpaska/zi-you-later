@@ -136,15 +136,18 @@ function infoSheet(list,i){
   const close=()=>{sh.remove();document.body.style.overflow='';keyHandler=saved;if(sh._back&&sh._back.isConnected)sh._back.focus()};
   sh.onclick=e=>{if(e.target===sh)close()};
   const go=d=>{const k=i+d;if(k<0||k>=list.length)return;i=k;draw();speak(list[i])};
+  // a word from "Words with this character" opens here, in the same sheet; ‹ goes back to where you came from
+  const trail=[],top=()=>{sh.scrollTop=0;const p=sh.querySelector('.wpanel');if(p)p.scrollTop=0};
+  sh._openRel=w=>{trail.push({list,i});list=[w];i=0;draw();top();speak(w)};
   function draw(){
-    const x=list[i],m=mastery(x);
-    sh.innerHTML=`<div class="wpanel infop"><div class="row"><button class="btn ghost" id="ifp" ${i?'':'disabled'} aria-label="Previous">‹</button><span class="tag">${kindLabel(x)} · ${LNAME(x.l)} · ${i+1} / ${list.length}</span><button class="btn ghost" id="ifn" ${i<list.length-1?'':'disabled'} aria-label="Next">›</button></div>
+    const x=list[i],m=mastery(x),from=trail.length?trail[trail.length-1]:null;
+    sh.innerHTML=`<div class="wpanel infop">${from?`<button class="link ifback" id="ifb" type="button">‹ Back to <span class="han">${hzHtml(from.list[from.i])}</span></button>`:''}<div class="row"><button class="btn ghost" id="ifp" ${i?'':'disabled'} aria-label="Previous">‹</button><span class="tag">${kindLabel(x)} · ${LNAME(x.l)} · ${i+1} / ${list.length}</span><button class="btn ghost" id="ifn" ${i<list.length-1?'':'disabled'} aria-label="Next">›</button></div>
       <span class="${bigClass(x)} han">${hzHtml(x)}</span>${backHtml(x,true)}
       <p class="hint">${m===2?'✓ Known':m===1?'Learning':'New'}</p>
       <div class="btns"><button class="btn ghost" id="ifplay">${PLAY} Play</button><button class="btn ghost" id="iftw">${PEN}Try writing</button><button class="starbtn" id="ifstar" aria-pressed="${starred(x)}">★ star</button></div>
       <div class="infox">${hookHtml(x)+relatedHtml(x)+exampleHtml(x,4)}</div>
       <button class="btn" id="ifx" style="align-self:stretch">Close</button></div>`;
-    $('ifx').onclick=close;$('ifp').onclick=()=>go(-1);$('ifn').onclick=()=>go(1);
+    $('ifx').onclick=close;$('ifp').onclick=()=>go(-1);if($('ifb'))$('ifb').onclick=()=>{const t=trail.pop();list=t.list;i=t.i;draw();top();speak(list[i])};$('ifn').onclick=()=>go(1);
     $('ifplay').onclick=()=>speak(x);$('iftw').onclick=()=>tryWrite(x);
     $('ifstar').onclick=()=>$('ifstar').setAttribute('aria-pressed',toggleStar(x));
     bindHook(x);

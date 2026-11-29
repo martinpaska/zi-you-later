@@ -1252,7 +1252,7 @@ details.gegd>.geg{padding-bottom:12px}
 .ubub{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font:700 1.85rem var(--f-han);line-height:1;
   background:var(--surface);color:var(--ink);border:2.5px solid #000;box-shadow:4px 4px 0 #000;transition:transform .12s ease,box-shadow .12s ease}
 .unode:active .ubub{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
-.unode.done .ubub{background:var(--seal);color:#fff;box-shadow:inset 0 0 0 3px var(--seal),inset 0 0 0 5px rgb(255 255 255/.7),4px 4px 0 #000}
+.unode.stamp .ubub{background:var(--seal);color:#fff;box-shadow:inset 0 0 0 3px var(--seal),inset 0 0 0 5px rgb(255 255 255/.7),4px 4px 0 #000}
 .unode.f .ubub{width:74px;height:74px;font-size:2.2rem;border-radius:10px}
 .unode.cur .ubub{color:var(--accent-fg,var(--accent));border-color:var(--accent);box-shadow:4px 4px 0 var(--accent)}
 .unode.lock .ubub{background:var(--paper);color:var(--icon-off,#b7abab);border:2px dashed #b9aeae;box-shadow:none}
@@ -1311,6 +1311,13 @@ details.gegd>.geg{padding-bottom:12px}
 /* pinyin on the path: the "pīn" switch in the unit bar and on Your path; off hides the pinyin of units, their sheets and results */
 .upy{flex:none;min-width:44px;min-height:36px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper,var(--bg));color:var(--muted);font:700 .9rem var(--f-body);cursor:pointer}
 .upy[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.jtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 body.nopy :is(.ucard,.udone,.usheet,.intro.upath) :is(.pys,.pyl,.wprompt .py){display:none}
 body.nopy :is(.ucard,.udone,.usheet) .rb small{visibility:hidden}
+
+/* Your path: the sticky lesson header starts with the way Home, so it is always in view */
+.ulh{top:env(safe-area-inset-top,0px)}
+.uhome{flex:none;width:40px;height:40px;margin:-2px 0 -2px -4px;border-radius:11px;display:grid;place-items:center;color:var(--ink);background:var(--sunk);border:0}
+.uhome svg{width:22px;height:22px}
+.uhome:active{transform:scale(.94)}
+.ifback{align-self:flex-start;padding:2px 0;font-size:.95rem}.ifback .han{font-size:1.1rem}
+.relw{cursor:pointer}

@@ -30,5 +30,7 @@ function relatedHtml(x){
   const cur=Math.max(...[...state.sel].map(ORD),ORD(x.l));
   return `<div class="ex"><span class="eyebrow">${x.kind==='c'?'Words with this character':'Related words'}${r.some(w=>ORD(w.l)>cur)?' · faded = later lesson':''}</span><div class="rel">${r.map(w=>`<button class="relw${ORD(w.l)>cur?' later':''}" data-rk="${esc(w.k)}"><span class="han">${hzHtml(w)}</span><small>${pyHtml(w.p)} · ${esc(short(w.en))} · L${w.l}</small></button>`).join('')}</div></div>`;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(b){e.stopPropagation();speak(BYKEY.get(b.dataset.rk))}},true);
+// a related word opens its details: inside a details sheet in the same sheet (with ‹ back), elsewhere (Learn) in a new one
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(!b)return;e.stopPropagation();const w=BYKEY.get(b.dataset.rk);if(!w)return;
+  const sh=b.closest('.wsheet');if(sh&&sh._openRel)sh._openRel(w);else infoSheet([w],0)},true);
 

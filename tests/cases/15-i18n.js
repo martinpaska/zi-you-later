@@ -86,7 +86,7 @@ module.exports=[
   const ios=standalone=>new Function(`Object.defineProperty(Navigator.prototype,'userAgent',{get:()=>${JSON.stringify(UA)}});Object.defineProperty(Navigator.prototype,'standalone',{get:()=>${standalone}})`);
   let a=await open(t,{lang:'cs',init:ios(false)});
   try{const p=a.page;assert.equal(await p.isVisible('#ioshint .ioshint'),true,'shown on an iPhone in Safari');
-    const txt=await a.text('#ioshint');assert.match(txt,/Přidej si ji na plochu/);assert.match(txt,/připomínky/);
+    const txt=await a.text('#ioshint');assert.match(txt,/Přidej si ji na plochu/);assert.match(txt,/Sdílet/);
     await p.click('#iosx');assert.equal(await p.$('#ioshint .ioshint'),null);
     await p.evaluate(()=>renderHome());assert.equal(await p.$('#ioshint .ioshint'),null,'closed for good');
     // shown on one day only: on a later day it does not come back
@@ -100,8 +100,34 @@ module.exports=[
 ['the new texts (privacy, report, Home Screen hint) have Czech',async t=>{
   const a=await open(t,{lang:'cs'});
   try{const miss=await a.page.evaluate(()=>['Privacy','Report a problem','Report a problem on this screen','What is stored and who can see it:','Add it to your Home Screen','Home',
-      'In Safari, tap Share (the square with an arrow), then Add to Home Screen. The app then opens like any other, full screen. On an iPhone, reminders only work this way.'].filter(s=>T(s)==null));
+      'In Safari, tap Share (the square with an arrow), then Add to Home Screen. The app then opens like any other, full screen.'].filter(s=>T(s)==null));
     assert.deepEqual(miss,[],'not translated:\n'+miss.join('\n'));
     assert.equal(await a.text('#home footer [data-privacy]'),'Soukromí');
     await a.page.evaluate(()=>authForm('up'));assert.match(await a.text('#mode'),/Co se ukládá a kdo to vidí: Soukromí/);assert.deepEqual(a.errors,[])}finally{await a.close()}
+}],
+['Android: when the browser offers installing, Home shows an Install card once and Settings an Install button; both open the browser prompt',async t=>{
+  const UA='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+  const init=new Function(`Object.defineProperty(Navigator.prototype,'userAgent',{get:()=>${JSON.stringify(UA)}})`);
+  const a=await open(t,{lang:'cs',init});
+  try{const p=a.page;
+    assert.equal(await p.$('#ioshint .ioshint'),null,'nothing before the browser offers installing');
+    await p.evaluate(()=>{settings()});assert.match(await a.text('#sinstall'),/V Chromu otevři menu ⋮/,'without the prompt: the steps for Android');
+    // the browser fires beforeinstallprompt; the app keeps it and offers its own button
+    await p.evaluate(()=>{window.__prompted=0;const e=new Event('beforeinstallprompt',{cancelable:true});e.prompt=async()=>{window.__prompted++};e.userChoice=Promise.resolve({outcome:'accepted'});dispatchEvent(e)});
+    assert.equal(await a.text('#sinstall [data-install]'),'Nainstalovat','Settings shows the Install button at once');
+    await p.evaluate(()=>goHome());assert.equal(await p.isVisible('#ioshint .ioshint [data-install]'),true,'Home shows the Install card');
+    assert.match(await a.text('#ioshint'),/Nainstaluj si aplikaci/);
+    await p.click('#ioshint [data-install]');await p.waitForFunction(()=>window.__prompted===1);
+    await p.waitForFunction(()=>!document.querySelector('#ioshint .ioshint'));
+    await p.evaluate(()=>settings());assert.match(await a.text('#sinstall'),/Aplikace je na ploše ✓/,'after installing, Settings says so');
+    assert.deepEqual(a.errors,[])}finally{await a.close()}
+}],
+['Add to Home Screen in Settings: iPhone steps, desktop steps, and nothing to do when installed',async t=>{
+  const IUA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
+  let a=await open(t,{lang:'cs',init:new Function(`Object.defineProperty(Navigator.prototype,'userAgent',{get:()=>${JSON.stringify(IUA)}})`)});
+  try{await a.page.evaluate(()=>settings());const s=await a.text('#sinstall');assert.match(s,/^Přidat na plochu/);assert.match(s,/V Safari klepni na Sdílet/);assert.deepEqual(a.errors,[])}finally{await a.close()}
+  a=await open(t,{lang:'cs'});
+  try{await a.page.evaluate(()=>settings());assert.match(await a.text('#sinstall'),/V Chromu nebo Edgi klikni na ikonu instalace/)}finally{await a.close()}
+  a=await open(t,{lang:'cs',init:()=>{const m=window.matchMedia;window.matchMedia=q=>/display-mode: standalone/.test(q)?{matches:true,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:m.call(window,q)}});
+  try{await a.page.evaluate(()=>settings());assert.match(await a.text('#sinstall'),/Aplikace je na ploše ✓/);assert.equal(await a.page.$('#ioshint .ioshint'),null)}finally{await a.close()}
 }]];

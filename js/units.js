@@ -70,16 +70,20 @@ const INK_OF=(()=>{let m=null;return l=>{if(!m){m={};const used=new Set(),h=i=>3
     INKS.forEach((v,i)=>{const d=Math.abs(Math.log(v/Math.max(r,.42)))+(used.has(i)?9:0);if(d<bd){bd=d;a=i}});used.add(a);
     let b=-1;if(H>h(a)+260){let bb=1e9;INKS.forEach((v,i)=>{if(i===a||h(a)+h(i)>H)return;const d=(H-h(a)-h(i))+(used.has(i)?2000:0);if(d<bb){bb=d;b=i}});if(b>=0)used.add(b)}
     m[x]=[a+1,b+1]}}return m[l]}})();
+// the lesson header sticks to the top while you scroll its lesson, and carries the way Home, so Home is always one tap away
+const HOME_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h4v-5h4v5h4v-9"/></svg>';
+// a unit gets its red stamp when it has been played at all three levels (the Final test: when it is passed)
+const unitStamped=(u,lv)=>u.kind==='f'?lv>0:lv>=UNIT_MAX;
 function lessonPathHtml(l,k){
   // only the lesson you are in has a current stamp; elsewhere the red road reaches the first unit not done yet
   const now=unitNow(),m=lessonMeta(l),us=lessonUnits(l),nx=now.l===l?now.u:null,first=us.find(u=>unitLv(l,u)===0),done=us.filter(u=>u.kind!=='f'&&unitLv(l,u)>0).length,tot=us.length-1;
   const xs=us.map((u,i)=>UX[(k+i)%UX.length]),ys=us.map((u,i)=>i*UROW+44),reach=nx?us.indexOf(nx):sealOf(l)?us.length-1:first?us.indexOf(first):-1,H=us.length*UROW;
   let line='',ink='';for(let i=1;i<us.length;i++){const d=`M${xs[i-1]} ${ys[i-1]} C${xs[i-1]} ${ys[i-1]+UROW/2} ${xs[i]} ${ys[i]-UROW/2} ${xs[i]} ${ys[i]}`;if(i<=reach)ink+=d;else line+=d}
-  const node=(u,i)=>{const lv=unitLv(l,u),here=nx===u,cls=[u.kind,lv?'done':'',here?'cur':'',!lv&&!here?'lock':''].join(' ');
+  const node=(u,i)=>{const lv=unitLv(l,u),here=nx===u,cls=[u.kind,lv?'done':'',unitStamped(u,lv)?'stamp':'',here?'cur':'',!lv&&!here?'lock':''].join(' ');
     return `<div class="urow" style="--x:${xs[i]}px;--r:${[-4,3,-2,4,-3,2][(k+i)%6]}deg"><button class="unode ${cls}" data-unit="${l}|${u.id}" type="button" aria-label="${esc(`${LNAME(l)} · ${unitName(l,u)}`)}">
       ${here?`<span class="ustart">${u.kind==='f'?'Test':lv?'Here':'Start'}</span>`:''}<span class="ubub" lang="zh-Hans">${unitGlyph(l,u)}</span>${u.kind!=='f'?`<span class="ulvb" aria-hidden="true">${[1,2,3].map(j=>`<i class="${j<=lv?'on':''}"></i>`).join('')}</span>`:''}</button>
       <span class="uname">${esc(unitName(l,u))}</span></div>`};
-  return `<section class="ulesson" id="ul-${l}"><div class="ulh">${sealHtml(l,'sm')}<div class="ulht"><small><span>${esc(LNAME(l))}</span>${sealOf(l)?' · <span>Completed</span>':` · <span>${esc(`${done} / ${tot} units`)}</span>`}</small><b>${esc(m.en)}</b>
+  return `<section class="ulesson" id="ul-${l}"><div class="ulh"><button class="uhome" type="button" data-home aria-label="Home" title="Home">${HOME_ICON}</button><div class="ulht"><small><span>${esc(LNAME(l))}</span>${sealOf(l)?' · <span>Completed</span>':` · <span>${esc(`${done} / ${tot} units`)}</span>`}</small><b>${esc(m.en)}</b>
       <span class="ulbar" aria-hidden="true"><i style="width:${sealOf(l)?100:Math.round(done/Math.max(1,tot)*100)}%"></i></span></div></div>
     <div class="umap ia${INK_OF(l)[0]}${INK_OF(l)[1]?` ib${INK_OF(l)[1]}`:''}"><div class="unodes" style="height:${H}px"><svg class="ulink" width="1" height="${H}" aria-hidden="true" focusable="false"><path class="todo" d="${line}"/><path class="ink" d="${ink}"/></svg>${us.map(node).join('')}</div></div>
     </section>`;
@@ -92,7 +96,7 @@ function unitSheet(l,id){
     :u.kind==='g'?`<ul class="ugp">${u.pts.map(i=>`<li>${esc(GRAMMAR[l][i].t)}</li>`).join('')}</ul>`
     :u.kind==='r'?'<p class="hint">Everything from this lesson, mixed: words, characters, tones, sentences and grammar.</p>'
     :`<p class="hint">${esc(`16 questions on the words and characters of the lesson. ${PASS}% stamps the seal.`)}</p>`;
-  const lvTxt=u.kind==='f'?'':lv?`<p class="ulvt">${lvDots(lv)}<span>${esc(lv>=UNIT_MAX?'Gold · level 3 of 3':`Level ${lv} of 3`)}</span></p>`:'';
+  const lvTxt=u.kind==='f'?'':(lv?`<p class="ulvt">${lvDots(lv)}<span>${esc(lv>=UNIT_MAX?'Stamped · level 3 of 3':`Level ${lv} of 3`)}</span></p>`:'')+(lv<UNIT_MAX?'<p class="hint">Play it at all three levels to get its stamp.</p>':'');
   const cta=u.kind==='f'?`<button class="btn" data-ugo="1" type="button">${sealOf(l)?'Take the Final test again':'Take the Final test'}</button>`
     :!lv?`<button class="btn" data-ugo="1" type="button">Start</button>`
     :lv<UNIT_MAX?`<button class="btn" data-ugo="${lv+1}" type="button">${esc(`Practise at level ${lv+1}`)}</button><button class="btn ghost" data-ugo="${lv}" type="button">Play it again</button>`
@@ -289,7 +293,7 @@ function unitPlay(l,u,lv,extra){
     const mi=[...missed];
     const acc=asked?Math.round(firstOk/asked*100):100,sec=Math.max(1,Math.round((Date.now()-t0)/1e3)),took=sec<60?`${sec} s`:`${sec/60|0} min ${sec%60} s`,us=lessonUnits(l),nx=unitNow(),last=us.filter(v=>v.kind!=='f').every(v=>unitLv(l,v)>0)&&!sealOf(l);
     const nxt=nx.l===l&&nx.u===u?null:nx;
-    open(ubar(100,0)+`<div class="card udone"><p class="eyebrow">${esc(`${LNAME(l)} · ${unitName(l,u)}`)}</p><h2>${extra?'Mistakes practised':lv>=UNIT_MAX?'Gold!':lv>1?'Level up!':'Unit complete!'}</h2>
+    open(ubar(100,0)+`<div class="card udone"><p class="eyebrow">${esc(`${LNAME(l)} · ${unitName(l,u)}`)}</p><h2>${extra?'Mistakes practised':lv>=UNIT_MAX?'Stamped!':lv>1?'Level up!':'Unit complete!'}</h2>
       <span class="score">${acc}%</span><p class="hint">${esc(`right the first time · ${took}`)}</p>${lvDots(unitStored(l,u))}
       ${u.kind==='w'?`<div class="uwords">${u.items.map(x=>`<span class="uw${missed.has(x)?' miss':''}"><b class="han">${hzHtml(x)}</b><small>${pyHtml(x.p)}</small>${starHtml(x,'xs-in')}</span>`).join('')}</div>`:''}
       ${last?`<p class="ufin">${esc(`Every unit of ${LNAME(l)} is done. Take the Final test to stamp the seal.`)}</p>`:''}

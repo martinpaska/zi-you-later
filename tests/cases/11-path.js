@@ -18,7 +18,7 @@ module.exports=[
     assert.equal(await a.page.$$eval('.unode.cur',e=>e.length),1);assert.equal(await a.page.$eval('.unode.cur',e=>e.dataset.unit),'2|w1','the first unit of lesson 2 is not marked');
     assert.equal(await a.page.$$eval('#ul-1 .unode.done',e=>e.length),await a.page.evaluate(()=>lessonUnits('1').length),'a stamped lesson is not all done');
     assert.ok(!(await a.page.$('.ulesson.locked, [data-jump]')),'a lesson is locked');
-    assert.match(await a.text('.tcta'),/Pokračuj: Lekce 2 · Slova 1/);assert.match(await a.text('#ul-1 .ulh'),/Lekce 1 · Splněno/);assert.ok(!(await a.page.$('.ulh button')),'the lesson card still has a button');assert.ok(await a.page.$('.jgoal [data-go="hsktest"]'),'no goal');
+    assert.match(await a.text('.tcta'),/Pokračuj: Lekce 2 · Slova 1/);assert.match(await a.text('#ul-1 .ulh'),/Lekce 1 · Splněno/);assert.ok(!(await a.page.$('.ulh button:not(.uhome)')),'the lesson card still has a button (other than Home)');assert.ok(await a.page.$('.jgoal [data-go="hsktest"]'),'no goal');
     assert.equal(await a.page.evaluate(()=>document.documentElement.scrollWidth),390,'the path is wider than the screen');
     await a.page.click('.unode.cur');await a.page.waitForSelector('.nsheet .usheet');assert.match(await a.text('.usheet'),/Slova 1.*Začít/);
     await a.page.click('.nsheet [data-ugo]');await a.page.waitForSelector('.ubar');noErrors(a)}finally{await a.close()}
@@ -87,14 +87,49 @@ module.exports=[
     await a.page.evaluate(()=>goHome());await a.page.reload();await a.page.waitForFunction(()=>typeof renderHome==='function'&&document.readyState==='complete');await a.page.waitForTimeout(300);
     assert.ok(await a.page.isVisible('#home'),'left on Home, the app did not open on Home');noErrors(a)}finally{await a.close()}
 }],
-['pinyin on the path can be switched off and on: the units, their sheets and results then hide it',async t=>{
+['pinyin is switched off and on in the exercises (the unit bar), not on Your path; the unit sheets and results follow it',async t=>{
   const a=await open(t,{pack:'hsk1'});
-  try{await a.page.evaluate(()=>album());assert.equal(await a.page.getAttribute('.jhead [data-pathpy]','aria-pressed'),'true');
-    await a.page.click('.jhead [data-pathpy]');assert.deepEqual(await a.page.evaluate(()=>[state.pathPy,document.body.classList.contains('nopy')]),[false,true]);
+  try{await a.page.evaluate(()=>album());assert.equal(await a.page.$('.journey [data-pathpy]'),null,'no pinyin switch on Your path itself');
+    await a.page.click('[data-unit="1|w1"]');await a.page.waitForSelector('.nsheet .usheet');
+    await a.page.click('.nsheet [data-ugo]');await a.page.waitForSelector('.ubar [data-pathpy]');assert.equal(await a.page.getAttribute('.ubar [data-pathpy]','aria-pressed'),'true');
+    await a.page.click('.ubar [data-pathpy]');assert.deepEqual(await a.page.evaluate(()=>[state.pathPy,document.body.classList.contains('nopy')]),[false,true]);
+    await a.page.click('.ubar .back');await a.page.waitForSelector('.journey');
     await a.page.click('[data-unit="1|w1"]');await a.page.waitForSelector('.nsheet .usheet');
     assert.equal(await a.page.$$eval('.usheet .pys',e=>e.filter(x=>x.offsetParent).length),0,'pinyin still shows on the unit sheet');
     await a.page.click('.nsheet [data-ugo]');await a.page.waitForSelector('.ubar [data-pathpy]');assert.equal(await a.page.getAttribute('.ubar [data-pathpy]','aria-pressed'),'false');
     await a.page.click('.ubar [data-pathpy]');assert.equal(await a.page.evaluate(()=>state.pathPy),true);assert.ok(!(await a.page.evaluate(()=>document.body.classList.contains('nopy'))));
+    noErrors(a)}finally{await a.close()}
+}],
+['Your path: the Home button stays in view while scrolling, and a place up in the header opens the path at the current unit',async t=>{
+  const a=await open(t,{pack:'cin1'});
+  try{const p=a.page;await p.evaluate(()=>album());await p.evaluate(()=>scrollTo(0,4000));await p.waitForTimeout(300);
+    // the lesson header stuck at the top carries the Home button
+    const ok=await p.evaluate(()=>{const b=[...document.querySelectorAll('.ulh .uhome')].find(x=>{const r=x.getBoundingClientRect();return r.top>=0&&r.bottom<90});
+      if(!b)return false;const r=b.getBoundingClientRect();return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2).closest('.uhome')===b});
+    assert.ok(ok,'a Home button is at the top of the screen after scrolling, not covered');
+    assert.equal(await p.getAttribute('.ulh .uhome','aria-label'),'Domů');
+    await p.evaluate(()=>{const b=[...document.querySelectorAll('.ulh .uhome')].find(x=>{const r=x.getBoundingClientRect();return r.top>=0&&r.bottom<90});b.click()});
+    assert.ok(await p.isVisible('#home'),'it goes Home');
+    // saved up in the header (where you scrolled to reach Home before): the path opens at the unit you are on instead
+    await p.evaluate(()=>{state.pathAt={cin1:{l:'3',u:'w2'}};saveState();store.set('ic-pathy',{cin1:20});album()});await p.waitForTimeout(300);
+    const cur=await p.$eval('.unode.cur',e=>{const r=e.getBoundingClientRect();return [r.top,r.bottom,innerHeight]});
+    assert.ok(cur[0]>0&&cur[1]<cur[2],'the current unit is on screen: '+cur);
+    // a real place further down is kept
+    await p.evaluate(()=>{goHome();store.set('ic-pathy',{cin1:3000});album()});await p.waitForTimeout(200);
+    assert.equal(await p.evaluate(()=>Math.round(scrollY)),3000);
+    noErrors(a)}finally{await a.close()}
+}],
+['a unit gets its red stamp only after all three levels; the lesson header has the Home button and no seal',async t=>{
+  const a=await open(t,{pack:'hsk1'});
+  try{const p=a.page;
+    await p.evaluate(()=>{state.units={'hsk1:1':{w1:1,w2:2,w3:3}};saveState();album()});
+    const cls=await p.evaluate(()=>['w1','w2','w3','w4'].map(id=>{const c=document.querySelector(`[data-unit="1|${id}"]`).classList;return [c.contains('done'),c.contains('stamp')]}));
+    assert.deepEqual(cls,[[true,false],[true,false],[true,true],[false,false]],'played once or twice: done but not stamped; three times: stamped');
+    assert.equal(await p.$('#ul-1 .ulh .seal, #ul-1 .ulh .stamp'),null,'no seal in the lesson header');
+    assert.ok(await p.$('#ul-1 .ulh .uhome'));
+    await p.click('[data-unit="1|w2"]');await p.waitForSelector('.nsheet .usheet');assert.match(await a.text('.usheet'),/Zahraj ho na všech třech úrovních a dostaneš razítko/);
+    await p.keyboard.press('Escape');
+    await p.click('[data-unit="1|w3"]');await p.waitForSelector('.nsheet .usheet');assert.match(await a.text('.usheet'),/Orazítkováno · úroveň 3 ze 3/);assert.ok(!/dostaneš razítko/.test(await a.text('.usheet')));
     noErrors(a)}finally{await a.close()}
 }],
 ['HSK 1: passing a Final test stamps the seal for good, and the whole lesson then counts as done',async t=>{
