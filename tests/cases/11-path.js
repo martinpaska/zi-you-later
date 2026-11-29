@@ -119,6 +119,19 @@ module.exports=[
     assert.equal(await p.evaluate(()=>Math.round(scrollY)),3000);
     noErrors(a)}finally{await a.close()}
 }],
+['a unit gets its red stamp only after all three levels; the lesson header has the Home button and no seal',async t=>{
+  const a=await open(t,{pack:'hsk1'});
+  try{const p=a.page;
+    await p.evaluate(()=>{state.units={'hsk1:1':{w1:1,w2:2,w3:3}};saveState();album()});
+    const cls=await p.evaluate(()=>['w1','w2','w3','w4'].map(id=>{const c=document.querySelector(`[data-unit="1|${id}"]`).classList;return [c.contains('done'),c.contains('stamp')]}));
+    assert.deepEqual(cls,[[true,false],[true,false],[true,true],[false,false]],'played once or twice: done but not stamped; three times: stamped');
+    assert.equal(await p.$('#ul-1 .ulh .seal, #ul-1 .ulh .stamp'),null,'no seal in the lesson header');
+    assert.ok(await p.$('#ul-1 .ulh .uhome'));
+    await p.click('[data-unit="1|w2"]');await p.waitForSelector('.nsheet .usheet');assert.match(await a.text('.usheet'),/Zahraj ho na všech třech úrovních a dostaneš razítko/);
+    await p.keyboard.press('Escape');
+    await p.click('[data-unit="1|w3"]');await p.waitForSelector('.nsheet .usheet');assert.match(await a.text('.usheet'),/Orazítkováno · úroveň 3 ze 3/);assert.ok(!/dostaneš razítko/.test(await a.text('.usheet')));
+    noErrors(a)}finally{await a.close()}
+}],
 ['HSK 1: passing a Final test stamps the seal for good, and the whole lesson then counts as done',async t=>{
   const a=await open(t,{pack:'hsk1',state:{selBy:{hsk1:['3','4']}}});
   try{await finalTest(a,'1');assert.match(await a.text('#mode'),/Pečeť orazítkována.*Finální test 100 %/);
