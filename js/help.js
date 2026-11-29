@@ -113,18 +113,43 @@ document.addEventListener('click',e=>{
 if(CONTACT_ON)new MutationObserver(()=>{const m=M();if(m.hidden||!m.querySelector('.bar')||m.querySelector('.mreport,.adm,#privacy'))return;
   m.insertAdjacentHTML('beforeend','<p class="mreport"><button class="link" type="button" data-report>Report a problem on this screen</button></p>')}).observe(M(),{childList:true});
 
-/* iPhone and iPad: Safari has no install prompt, so say once how to add the app to the Home Screen.
-   Reminders on an iPhone only work from there. Not shown when the app already runs from the Home Screen. */
-const IOS_SAFARI=IOS/* js/speech.js */&&/Safari/.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(navigator.userAgent);
+/* Add to Home Screen. Android (Chrome, Edge, Samsung Internet) and desktop Chrome/Edge fire beforeinstallprompt: the app
+   keeps it and offers its own "Install" button. iPhone and iPad have no such prompt, so the steps in Safari are shown.
+   Home shows a card once (one day, or until closed); Settings always has the section "Add to Home Screen". */
+const UA=navigator.userAgent;
+const IOS_SAFARI=IOS/* js/speech.js */&&/Safari/.test(UA)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(UA);
+const ANDROID=/Android/i.test(UA);
 const STANDALONE=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let installEv=null,installed=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;installRefresh()});
+addEventListener('appinstalled',()=>{installEv=null;installed=true;installRefresh()});
+function installRefresh(){if(!$('home').hidden)iosHint();if($('sinstall'))$('sinstall').innerHTML=installHtml()}
+async function installNow(){if(!installEv)return;const e=installEv;installEv=null;
+  try{await e.prompt();const c=await e.userChoice;if(c&&c.outcome==='accepted')installed=true;else installEv=null}catch(err){}installRefresh()}
 const IOS_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+const INSTALL_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>';
+// the card on Home: iPhone/iPad in Safari, or any browser that offers installing (Android first of all)
 function iosHint(){
-  const box=$('ioshint');if(!box)return;const s=store.get('ic-ioshint',null),t=todayStr();
-  // shown on one day only (the first time Home opens on an iPhone), or until it is closed that day
-  if(!IOS_SAFARI||STANDALONE()||(s&&(s.x||s.day!==t))){box.innerHTML='';return}
+  const box=$('ioshint');if(!box)return;const s=store.get('ic-ioshint',null),t=todayStr(),can=!!installEv;
+  // shown on one day only (the first time Home can show it), or until it is closed that day
+  if((!IOS_SAFARI&&!can)||STANDALONE()||installed||(s&&(s.x||s.day!==t))){box.innerHTML='';return}
   if(!s)store.set('ic-ioshint',{day:t});
-  box.innerHTML=`<section class="nudge ioshint" aria-labelledby="ioh"><div class="nutop"><span class="nuic">${IOS_ICON}</span><div><h2 id="ioh">Add it to your Home Screen</h2>
+  box.innerHTML=IOS_SAFARI?`<section class="nudge ioshint" aria-labelledby="ioh"><div class="nutop"><span class="nuic">${IOS_ICON}</span><div><h2 id="ioh">Add it to your Home Screen</h2>
       <p class="nusum">In Safari, tap Share (the square with an arrow), then Add to Home Screen. The app then opens like any other, full screen. On an iPhone, reminders only work this way.</p></div>
-      <button class="nux" id="iosx" type="button" aria-label="Close">×</button></div></section>`;
+      <button class="nux" id="iosx" type="button" aria-label="Close">×</button></div></section>`
+    :`<section class="nudge ioshint" aria-labelledby="ioh"><div class="nutop"><span class="nuic">${INSTALL_ICON}</span><div><h2 id="ioh">Install the app</h2>
+      <p class="nusum">It gets its own icon and opens full screen, like any other app. Reminders also come more reliably.</p></div>
+      <button class="nux" id="iosx" type="button" aria-label="Close">×</button></div>
+      <div class="nubtns"><button class="btn" type="button" data-install>Install</button></div></section>`;
   $('iosx').onclick=()=>{store.set('ic-ioshint',{day:t,x:1});box.innerHTML=''};
 }
+// the section in Settings: always there, says what to do on this device
+function installHtml(){
+  if(STANDALONE()||installed)return '<h3>Add to Home Screen</h3><p class="hint">The app is on your Home Screen ✓</p>';
+  if(installEv)return '<h3>Add to Home Screen</h3><p class="hint">Install the app: it gets its own icon, opens full screen and reminders come more reliably.</p><div class="btns"><button class="btn ghost" type="button" data-install>Install</button></div>';
+  const steps=IOS?(IOS_SAFARI?'In Safari, tap Share (the square with an arrow), then Add to Home Screen.':'Open this page in Safari, tap Share (the square with an arrow), then Add to Home Screen.')+' On an iPhone, reminders only work this way.'
+    :ANDROID?'In Chrome, open the menu ⋮ and tap Add to Home screen (or Install app). In Samsung Internet: menu ☰ → Add page to → Home screen. In Firefox: menu ⋮ → Install.'
+    :'In Chrome or Edge, click the install icon at the right end of the address bar, or open the menu and choose Install. In Safari on a Mac: File → Add to Dock.';
+  return `<h3>Add to Home Screen</h3><p class="hint">${steps}</p>`;
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-install]')){e.preventDefault();installNow()}});

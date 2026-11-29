@@ -184,6 +184,13 @@ CS_P.push(
 Object.assign(CS,{"Privacy":"Soukromí","Report a problem":"Nahlásit chybu","Report a problem on this screen":"Nahlásit chybu na téhle obrazovce",
  "What is stored and who can see it:":"Co se ukládá a kdo to vidí:","Home":"Domů",
  "Add it to your Home Screen":"Přidej si ji na plochu",
+ "Install the app":"Nainstaluj si aplikaci","Install":"Nainstalovat","Add to Home Screen":"Přidat na plochu","The app is on your Home Screen ✓":"Aplikace je na ploše ✓",
+ "It gets its own icon and opens full screen, like any other app. Reminders also come more reliably.":"Dostane vlastní ikonu a otevře se přes celou obrazovku jako každá jiná aplikace. Připomínky pak chodí spolehlivěji.",
+ "Install the app: it gets its own icon, opens full screen and reminders come more reliably.":"Nainstaluj si aplikaci: dostane vlastní ikonu, otevře se přes celou obrazovku a připomínky chodí spolehlivěji.",
+ "In Safari, tap Share (the square with an arrow), then Add to Home Screen. On an iPhone, reminders only work this way.":"V Safari klepni na Sdílet (čtvereček se šipkou) a pak na Přidat na plochu. Na iPhonu fungují připomínky jen takhle.",
+ "Open this page in Safari, tap Share (the square with an arrow), then Add to Home Screen. On an iPhone, reminders only work this way.":"Otevři tuhle stránku v Safari, klepni na Sdílet (čtvereček se šipkou) a pak na Přidat na plochu. Na iPhonu fungují připomínky jen takhle.",
+ "In Chrome, open the menu ⋮ and tap Add to Home screen (or Install app). In Samsung Internet: menu ☰ → Add page to → Home screen. In Firefox: menu ⋮ → Install.":"V Chromu otevři menu ⋮ a klepni na Přidat na plochu (nebo Nainstalovat aplikaci). V Samsung Internetu: menu ☰ → Přidat stránku na → Domovská obrazovka. Ve Firefoxu: menu ⋮ → Nainstalovat.",
+ "In Chrome or Edge, click the install icon at the right end of the address bar, or open the menu and choose Install. In Safari on a Mac: File → Add to Dock.":"V Chromu nebo Edgi klikni na ikonu instalace vpravo v adresním řádku, nebo otevři menu a vyber Nainstalovat. V Safari na Macu: Soubor → Přidat do Docku.",
  "In Safari, tap Share (the square with an arrow), then Add to Home Screen. The app then opens like any other, full screen. On an iPhone, reminders only work this way.":"V Safari klepni na Sdílet (čtvereček se šipkou) a pak na Přidat na plochu. Aplikace se pak otevírá jako každá jiná, přes celou obrazovku. Na iPhonu fungují připomínky jen takhle."});
 function T(s){
   if(Object.prototype.hasOwnProperty.call(CS,s))return CS[s];
