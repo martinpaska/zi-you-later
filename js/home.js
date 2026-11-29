@@ -27,7 +27,7 @@ function renderHome(){
 $('goReview').onclick=()=>review();
 /* modes that need content a pack does not have are hidden there (HSK: no chapter tests and no FF MUNI courses, so its Courses group is hidden;
    HSK 2 and 3 have no practice test yet, as there is no official sample test of the new format for them) */
-const PACK_HIDE={cin1:['hsktest','learn','album'],hsk1:['test','gram1','pinyin','album','learn'],hsk2:['test','gram1','pinyin','album','learn','hsktest'],hsk3:['test','gram1','pinyin','album','learn','hsktest']};   // the seals are on Home (Your path) in both courses
+const PACK_HIDE={cin1:['hsktest','learn','album'],hsk1:['test','gram1','pinyin','album','learn','reading'],hsk2:['test','gram1','pinyin','album','learn','hsktest','reading'],hsk3:['test','gram1','pinyin','album','learn','hsktest','reading']};   // Reading: texts for the Chinese 1 lessons only   // the seals are on Home (Your path) in both courses
 function packHome(){const P=PACKS.find(x=>x.id===PACK);if($('packname'))$('packname').textContent=P.s;   // plain text: the page translator turns it into Czech (T_ is not ready on the first render)
   document.querySelectorAll('#home [data-mode]').forEach(b=>{if((PACK_HIDE[PACK]||[]).includes(b.dataset.mode))b.hidden=true});
   document.querySelectorAll('#home .mgroup').forEach(g=>{g.hidden=![...g.querySelectorAll('[data-mode]')].some(b=>!b.hidden)})}
