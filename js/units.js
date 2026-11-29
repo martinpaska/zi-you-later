@@ -70,6 +70,8 @@ const INK_OF=(()=>{let m=null;return l=>{if(!m){m={};const used=new Set(),h=i=>3
     INKS.forEach((v,i)=>{const d=Math.abs(Math.log(v/Math.max(r,.42)))+(used.has(i)?9:0);if(d<bd){bd=d;a=i}});used.add(a);
     let b=-1;if(H>h(a)+260){let bb=1e9;INKS.forEach((v,i)=>{if(i===a||h(a)+h(i)>H)return;const d=(H-h(a)-h(i))+(used.has(i)?2000:0);if(d<bb){bb=d;b=i}});if(b>=0)used.add(b)}
     m[x]=[a+1,b+1]}}return m[l]}})();
+// the lesson header sticks to the top while you scroll its lesson, and carries the way Home, so Home is always one tap away
+const HOME_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h4v-5h4v5h4v-9"/></svg>';
 function lessonPathHtml(l,k){
   // only the lesson you are in has a current stamp; elsewhere the red road reaches the first unit not done yet
   const now=unitNow(),m=lessonMeta(l),us=lessonUnits(l),nx=now.l===l?now.u:null,first=us.find(u=>unitLv(l,u)===0),done=us.filter(u=>u.kind!=='f'&&unitLv(l,u)>0).length,tot=us.length-1;
@@ -79,7 +81,7 @@ function lessonPathHtml(l,k){
     return `<div class="urow" style="--x:${xs[i]}px;--r:${[-4,3,-2,4,-3,2][(k+i)%6]}deg"><button class="unode ${cls}" data-unit="${l}|${u.id}" type="button" aria-label="${esc(`${LNAME(l)} · ${unitName(l,u)}`)}">
       ${here?`<span class="ustart">${u.kind==='f'?'Test':lv?'Here':'Start'}</span>`:''}<span class="ubub" lang="zh-Hans">${unitGlyph(l,u)}</span>${u.kind!=='f'?`<span class="ulvb" aria-hidden="true">${[1,2,3].map(j=>`<i class="${j<=lv?'on':''}"></i>`).join('')}</span>`:''}</button>
       <span class="uname">${esc(unitName(l,u))}</span></div>`};
-  return `<section class="ulesson" id="ul-${l}"><div class="ulh">${sealHtml(l,'sm')}<div class="ulht"><small><span>${esc(LNAME(l))}</span>${sealOf(l)?' · <span>Completed</span>':` · <span>${esc(`${done} / ${tot} units`)}</span>`}</small><b>${esc(m.en)}</b>
+  return `<section class="ulesson" id="ul-${l}"><div class="ulh"><button class="uhome" type="button" data-home aria-label="Home" title="Home">${HOME_ICON}</button>${sealHtml(l,'sm')}<div class="ulht"><small><span>${esc(LNAME(l))}</span>${sealOf(l)?' · <span>Completed</span>':` · <span>${esc(`${done} / ${tot} units`)}</span>`}</small><b>${esc(m.en)}</b>
       <span class="ulbar" aria-hidden="true"><i style="width:${sealOf(l)?100:Math.round(done/Math.max(1,tot)*100)}%"></i></span></div></div>
     <div class="umap ia${INK_OF(l)[0]}${INK_OF(l)[1]?` ib${INK_OF(l)[1]}`:''}"><div class="unodes" style="height:${H}px"><svg class="ulink" width="1" height="${H}" aria-hidden="true" focusable="false"><path class="todo" d="${line}"/><path class="ink" d="${ink}"/></svg>${us.map(node).join('')}</div></div>
     </section>`;

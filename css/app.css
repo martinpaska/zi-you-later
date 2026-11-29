@@ -1314,7 +1314,8 @@ details.gegd>.geg{padding-bottom:12px}
 body.nopy :is(.ucard,.udone,.usheet,.intro.upath) :is(.pys,.pyl,.wprompt .py){display:none}
 body.nopy :is(.ucard,.udone,.usheet) .rb small{visibility:hidden}
 
-/* Your path: the bar with Home stays on top while you scroll; the lesson headers stick just below it */
-.pathbar{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:6;pointer-events:none}
-.pathbar .back{pointer-events:auto}
-.journey .ulh{top:calc(60px + env(safe-area-inset-top,0px))}
+/* Your path: the sticky lesson header starts with the way Home, so it is always in view */
+.ulh{top:env(safe-area-inset-top,0px)}
+.uhome{flex:none;width:40px;height:40px;margin:-2px 0 -2px -4px;border-radius:11px;display:grid;place-items:center;color:var(--ink);background:var(--sunk);border:0}
+.uhome svg{width:22px;height:22px}
+.uhome:active{transform:scale(.94)}

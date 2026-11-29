@@ -18,7 +18,7 @@ module.exports=[
     assert.equal(await a.page.$$eval('.unode.cur',e=>e.length),1);assert.equal(await a.page.$eval('.unode.cur',e=>e.dataset.unit),'2|w1','the first unit of lesson 2 is not marked');
     assert.equal(await a.page.$$eval('#ul-1 .unode.done',e=>e.length),await a.page.evaluate(()=>lessonUnits('1').length),'a stamped lesson is not all done');
     assert.ok(!(await a.page.$('.ulesson.locked, [data-jump]')),'a lesson is locked');
-    assert.match(await a.text('.tcta'),/Pokračuj: Lekce 2 · Slova 1/);assert.match(await a.text('#ul-1 .ulh'),/Lekce 1 · Splněno/);assert.ok(!(await a.page.$('.ulh button')),'the lesson card still has a button');assert.ok(await a.page.$('.jgoal [data-go="hsktest"]'),'no goal');
+    assert.match(await a.text('.tcta'),/Pokračuj: Lekce 2 · Slova 1/);assert.match(await a.text('#ul-1 .ulh'),/Lekce 1 · Splněno/);assert.ok(!(await a.page.$('.ulh button:not(.uhome)')),'the lesson card still has a button (other than Home)');assert.ok(await a.page.$('.jgoal [data-go="hsktest"]'),'no goal');
     assert.equal(await a.page.evaluate(()=>document.documentElement.scrollWidth),390,'the path is wider than the screen');
     await a.page.click('.unode.cur');await a.page.waitForSelector('.nsheet .usheet');assert.match(await a.text('.usheet'),/Slova 1.*Začít/);
     await a.page.click('.nsheet [data-ugo]');await a.page.waitForSelector('.ubar');noErrors(a)}finally{await a.close()}
@@ -103,9 +103,13 @@ module.exports=[
 ['Your path: the Home button stays in view while scrolling, and a place up in the header opens the path at the current unit',async t=>{
   const a=await open(t,{pack:'cin1'});
   try{const p=a.page;await p.evaluate(()=>album());await p.evaluate(()=>scrollTo(0,4000));await p.waitForTimeout(300);
-    const r=await p.$eval('#mode .pathbar .back',b=>{const r=b.getBoundingClientRect();return [r.top,r.bottom]});
-    assert.ok(r[0]>=0&&r[1]<120,'the Home button is at the top of the screen after scrolling: '+r);
-    await p.click('#mode .pathbar .back');assert.ok(await p.isVisible('#home'),'it goes Home');
+    // the lesson header stuck at the top carries the Home button
+    const ok=await p.evaluate(()=>{const b=[...document.querySelectorAll('.ulh .uhome')].find(x=>{const r=x.getBoundingClientRect();return r.top>=0&&r.bottom<90});
+      if(!b)return false;const r=b.getBoundingClientRect();return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2).closest('.uhome')===b});
+    assert.ok(ok,'a Home button is at the top of the screen after scrolling, not covered');
+    assert.equal(await p.getAttribute('.ulh .uhome','aria-label'),'Domů');
+    await p.evaluate(()=>{const b=[...document.querySelectorAll('.ulh .uhome')].find(x=>{const r=x.getBoundingClientRect();return r.top>=0&&r.bottom<90});b.click()});
+    assert.ok(await p.isVisible('#home'),'it goes Home');
     // saved up in the header (where you scrolled to reach Home before): the path opens at the unit you are on instead
     await p.evaluate(()=>{state.pathAt={cin1:{l:'3',u:'w2'}};saveState();store.set('ic-pathy',{cin1:20});album()});await p.waitForTimeout(300);
     const cur=await p.$eval('.unode.cur',e=>{const r=e.getBoundingClientRect();return [r.top,r.bottom,innerHeight]});
