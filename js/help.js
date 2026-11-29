@@ -135,7 +135,7 @@ function iosHint(){
   if((!IOS_SAFARI&&!can)||STANDALONE()||installed||(s&&(s.x||s.day!==t))){box.innerHTML='';return}
   if(!s)store.set('ic-ioshint',{day:t});
   box.innerHTML=IOS_SAFARI?`<section class="nudge ioshint" aria-labelledby="ioh"><div class="nutop"><span class="nuic">${IOS_ICON}</span><div><h2 id="ioh">Add it to your Home Screen</h2>
-      <p class="nusum">In Safari, tap Share (the square with an arrow), then Add to Home Screen. The app then opens like any other, full screen. On an iPhone, reminders only work this way.</p></div>
+      <p class="nusum">In Safari, tap Share (the square with an arrow), then Add to Home Screen. The app then opens like any other, full screen.</p></div>
       <button class="nux" id="iosx" type="button" aria-label="Close">×</button></div></section>`
     :`<section class="nudge ioshint" aria-labelledby="ioh"><div class="nutop"><span class="nuic">${INSTALL_ICON}</span><div><h2 id="ioh">Install the app</h2>
       <p class="nusum">It gets its own icon and opens full screen, like any other app. Reminders also come more reliably.</p></div>
@@ -147,7 +147,7 @@ function iosHint(){
 function installHtml(){
   if(STANDALONE()||installed)return '<h3>Add to Home Screen</h3><p class="hint">The app is on your Home Screen ✓</p>';
   if(installEv)return '<h3>Add to Home Screen</h3><p class="hint">Install the app: it gets its own icon, opens full screen and reminders come more reliably.</p><div class="btns"><button class="btn ghost" type="button" data-install>Install</button></div>';
-  const steps=IOS?(IOS_SAFARI?'In Safari, tap Share (the square with an arrow), then Add to Home Screen.':'Open this page in Safari, tap Share (the square with an arrow), then Add to Home Screen.')+' On an iPhone, reminders only work this way.'
+  const steps=IOS?(IOS_SAFARI?'In Safari, tap Share (the square with an arrow), then Add to Home Screen.':'Open this page in Safari, tap Share (the square with an arrow), then Add to Home Screen.')
     :ANDROID?'In Chrome, open the menu ⋮ and tap Add to Home screen (or Install app). In Samsung Internet: menu ☰ → Add page to → Home screen. In Firefox: menu ⋮ → Install.'
     :'In Chrome or Edge, click the install icon at the right end of the address bar, or open the menu and choose Install. In Safari on a Mac: File → Add to Dock.';
   return `<h3>Add to Home Screen</h3><p class="hint">${steps}</p>`;

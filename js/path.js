@@ -55,7 +55,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lsheet]');
    button at the bottom always starts the next unit; the page opens where you are. */
 function album(){lessonRestore();
   const got=PL.filter(x=>sealOf(x.l)).length,now=unitNow();let k=0;
-  open(bar(0,'','‹ Home')+`<div class="journey"><div class="jhead"><div class="jtop"><p class="eyebrow">Your path</p>${pyBtn()}</div><h2>${esc(PATH.story)}</h2><p class="hint">${esc(PATH.intro)}</p>
+  open(bar(0,'','‹ Home').replace('class="bar"','class="bar pathbar"')+`<div class="journey"><div class="jhead"><p class="eyebrow">Your path</p><h2>${esc(PATH.story)}</h2><p class="hint">${esc(PATH.intro)}</p>
       <div class="jprog"><span class="jbar"><i style="width:${Math.round(got/PL.length*100)}%"></i></span><b>${esc(`${got} / ${PL.length} seals`)}</b></div></div>
     ${SEAL_CHAPTERS.map(([cn,ls,story],ci)=>`<section class="jch"><div class="jchh"><p class="jnum" lang="zh-Hans" aria-label="${esc(`Chapter ${ci+1}`)}"><span>第${'一二三四五六七八九十'[ci]}章</span></p><h3>${esc(cn)}</h3><p class="jq">„<span>${esc(story)}</span>“</p></div>
       ${ls.map(l=>{const h=lessonPathHtml(l,k);k+=lessonUnits(l).length;return h}).join('')}</section>`).join('')}
@@ -64,7 +64,9 @@ function album(){lessonRestore();
     <div class="tdock"><button class="tcta" id="tcta" type="button"><span class="tsign" lang="zh-Hans">${unitGlyph(now.l,now.u)}</span><span class="ttx"><b><span>${esc(`Continue: ${LNAME(now.l)}`)}</span> · <span>${esc(unitName(now.l,now.u))}</span></b><small${now.u.kind==='w'?' class="han"':''}>${esc(unitWords(now.l,now.u))}</small></span><span class="tar" aria-hidden="true">›</span></button></div></div>`);
   $('tcta').onclick=()=>now.u.kind==='f'?startStep(now.l,'final'):unitRun(now.l,now.u.id);
   // the path opens where you left it: the place you scrolled to, or (after playing a unit) the unit you are on now
-  store.set('ic-onpath',PACK);const y=(store.get('ic-pathy',{})||{})[PACK];
+  store.set('ic-onpath',PACK);let y=(store.get('ic-pathy',{})||{})[PACK];
+  // a position up in the header is not a place on the path (you scrolled up there to leave): then open at the unit you are on
+  const top=M().querySelector('.jch');if(y!=null&&top&&y<top.offsetTop-80)y=null;
   if(y!=null)window.scrollTo(0,y);else{const cur=M().querySelector('.unode.cur');if(cur&&cur.getBoundingClientRect().top>innerHeight*.6)cur.scrollIntoView({block:'center'})}
 }
 /* where you are on Your path is kept in this browser: the scroll position of the path (ic-pathy, per course, forgotten

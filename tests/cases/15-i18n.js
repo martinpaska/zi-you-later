@@ -86,7 +86,7 @@ module.exports=[
   const ios=standalone=>new Function(`Object.defineProperty(Navigator.prototype,'userAgent',{get:()=>${JSON.stringify(UA)}});Object.defineProperty(Navigator.prototype,'standalone',{get:()=>${standalone}})`);
   let a=await open(t,{lang:'cs',init:ios(false)});
   try{const p=a.page;assert.equal(await p.isVisible('#ioshint .ioshint'),true,'shown on an iPhone in Safari');
-    const txt=await a.text('#ioshint');assert.match(txt,/Přidej si ji na plochu/);assert.match(txt,/připomínky/);
+    const txt=await a.text('#ioshint');assert.match(txt,/Přidej si ji na plochu/);assert.match(txt,/Sdílet/);
     await p.click('#iosx');assert.equal(await p.$('#ioshint .ioshint'),null);
     await p.evaluate(()=>renderHome());assert.equal(await p.$('#ioshint .ioshint'),null,'closed for good');
     // shown on one day only: on a later day it does not come back
@@ -100,7 +100,7 @@ module.exports=[
 ['the new texts (privacy, report, Home Screen hint) have Czech',async t=>{
   const a=await open(t,{lang:'cs'});
   try{const miss=await a.page.evaluate(()=>['Privacy','Report a problem','Report a problem on this screen','What is stored and who can see it:','Add it to your Home Screen','Home',
-      'In Safari, tap Share (the square with an arrow), then Add to Home Screen. The app then opens like any other, full screen. On an iPhone, reminders only work this way.'].filter(s=>T(s)==null));
+      'In Safari, tap Share (the square with an arrow), then Add to Home Screen. The app then opens like any other, full screen.'].filter(s=>T(s)==null));
     assert.deepEqual(miss,[],'not translated:\n'+miss.join('\n'));
     assert.equal(await a.text('#home footer [data-privacy]'),'Soukromí');
     await a.page.evaluate(()=>authForm('up'));assert.match(await a.text('#mode'),/Co se ukládá a kdo to vidí: Soukromí/);assert.deepEqual(a.errors,[])}finally{await a.close()}
