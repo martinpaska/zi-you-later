@@ -128,12 +128,13 @@ function sheetFocus(sh){sh._back=document.activeElement;const list=()=>[...sh.qu
   setTimeout(()=>{if(sh.isConnected&&!sh.contains(document.activeElement)){const l=list();(l.find(e=>!e.matches('[aria-label*="Previous"],[disabled]'))||l[0]||sh).focus()}},0);
   sh.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const l=list();if(!l.length){e.preventDefault();return}const a=l[0],z=l[l.length-1];
     if(!sh.contains(document.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}})}
-/* details sheet for one item in a list, with ‹ › to step through it */
-function infoSheet(list,i){
+/* details sheet for one item in a list, with ‹ › to step through it; o.rad (from Radicals): a character is drawn with its
+   radical in the accent colour */
+function infoSheet(list,i,o={}){
   const saved=keyHandler;
   const sh=document.createElement('div');sh.className='wsheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Details');
   document.body.appendChild(sh);document.body.style.overflow='hidden';sheetFocus(sh);
-  const close=()=>{sh.remove();document.body.style.overflow='';keyHandler=saved;if(sh._back&&sh._back.isConnected)sh._back.focus()};
+  const close=()=>{sh.remove();if(!document.querySelector('.wsheet,.nsheet'))document.body.style.overflow='';keyHandler=saved;if(sh._back&&sh._back.isConnected)sh._back.focus()};
   sh.onclick=e=>{if(e.target===sh)close()};
   const go=d=>{const k=i+d;if(k<0||k>=list.length)return;i=k;draw();speak(list[i])};
   // a word from "Words with this character" opens here, in the same sheet; ‹ goes back to where you came from
@@ -142,10 +143,10 @@ function infoSheet(list,i){
   function draw(){
     const x=list[i],m=mastery(x),from=trail.length?trail[trail.length-1]:null;
     sh.innerHTML=`<div class="wpanel infop">${from?`<button class="link ifback" id="ifb" type="button">‹ Back to <span class="han">${hzHtml(from.list[from.i])}</span></button>`:''}<div class="row"><button class="btn ghost" id="ifp" ${i?'':'disabled'} aria-label="Previous">‹</button><span class="tag">${kindLabel(x)} · ${LNAME(x.l)} · ${i+1} / ${list.length}</span><button class="btn ghost" id="ifn" ${i<list.length-1?'':'disabled'} aria-label="Next">›</button></div>
-      <span class="${bigClass(x)} han">${hzHtml(x)}</span>${backHtml(x,true)}
+      <span class="${bigClass(x)} han">${o.rad&&x.kind==='c'&&radSvg(hz(x))||hzHtml(x)}</span>${backHtml(x,true)}
       <p class="hint">${m===2?'✓ Known':m===1?'Learning':'New'}</p>
       <div class="btns"><button class="btn ghost" id="ifplay">${PLAY} Play</button><button class="btn ghost" id="iftw">${PEN}Try writing</button><button class="starbtn" id="ifstar" aria-pressed="${starred(x)}">★ star</button></div>
-      <div class="infox">${hookHtml(x)+relatedHtml(x)+exampleHtml(x,4)}</div>
+      <div class="infox">${(x.kind==='c'?charPartsHtml(x):'')+hookHtml(x)+relatedHtml(x)+exampleHtml(x,4)}</div>
       <button class="btn" id="ifx" style="align-self:stretch">Close</button></div>`;
     $('ifx').onclick=close;$('ifp').onclick=()=>go(-1);if($('ifb'))$('ifb').onclick=()=>{const t=trail.pop();list=t.list;i=t.i;draw();top();speak(list[i])};$('ifn').onclick=()=>go(1);
     $('ifplay').onclick=()=>speak(x);$('iftw').onclick=()=>tryWrite(x);

@@ -3,13 +3,13 @@
 const ALSO=new Map();for(const x of CH)for(const p of (COMP[x.s]||['',[]])[1]){const a=ALSO.get(p[0])||[];if(!a.some(y=>y.s===x.s))a.push(x);ALSO.set(p[0],a)}
 function partsHtml(x){
   const h=v=>[...v].filter(isHan).join(''),c=h(state.script==='t'?x.t:x.s),d=COMP[c]||COMP[h(x.s)];
-  const pic=PICT[h(x.s)],svg=PICTSVG[h(x.s)];if(pic)return `<div class="ex"><span class="eyebrow">Picture character</span>${svg?`<div class="evo" aria-hidden="true"><svg class="pict" viewBox="0 0 100 100">${svg}</svg><span class="arr">→</span><span class="han evoc">${esc(c)}</span></div>`:''}<p style="margin:4px 0 0">${esc(c)} started as a drawing of ${esc(pic)}.${svg?' Tap the drawing to see it again.':' Picture the old drawing when you see it.'}</p></div>`;
-  if(!d||!d[1].length)return `<div class="ex"><span class="eyebrow">Built from</span><p>${esc(c)} is a basic shape of its own, not made of smaller parts. Basic shapes like this turn up inside many other characters, so it is worth knowing well.</p></div>`;
+  const pic=PICT[h(x.s)],svg=PICTSVG[h(x.s)];if(pic)return `<div class="ex"><span class="eyebrow">Picture character</span>${svg?`<div class="evo" aria-hidden="true"><svg class="pict" viewBox="0 0 100 100">${svg}</svg><span class="arr">→</span><span class="han evoc">${esc(c)}</span></div>`:''}<p style="margin:4px 0 0">${esc(c)} started as a drawing of ${esc(pic)}.${svg?' Tap the drawing to see it again.':' Picture the old drawing when you see it.'}</p>${radLinkHtml(x)}</div>`;
+  if(!d||!d[1].length)return `<div class="ex"><span class="eyebrow">Built from</span><p>${esc(c)} is a basic shape of its own, not made of smaller parts. Basic shapes like this turn up inside many other characters, so it is worth knowing well.</p>${radLinkHtml(x)}</div>`;
   const snd=d[1].find(p=>p[3]==='sound');
   return `<div class="ex"><span class="eyebrow">Built from${d[0]?' · '+esc(d[0]):''}</span><div class="parts">${d[1].map(([p,py,g,r])=>{const also=(ALSO.get(p)||[]).filter(y=>y.s!==x.s).slice(0,4);
       return `<div class="part"><span class="han pc">${esc(p)}</span>${PICTSVG[p]?`<svg class="mini" viewBox="0 0 100 100" aria-hidden="true">${PICTSVG[p]}</svg>`:''}<div><b>${esc(g||'a shape')}</b>${py?` <span class="muted">${esc(py)}</span>`:''}${r?` <span class="role ${r}">${r==='sound'?'sound hint':'meaning hint'}</span>`:''}${also.length?`<small class="muted">also in ${also.map(y=>`<span class="han">${hz(y)}</span>`).join(' ')}</small>`:''}</div></div>`}).join('')}</div>
     ${IDEO[h(x.s)]?`<p class="story"><b>Why it means “${esc(short(x.en))}”:</b> ${esc(IDEO[h(x.s)])}</p>`:''}
-    ${snd&&!IDEO[h(x.s)]?`<p class="hint">${esc(snd[0])} hints at the sound (${esc(snd[1])}), the other part hints at the meaning. Most characters work like this.</p>`:''}</div>`;
+    ${snd&&!IDEO[h(x.s)]?`<p class="hint">${esc(snd[0])} hints at the sound (${esc(snd[1])}), the other part hints at the meaning. Most characters work like this.</p>`:''}${radLinkHtml(x)}</div>`;
 }
 function wordPartsHtml(x){
   const cs=[...(state.script==='t'?x.t:x.s)].filter(isHan),syl=sylsOf(x.p);
