@@ -1,4 +1,5 @@
-# Builds fonts/ziyoukai.woff2: every Chinese character the app uses on startup, drawn from the same stroke data as the
+# Builds fonts/ziyoukai.woff2: every Chinese character the app uses on startup (and the radical forms of the Radicals
+# screen, fonts/radical-forms.txt, written by radicals/build.py), drawn from the same stroke data as the
 # stroke-order animations (strokes.json, plus hanzi-writer-data for characters not in it), strokes merged into one outline.
 # It also builds fonts/ziyoukai-hsk<N>.woff2 for every pack that is loaded only when chosen (packs/hsk<N>.js, HSK 2 and up):
 # the characters of that pack that the main font does not have. js/packs.js adds it in front of the main font.
@@ -15,7 +16,7 @@ from fontTools.svgLib.path import parse_path
 import pathops
 repo=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d=json.load(open(repo+'/strokes.json'))
-han=lambda s:sorted(set(c for c in s if '㐀'<=c<='鿿'))
+han=lambda s:sorted(set(c for c in s if '㐀'<=c<='鿿' or '⺀'<=c<='⻿'))   # (CJK Radicals Supplement too: the radical forms, e.g. ⺮)
 read=lambda f:open(f,encoding='utf8').read()
 def strokes(c,own={}):
     if c in d:return d[c]['strokes']
@@ -55,7 +56,7 @@ def build(chars,out,own={}):
     fb.save(out)
     print(os.path.relpath(out,repo)+':',len(order)-1,'glyphs; missing',''.join(miss),os.path.getsize(out),'bytes')
     return set(chr(k) for k in cmap)
-s=read(repo+'/index.html')+''.join(read(f) for f in sorted(glob.glob(repo+'/js/*.js')))+read(repo+'/grammar-practice.json')+(read(sys.argv[2]) if len(sys.argv)>2 else '')
+s=read(repo+'/index.html')+''.join(read(f) for f in sorted(glob.glob(repo+'/js/*.js')))+read(repo+'/grammar-practice.json')+read(repo+'/fonts/radical-forms.txt')+(read(sys.argv[2]) if len(sys.argv)>2 else '')
 main=build(han(s),repo+'/fonts/ziyoukai.woff2')
 for f in sorted(glob.glob(repo+'/packs/hsk*.js')):
     n=re.search(r'(hsk\d+)\.js$',f).group(1);P=repo+'/packs/'+n

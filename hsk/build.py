@@ -187,6 +187,7 @@ for c in need:
     f=os.path.join(hwd,c+'.json') if hwd else None
     if f and os.path.exists(f):
         d=json.load(open(f,encoding='utf8'));v={'strokes':d['strokes'],'medians':d['medians']};add+=1
+        if d.get('radStrokes'):v['radStrokes']=d['radStrokes']   # the radical's strokes (the Radicals screen colours them)
         if LEVEL==1:S[c]=v
         else:own[c]=v
     elif c in chars or any(c in x[1] for x in wd):errs.append(f'no stroke data for {c}' if hwd else f'no stroke data for {c} (pass the hanzi-writer-data folder)')
