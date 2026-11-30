@@ -144,6 +144,9 @@ def segment(text,lesson,names,where,strict=True):
             out.append(dict(w=w,p=p,k='',l=0,en='name',kind=kind));continue
         if kind=='num':
             if mark:err(where,'a number needs no mark: '+w)
+            # numbers: 0–99 are taught in Lesson 3 (the digits in the Intro), 百 "hundred" is a word of Lesson 9
+            if '百' in w and lesson<min(e['l'] for e in LEX['百']):err(where,'"%s": 百 is a word of Lesson %d'%(w,min(e['l'] for e in LEX['百'])))
+            if len(w)>1 and lesson<3:err(where,'"%s": numbers above ten come in Lesson 3'%w)
             ch=CHAR.get(w) if len(w)==1 else None
             out.append(dict(w=w,p=numpy(w),k=ch[0] if ch else '',l=0,en=numen(w),kind=kind));continue
         if kind=='comp':

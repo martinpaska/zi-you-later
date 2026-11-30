@@ -130,7 +130,7 @@ module.exports=[
           if(!/[㐀-鿿]/.test(zh)){assert.ok(/^[，。？！、：“”]$/.test(zh),where+': punctuation '+zh);continue}
           if(!wl){   // not a course word: a name, a number or 你们
             if(COMP[zh]){if(+l<3||py!==COMP[zh])bad.push(where+' '+zh);continue}
-            if(NUM.test(zh)){if(gloss!==String(+gloss)||(k0&&!C.has(k0)))bad.push(where+' number '+zh);continue}
+            if(NUM.test(zh)){if(gloss!==String(+gloss)||(k0&&!C.has(k0))||(zh.includes('百')&&+l<9)||(zh.length>1&&+l<3))bad.push(where+' number '+zh+' (百 is Lesson 9, numbers above ten Lesson 3)');continue}
             if(gloss!=='name'||!/^[A-ZĀÁǍÀ]/.test(py))bad.push(where+' not a word: '+zh+' '+py);continue}
           const k=k0||'w:'+zh+'|'+py,xs=W.get(k)||[],x=xs.find(e=>+e[0]===wl)||xs[0];
           if(!x){bad.push(where+' no such word: '+k);continue}
