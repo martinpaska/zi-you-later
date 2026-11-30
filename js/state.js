@@ -21,7 +21,7 @@ const saveSrs=()=>{store.set('ic-srs',srs);store.set('ic-stats',stats);cloudSave
    app installed) the worker then shows "N cards to review" once a day when nothing was studied yet. */
 const REMIND_OK='Notification' in window&&'serviceWorker' in navigator,REMIND_BG=REMIND_OK&&typeof ServiceWorkerRegistration!=='undefined'&&'periodicSync' in ServiceWorkerRegistration.prototype;
 function remindSave(){if(!('caches' in window))return;
-  try{const due=Object.values(srs).map(r=>r&&r.d).filter(Boolean).sort((a,b)=>a-b);
+  try{const due=Object.entries(srs).filter(([k,r])=>!SUPPK.has(k)||(r&&r.s)).map(([,r])=>r&&r.d).filter(Boolean).sort((a,b)=>a-b);
     caches.open('zyl-remind').then(c=>c.put('note',new Response(JSON.stringify({on:!!state.remind,lang:document.documentElement.lang==='cs'?'cs':'en',due,last:stats.last||''}),{headers:{'Content-Type':'application/json'}}))).catch(()=>{})}catch(e){}}
 async function remindSet(on){
   if(on){if(!REMIND_OK)return 'unsupported';const perm=await Notification.requestPermission();if(perm!=='granted'){state.remind=false;saveState();remindSave();return 'denied'}}
@@ -44,6 +44,7 @@ function rate(x,q){
   if(q==='again'){r.e=Math.max(1.3,r.e-.2);r.lp++;r.d=Date.now()+10*MIN}
   else{if(q==='hard')r.e=Math.max(1.3,r.e-.15);if(q==='easy')r.e+=.15;r.d=r.i?Date.now()+r.i*DAY:Date.now()+10*MIN}
   r.n++;r.u=Date.now();
+  if(x.supp){saveSrs();return}   // an extra word keeps its own schedule but adds nothing to the day's count, the streak or the totals
   stats.rev++;stats.total++;if(isNew)stats.nw++;{const h=stats.hist||(stats.hist={}),td=todayStr();h[td]=(h[td]||0)+1;for(const d in h)if(d<todayStr(new Date(Date.now()-14*DAY)))delete h[d]}
   const t=todayStr(),y=todayStr(new Date(Date.now()-DAY));
   if(stats.last!==t){stats.streak=stats.last===y?stats.streak+1:1;stats.last=t;stats.best=Math.max(stats.best||0,stats.streak)}
@@ -65,7 +66,9 @@ const seen=x=>{const r=rec(x);return r&&r.n>0};
 
 const setItems=()=>state.set==='w'?WD:CH;
 function basePool(set){const src=set==='c'?CH:set==='w'?WD:setItems(),u=new Set(),out=[];for(const x of src){if(!state.sel.has(x.l)||u.has(x.k))continue;u.add(x.k);out.push(x)}return out}
-function pool(){const b=basePool();return state.filter==='weak'?b.filter(x=>mastery(x)<2):state.filter==='star'?b.filter(starred):b}
+/* Extra words (Home › Extra words): while they are practised, pool() serves the chosen extra words instead of the selected lessons */
+let XPOOL=null;
+function pool(){if(XPOOL)return XPOOL;const b=basePool();return state.filter==='weak'?b.filter(x=>mastery(x)<2):state.filter==='star'?b.filter(starred):b}
 function twinGroups(items,noNeutral){
   const g={};for(const x of items){if(noNeutral&&!x.tone)continue;(g[x.syl]=g[x.syl]||[]).push(x)}
   return Object.entries(g).filter(([,a])=>new Set(a.map(x=>x.tone)).size>1).sort((a,b)=>a[0].localeCompare(b[0])).map(([syl,a])=>({syl,items:a.sort((p,q)=>(p.tone||5)-(q.tone||5))}));

@@ -3,12 +3,20 @@
 /* id: a new id makes the sheet open once after the update; d: the real date shown on the card; t: title.
    The newest entry is the big card on top: art (a home tile's picture), what, where, go (what "Try it" opens). */
 const NEWS=[
-  {id:'2026-11-29',d:'2026-11-29',t:'Reading: two texts for every lesson',art:'reading',go:()=>PACK==='cin1'?reading():packSheet(),
+  {id:'2026-11-29c',d:'2026-11-29',t:'Reading: two texts for every lesson',art:'reading',go:()=>PACK==='cin1'?reading():packSheet(),
     what:'New in Chinese 1: Reading, with two short texts for each of Lessons 1–10, like the dialogues in the textbook. Read them with tone colours and pinyin, listen to them, then answer a few questions.',
     where:'Home › Reading',
     items:['The texts are new, written for this app on the topics of each lesson, with only the words and grammar you know by then. The textbook\'s own dialogues stay in your textbook.',
       'Tap a word to see its pinyin, meaning and lesson, and put it among your flashcards with ☆. New words of the lesson are underlined in red.',
       'Switch pinyin, the translation and 简/繁 on and off, play one line or the whole text at your speed. After the questions the text gets a red 读 seal.']},
+  {id:'2026-11-29b',d:'2026-11-29',t:"Extra words for Chinese 1",go:()=>{if(PACK==='cin1')extraWords();else packSheet()},
+    what:"The supplementary “How About You?” words of Integrated Chinese 1/1, 80 of them, now in the app by theme: countries, jobs, holidays, drinks, languages, clothes and more.",
+    where:"Home › Extra words",
+    items:["Practise them with Flashcards, Writing or Match, one theme or all of them.", "They are optional: they never count in your lessons, tests, seals, progress or the leaderboard.", "In the Vocabulary list, every lesson has its extra words folded away at the bottom, marked “extra”.", "Star an extra word and, once you have practised it, it comes back in Today’s review."]},
+  {id:'2026-11-29',d:'2026-11-29',t:'Radicals: every character by its radical',art:'radicals',go:()=>radicals(),
+    what:'A new screen lists the radicals (部首) of your course. Tap one to see every character that has it, lesson by lesson.',
+    where:'Home › Learn something new › Radicals',
+    items:['Each radical shows its forms (水 and 氵, 言 and 讠), its pinyin, its meaning and what it usually tells you about a character.','The characters are drawn with the radical in red. Tap one for its details.','Search by radical, pinyin or meaning, and show only the lessons you have had so far.',"A character's details now link to its radical and the other characters with it."]},
   {id:'2026-11-28b',d:'2026-11-28',t:'Your path: go anywhere',go:()=>album(),
     what:'Every lesson and unit on Your path is open: jump wherever you like, and the path goes on from where you last played.',
     where:'Home › Your path',
