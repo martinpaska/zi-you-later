@@ -37,7 +37,7 @@ function sayText(t,slow){
   UTT=u;u.onend=u.onerror=()=>{if(UTT===u)UTT=null};
   unmuteIOS();speechSynthesis.cancel();speechSynthesis.speak(u);
 }
-function stopAudio(){HT_PLAY=null;try{speechSynthesis.cancel()}catch(e){}UTT=null}
+function stopAudio(){HT_PLAY=null;RD_PLAY=null;try{speechSynthesis.cancel()}catch(e){}UTT=null}
 // a character with several readings is read through a homophone (ALT) so the voice says the reading taught here
 // two entries with the same writing and a different reading (得 de / děi) would be said alike by the voice: each is said through a text
 // that is read the way it is meant (的 is read de; 得去 is read děi qù). A test makes sure no two entries that are written alike sound alike.

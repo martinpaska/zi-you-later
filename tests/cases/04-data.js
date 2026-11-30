@@ -105,7 +105,72 @@ module.exports=[
   for(const x of [...CIN1.ch,...CIN1.wd])assert.ok(ls.has(String(x[0])),'unknown lesson '+x[0]);
   for(const l of ls)assert.ok(CIN1.ch.some(c=>String(c[0])===l),'no characters in lesson '+l);
   assert.ok(CIN1.ch.length>=390&&CIN1.wd.length>=360&&CIN1.st.length>=150);
-  for(const f of ['examples.json','phonetics.json','grammar1.json','grammar-practice.json','strokes.json','manifest.webmanifest'])json(f);
+  for(const f of ['examples.json','phonetics.json','grammar1.json','reading.json','grammar-practice.json','strokes.json','manifest.webmanifest'])json(f);
+}],
+['Chinese 1 reading texts (reading.json): two per lesson; every word is a course word of that lesson or earlier, a name, a number or 你们/他们/她们; the pinyin is the word list\'s',()=>{
+  // the same gate as reading/build.py, done again on the built file (it guards hand edits of reading.json and of the word list)
+  const R=json('reading.json').texts,src=read('reading/texts.txt'),NUM=/^[零一二三四五六七八九十百两]+$/,COMP={'你们':'nǐmen','他们':'tāmen','她们':'tāmen'};
+  const G=vm.runInNewContext(read('js/grammar-data.js')+';GRAMMAR_CIN1',{HSK:null}),gl={};for(const [l,ps] of Object.entries(G))for(const p of ps)gl[p.t]=+l;
+  const W=new Map();for(const w of CIN1.wd){const k='w:'+w[1]+'|'+w[2];W.set(k,[...(W.get(k)||[]),w])}const C=new Map(CIN1.ch.map(c=>['c:'+c[1]+'|'+c[3],c]));
+  // every reading of a word as it may stand in a text: 点(儿) diǎn / diǎnr, 太…了 tài / le, 唱歌(儿) chàng / gē (verb + object apart)
+  const forms=(w,p)=>{const out=[];const add=(a,b)=>{out.push([a,b.trim()]);const zs=[...a],ps=b.trim().split(/\s+/);if(zs.length===ps.length&&ps.length>1)zs.forEach((z,i)=>out.push([z,ps[i]]))};
+    const both=(a,b)=>{const m=a.match(/^(.*)\((.*)\)(.*)$/),n=b.match(/^(.*)\((.*)\)(.*)$/);if(m){add(m[1]+m[3],n?n[1]+n[3]:b);add(m[1]+m[2]+m[3],n?n[1]+n[2]+n[3]:b)}else add(a,b)};
+    const ws=w.split('…'),ps=p.split('…');ws.forEach((x,i)=>both(x.trim(),ps[i]||''));return out};
+  let texts=0;const bad=[];
+  assert.deepEqual(Object.keys(R),['1','2','3','4','5','6','7','8','9','10']);
+  for(const [l,ts] of Object.entries(R)){assert.deepEqual(ts.map(t=>t.id),[l+'a',l+'b'],'texts of lesson '+l);
+    for(const t of ts){texts++;const where=t.id;
+      assert.ok(t.title&&['dialogue','diary','letter','email'].includes(t.kind)&&t.min>0&&t.lines.length>=6&&t.lines.length<=12,where+': title, kind, length');
+      assert.ok(src.includes('=== '+t.id+'\ntitle: '+t.title+'\n'),where+': reading.json is older than reading/texts.txt (run python3 reading/build.py)');
+      for(const g of t.grammar)assert.ok(gl[g]&&gl[g]<=+l,where+': grammar point not taught by lesson '+l+': '+g);
+      if(t.kind==='dialogue')assert.ok(new Set(t.lines.map(x=>x.sp&&x.sp[0])).size>=2,where+': a dialogue with one speaker');
+      const all=t.lines.map(x=>x.w.map(w=>w[0]).join(''));
+      for(const line of t.lines){assert.ok(line.en,where+': a line without translation');
+        for(const w of line.w){const [zh,py,wl,k0,gloss]=w;
+          if(!/[㐀-鿿]/.test(zh)){assert.ok(/^[，。？！、：“”]$/.test(zh),where+': punctuation '+zh);continue}
+          if(!wl){   // not a course word: a name, a number or 你们
+            if(COMP[zh]){if(+l<3||py!==COMP[zh])bad.push(where+' '+zh);continue}
+            if(NUM.test(zh)){if(gloss!==String(+gloss)||(k0&&!C.has(k0))||(zh.includes('百')&&+l<9)||(zh.length>1&&+l<3))bad.push(where+' number '+zh+' (百 is Lesson 9, numbers above ten Lesson 3)');continue}
+            if(gloss!=='name'||!/^[A-ZĀÁǍÀ]/.test(py))bad.push(where+' not a word: '+zh+' '+py);continue}
+          const k=k0||'w:'+zh+'|'+py,xs=W.get(k)||[],x=xs.find(e=>+e[0]===wl)||xs[0];
+          if(!x){bad.push(where+' no such word: '+k);continue}
+          if(+x[0]!==wl||wl>+l){bad.push(`${where} ${zh}: lesson ${x[0]} (text ${l}, says ${wl})`);continue}
+          const f=forms(x[1],x[2]).filter(([a])=>a===zh).map(([,b])=>b);
+          // the tone changes the app's sentences show: 不 bú/bu, 个 ge
+          const ok=f.includes(py)||(zh==='不'&&['bú','bu'].includes(py))||(zh==='个'&&py==='ge');
+          if(!ok)bad.push(`${where} ${zh} ${py}: the word list has ${x[1]} ${x[2]}`)}}
+      assert.ok(t.q.length>=3&&t.q.length<=4,where+': '+t.q.length+' questions');
+      for(const q of t.q){assert.ok(q.o.length>=3&&new Set(q.o).size===q.o.length,where+': options '+q.o);
+        if(q.t==='mc')assert.ok(/\?$/.test(q.q),where+': '+q.q);
+        else{assert.equal(q.t,'gap');const s=q.w.map(w=>w[0]).join('');assert.ok(all.some(a=>a.includes(s)),where+': the gap sentence is not in the text: '+s);
+          for(const [a,b] of q.g){assert.ok(a>=0&&b<=q.w.length&&a<b,where+': gap range');assert.equal(q.w.slice(a,b).map(w=>w[0]).join(''),q.o[0],where+': the gap is not the right answer')}}}}}
+  assert.deepEqual(bad,[],'\n'+bad.join('\n'));assert.equal(texts,20);
+}],
+['Chinese 1: exactly 80 extra words ("s"), with stroke data, traditional forms and valid pinyin, none of them in a lesson\'s count',()=>{
+  const X=CIN1.wd.filter(w=>w[5]==='s'),core=CIN1.wd.filter(w=>w[5]!=='s'),S=json('strokes.json');
+  assert.equal(X.length,80,'extra words: '+X.length);
+  assert.deepEqual([...new Set(CIN1.wd.map(w=>w[5]))].sort(),['m','p','s'],'the 6th field of a word is m, p or s');
+  assert.ok(X.some(w=>w[1]==='骑摩托车')&&X.some(w=>w[1]==='骑自行车'),'骑摩托车 and 骑自行车 are extra words');
+  const per={};for(const w of X)per[w[0]]=(per[w[0]]||0)+1;
+  assert.deepEqual(per,{1:11,2:8,3:4,4:4,5:6,6:10,7:8,8:8,9:14,10:7},'extra words per lesson');
+  // none is also a word of the lessons, and the lessons keep their 361 different words (the count on the course card)
+  const coreH=new Set(core.map(w=>w[1])),again=[...X.filter(w=>coreH.has(w[1])).map(w=>w[1])];assert.deepEqual(again,[],'also a lesson word: '+again.join(' '));
+  assert.equal(new Set(core.map(w=>w[1]+'|'+w[2])).size,361,'lesson words');
+  assert.equal(new Set(X.map(w=>w[1])).size,80,'an extra word twice');
+  // stroke data for every character, simplified and traditional
+  const miss=[...new Set(X.flatMap(w=>[...w[1]].flatMap(c=>[c,CIN1.t2[c]||c])))].filter(c=>isHan(c)&&!S[c]);assert.deepEqual(miss,[],'no strokes for: '+miss.join(''));
+  // pinyin: only real syllables of Mandarin (with an allowed tone, or neutral), one per character (儿 of erhua is part of the syllable)
+  const V='aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ',SYL=new RegExp(`(?:[zcs]h|[bpmfdtnlgkhjqxrzcsyw])?[${V}]+(?:ng(?![${V}])|n(?![${V}])|r(?![${V}]))?`,'gi');
+  const MK={};'āáǎàa ēéěèe īíǐìi ōóǒòo ūúǔùu ǖǘǚǜü'.split(' ').forEach(g=>[...g].forEach((c,i)=>MK[c]=[g[4],i<4?i+1:0]));
+  const OK={};for(const l of read('phonetics/syllables.txt').split('\n'))if(l&&l[0]!=='#'){const t=l.trim().split(/\s+/);for(let i=0;i+1<t.length;i+=2)OK[t[i]]=t[i+1]}
+  for(const [,h,p] of X){const plain=p.replace(/\(r\)$/,''),syl=plain.match(SYL)||[];
+    assert.match(plain.replace(SYL,''),/^(T-)?[\s']*$/,'stray letters in '+p);
+    for(const m of syl){let b='',tone=0;for(const c of m.toLowerCase()){if(MK[c]){b+=MK[c][0];tone=tone||MK[c][1]}else b+=c}
+      if(b.endsWith('r')&&b!=='er')b=b.slice(0,-1);
+      assert.ok(OK[b]!==undefined||/^(yi|wu|yu|ya|ye|yao|you|yan|yin|yang|ying|yong|wa|wo|wai|wei|wan|wen|wang|weng|yue|yuan|yun|ju|qu|xu|jue|que|xue|juan|quan|xuan|jun|qun|xun|zhi|chi|shi|ri|zi|ci|si)$/.test(b),'not a syllable: '+m+' in '+p);
+      if(tone&&OK[b])assert.ok(OK[b].includes(String(tone)),`${m} (${b}${tone}) in ${p}`)}
+    const n=[...h.replace('(儿)','')].filter(isHan).length-(/r$/.test(plain)&&h.includes('儿')?1:0);
+    assert.equal(syl.length,n,'syllables and characters differ: '+h+' '+p)}
 }],
 ['strings-cs.js: every Czech string is a non-empty string (a hole or a stray value breaks the translator)',()=>{
   const CS=lit('js/strings-cs.js','CS'),bad=Object.entries(CS).filter(([k,v])=>typeof v!=='string'||!v.trim()||!k.trim());
