@@ -65,14 +65,14 @@ names: 小美=Xiǎoměi; 大文=Dàwén
 @小美 是我家的{de}照片。我爸爸是律师，我妈妈是医生。 | It's a photo of my family. My dad is a lawyer, and my mum is a doctor.
 @大文 这个孩子是谁？ | Who is this child?
 @小美 他是我弟弟。我没有哥哥。 | He's my younger brother. I don't have an older brother.
-@大文 这两个女孩子呢？ | And these two girls?
-@小美 一个是我姐姐，一个是我妹妹。 | One is my older sister, and the other is my younger sister.
+@大文 你有姐姐妹妹吗？ | Do you have any sisters?
+@小美 有，我有一个姐姐，一个妹妹。 | Yes, I have an older sister and a younger sister.
 @大文 你姐姐也是医生吗？ | Is your older sister a doctor too?
 @小美 不是。我姐姐和{hé}妹妹都{dōu}是学生，我姐姐是大学生。 | No. My older sister and younger sister are both students. My older sister is a university student.
 ? Does Xiaomei have an older brother? | No, she doesn't. | Yes, she has one. | Yes, she has two.
 ? What does Xiaomei's father do? | He is a lawyer. | He is a teacher. | He is a doctor.
 ? Who in the family is a doctor? | Xiaomei's mother | Xiaomei's older sister | Xiaomei's father
-? gap | 这两＿女孩子呢？ | 个 | 口 | 的
+? gap | 我有一＿姐姐，一个妹妹。 | 个 | 口 | 的
 
 === 2b
 title: Dawen's family
@@ -87,7 +87,8 @@ names: 小美=Xiǎoměi; 大文=Dàwén
 @大文 她不工作，她是大学生。 | She doesn't work. She's a university student.
 @小美 你妈妈也是律师吗？ | Is your mum a lawyer too?
 @大文 不是，我妈妈是医生，我爸爸是老师。 | No, my mum is a doctor, and my dad is a teacher.
-@小美 我妈妈也是医生。 | My mum is a doctor too.
+@小美 你爸爸是英文老师吗？ | Is your dad an English teacher?
+@大文 是，他是英文老师。 | Yes, he's an English teacher.
 ? How many people are there in Dawen's family? | six | five | four
 ? What do Dawen's older brothers do? | They are both lawyers. | They are both doctors. | One is a lawyer, one is a doctor.
 ? What does Dawen's younger sister do? | She is a university student. | She is a lawyer. | She is a doctor.
@@ -100,8 +101,8 @@ grammar: Dates and time | Pronouns as modifiers and 的 (II) | The structure 我
 names: 小美=Xiǎoměi; 马明=Mǎ Míng
 @马明 小美，今天几{jǐ}月几{jǐ}号{hào}？ | Xiaomei, what's the date today?
 @小美 今天十月二号{hào}，星期五。明天是我的{de}生日。 | Today is Friday, October 2nd. Tomorrow is my birthday.
-@马明 明天是你的{de}生日？太好{hǎo}了{le}！ | Tomorrow is your birthday? That's great!
-@小美 明天晚上我请同学吃饭。你明天晚上有事儿吗？ | Tomorrow evening I'm taking my classmates out to dinner. Are you doing anything tomorrow evening?
+@马明 是吗？明天是你的{de}生日？ | Really? Tomorrow is your birthday?
+@小美 明天晚上我请你和{hé}同学吃饭。你有事儿吗？ | Tomorrow evening I'm taking you and some classmates out to dinner. Are you busy?
 @马明 我明天晚上没有事儿。晚饭几{jǐ}点{diǎn@3}？七点{diǎn@3}还是八点{diǎn@3}？ | I'm not doing anything tomorrow evening. What time is dinner? Seven or eight?
 @小美 八点{diǎn@3}。我们吃美国菜。 | Eight. We're having American food.
 @马明 太好{hǎo}了{le}，我很喜欢美国菜。谢谢你！ | Great, I really like American food. Thank you!
@@ -190,7 +191,7 @@ names: 小美=Xiǎoměi; 大文=Dàwén; 小文=Xiǎowén
 === 5b
 title: Waiting for Dawen
 kind: dialogue
-grammar: The adverb 才 | The particle 吧 | 一下 and (一)点儿 to soften | Adjectives as predicates
+grammar: The adverb 才 | The particle 吧 | 一下 and (一)点儿 to soften | The particle 了 (I)
 names: 小美=Xiǎoměi; 马明=Mǎ Míng; 大文=Dàwén; 金=Jīn
 @马明 小美，大文在{zài@5}哪儿？ | Xiaomei, where is Dawen?
 @小美 他在{zài@5}图书馆，八点{diǎn@3}才来。 | He's at the library. He won't come until eight.
@@ -198,8 +199,8 @@ names: 小美=Xiǎoměi; 马明=Mǎ Míng; 大文=Dàwén; 金=Jīn
 @小美 那{nà@4}我们喝点儿茶，聊天儿吧。 | Then let's have some tea and chat.
 @马明 好{hǎo}，谢谢！ | OK, thanks!
 @大文 小美，马明，你们好{hǎo}！这是我的{de}朋友金小姐。你们认识一下吧。 | Xiaomei, Ma Ming, hello! This is my friend Ms Jin. You should get to know each other.
-@金小姐 你们好{hǎo}！小美，你家很漂亮。 | Hello! Xiaomei, your home is very nice.
-@小美 谢谢！请坐{zuò@5}，请喝茶。 | Thank you! Please sit down and have some tea.
+@金小姐 你们好{hǎo}！小美，你弟弟呢？ | Hello! Xiaomei, where's your younger brother?
+@小美 他去打球了{le}。请坐{zuò@5}，请喝茶。 | He's gone to play ball. Please sit down and have some tea.
 ? Where is Dawen at first? | at the library | at school | at home
 ? What do Xiaomei and Ma Ming do while they wait? | They have tea and chat. | They watch TV. | They play ball.
 ? Who comes with Dawen? | his friend Ms Jin | his younger sister | his teacher
@@ -295,7 +296,7 @@ names: 马明=Mǎ Míng; 大文=Dàwén
 中午我在{zài@5}宿舍吃午饭，因为我太累了{le}。 | At noon I had lunch in my dorm, because I was too tired.
 下午我一边听音乐，一边写汉字。 | In the afternoon I listened to music while I wrote characters.
 晚上大文给{gěi@6}我打电话。他说星期六学校有一个音乐会。 | In the evening Dawen called me. He said there is a concert at school on Saturday.
-我很想去，所以我们星期六晚上一起去。 | I really want to go, so we're going together on Saturday evening.
+我也很想去，我们星期六晚上一起去。 | I really want to go too. We'll go together on Saturday evening.
 现在十一点{diǎn@3}了{le}。我很累，洗澡以后就睡觉。 | It's eleven o'clock now. I'm very tired. I'll go to bed right after my shower.
 ? What time did Ma Ming get up? | at half past eight | at eight o'clock | at half past seven
 ? Why did Ma Ming have lunch in his dorm? | He was too tired. | The dining hall was closed. | Dawen came to see him.
@@ -310,17 +311,17 @@ names: 小美=Xiǎoměi; 王=Wáng; 马明=Mǎ Míng
 姐姐： | Dear sister,
 你好{hǎo}！你的{de}学校怎么样？忙不忙？ | Hi! How is your school? Are you busy?
 我现在在{zài@5}北京学习中文。除了中文课以外，我还{hái}有音乐课。 | I'm studying Chinese in Beijing now. Besides my Chinese class, I also have a music class.
-王老师教{jiāo}得{de}很好{hǎo}。 | Teacher Wang teaches very well.
+我的{de}中文老师是王老师，她教{jiāo}得{de}很好{hǎo}。 | My Chinese teacher is Teacher Wang. She teaches very well.
 我现在会写很多{duō@7}汉字了{le}，可是我的{de}发音不太好{hǎo}。 | I can write a lot of characters now, but my pronunciation isn't very good.
-我的{de}同学马明是中国人，他常常帮我念课文。 | My classmate Ma Ming is Chinese. He often helps me read the lesson texts.
-周末我们一边听中国音乐，一边学唱中文歌。 | At the weekend we listen to Chinese music and learn to sing Chinese songs at the same time.
+我的{de}同学马明是中国人。我们常常一起去图书馆复习生词。 | My classmate Ma Ming is Chinese. We often go to the library together to review new words.
+周末我常常一边听音乐，一边写汉字。 | At the weekend I often write characters while I listen to music.
 你什么时候能来北京？ | When can you come to Beijing?
 你的{de}妹妹 | Your younger sister,
 小美 | Xiaomei
 十月三十号{hào} | 30 October
-? Besides Chinese, what class does Xiaomei have this semester? | a music class | a computer class | an English class
+? Besides Chinese, what other class does Xiaomei have? | a music class | a computer class | an English class
 ? What does Xiaomei say about her Chinese? | She can write a lot of characters, but her pronunciation isn't very good. | Her pronunciation is very good. | She can't write characters yet.
-? How does Ma Ming help Xiaomei? | He helps her read the lesson texts. | He writes letters for her. | He teaches her music.
+? Where do Xiaomei and Ma Ming often review new words? | in the library | at Xiaomei's home | in the classroom
 ? gap | 你什么时候＿来北京？ | 能 | 在 | 的
 
 === 9a
