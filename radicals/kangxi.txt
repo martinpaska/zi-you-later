@@ -1,0 +1,216 @@
+# The 214 Kangxi radicals: number | other forms (besides the Kangxi form and the simplified form, which come from
+# Unicode's CJKRadicals.txt) | pinyin, when it differs from the first kMandarin reading | short meaning | what it usually signals
+1|||one|A shape heading: characters filed under 一 share a horizontal stroke more than a meaning.
+2|||line|A shape heading for characters with a central vertical stroke.
+3|||dot|A shape heading for characters with a prominent dot.
+4|||slash|A shape heading for characters with a sweeping left-falling stroke.
+5|乚||second|A shape heading for characters with a hooked bent stroke.
+6|||hook|A shape heading for characters with a vertical hook.
+7|||two|A shape heading for characters with two horizontal strokes.
+8|||lid|A shape heading: a lid or dot-and-stroke on top, rarely a meaning.
+9|亻||person|Something about people: kinds of people, what they do, how they relate.
+10|||legs|A person seen as walking legs, at the bottom of the character.
+11|||enter|Going in, entering.
+12|丷||eight; divide|Dividing or splitting; often just two strokes on top.
+13|||down box|A shape heading: an open frame around the inside part.
+14|||cover|Something covering from above.
+15|||ice|Cold and ice.
+16|||table|A small table or stand; often just the shape 几.
+17|||open box|A container open at the top.
+18|刂||knife|Cutting, dividing, carving: things done with a blade.
+19|||power|Strength, effort and work.
+20|||wrap|Wrapping or enclosing.
+21|||spoon|A spoon or a person turned around; mostly a shape heading.
+22|||box|A box open at the right side: containers.
+23|||hiding|Hiding or enclosing.
+24|||ten|A shape heading built on the cross 十; sometimes numbers or completeness.
+25||bǔ|divination|Divination and fortune telling.
+26|㔾||seal|A kneeling person or a seal.
+27|||cliff|Cliffs, overhangs and buildings against a slope.
+28|||private|A shape heading for a small triangle 厶.
+29|||again; right hand|A hand doing something; also a common shape heading.
+30|||mouth|The mouth: speaking, eating, sounds and many sentence particles.
+31|||enclosure|Things that enclose: borders, countries, gardens.
+32|||earth|Earth and soil: ground, places, buildings.
+33|||scholar|A scholar or a man; often just the shape 士.
+34|||go|Feet walking slowly; mostly a shape at the top.
+35|||go slowly|Walking slowly; mostly a shape at the bottom.
+36|||evening|Evening and night.
+37|||big|Size and a person standing tall.
+38|||woman|Women, family relations, and words of character or beauty.
+39|||child|Children and descendants.
+40|||roof|A roof: houses, rooms and what is kept inside.
+41|||inch|A hand measuring: rules, measures and actions done by hand.
+42|||small|Small things.
+43|||lame|A lame leg; mostly a shape heading.
+44|||corpse|A body lying down; also houses and rooms.
+45|||sprout|A plant sprouting.
+46|||mountain|Mountains and hills.
+47|川||river|Rivers and flowing water.
+48|||work|Work and tools; often just the shape 工.
+49|||self|Oneself; mostly a shape heading.
+50|||cloth|Cloth and fabric: scarves, curtains, flags.
+51|||dry; shield|A shield or dryness; mostly a shape heading.
+52|||tiny|Tiny threads, small and young things.
+53|||shelter|A building with a roof and one wall: halls, shops, kitchens.
+54|||stride|Moving forward with long steps.
+55|||two hands|Two hands holding something up.
+56|||shoot|An arrow with a string; mostly a shape heading.
+57|||bow|A bow: shooting, stretching, pulling.
+58|彑||snout|A pig's snout or a hand; mostly a shape heading.
+59|||hair; bristle|Lines, patterns and decoration.
+60|||step|Walking and roads: going, moving, ways of acting.
+61|忄||heart|The heart and mind: feelings, thoughts, wishes.
+62|||halberd|Weapons and fighting.
+63|户||door|A one-leaf door: houses and households.
+64|扌||hand|The hand: things you do with your hands.
+65|||branch|A branch held in the hand.
+66|攵||rap|A hand with a stick: actions, doing something to something.
+67|||script|Writing and patterns.
+68||dǒu|dipper|A ladle or a measure of grain.
+69|||axe|An axe: cutting, and units of weight.
+70|||square|Direction, place and flags.
+71|旡||not|Not having; mostly a shape heading.
+72|||sun|The sun: day, time, light and brightness.
+73|||say|Saying; mostly a flat 日 shape.
+74|||moon|The moon and months; in many characters 月 is really 肉, the body.
+75|||tree|Trees and wood: plants, furniture, things made of wood.
+76|||yawn|An open mouth: breathing, singing, wanting.
+77|||stop|A foot: stopping, standing, walking.
+78|歺||death|Death and decay.
+79|||weapon|A hand with a weapon: striking.
+80|母||do not|Mothers; or a negative.
+81|||compare|Two people side by side: comparing.
+82|||fur|Hair, fur and feathers.
+83|||clan|Clans and family names.
+84|||steam|Steam, air and breath.
+85|氵 氺||water|Water and liquids: rivers, seas, washing, soups, drinks.
+86|灬||fire|Fire and heat: burning, cooking, light.
+87|爫||claw|A hand or claw reaching down from above.
+88|||father|Fathers and older men.
+89|||lines|Crossed lines; mostly a shape heading.
+90|||split wood|A split piece of wood; mostly a shape heading.
+91|||slice|A slice or a flat piece.
+92|||tooth|Teeth.
+93|||cow|Cattle and other animals.
+94|犭||dog|Dogs and other animals, often wild ones.
+95|||profound|Dark and mysterious; mostly a shape heading.
+96|王||jade|Jade and precious stones; as 王 at the left it means jade, not king.
+97|||melon|Melons and gourds.
+98|||tile|Pottery and tiles.
+99|||sweet|Sweetness.
+100|||life|Life, being born and growing.
+101|||use|Using.
+102|||field|Fields and farmland; also a common shape.
+103|⺪||bolt of cloth|A foot or a bolt of cloth; mostly a shape heading.
+104|||sickness|Illness and pain.
+105|||footsteps|Two feet stepping out.
+106|||white|White and brightness.
+107|||skin|Skin and leather.
+108|||dish|Dishes, bowls and containers.
+109|||eye|The eye: seeing and looking.
+110|||spear|A spear.
+111|||arrow|Arrows: shooting and short things.
+112|||stone|Stones and rocks: minerals, hardness, grinding.
+113|礻||spirit|Gods and rites: blessing, praying, festivals.
+114|||track|An animal's track; mostly a shape heading.
+115|||grain|Grain and crops: harvest, time, taxes.
+116|||cave|Holes, caves and openings: windows, emptiness.
+117|||stand|Standing up.
+118|⺮||bamboo|Bamboo and things made of it: pens, baskets, slips for writing.
+119|||rice|Rice and grain: food and powder.
+120|糹||silk|Silk and thread: tying, weaving, colours of cloth, and order.
+121|||jar|Earthenware jars.
+122|罒||net|Nets: catching and punishing.
+123|||sheep|Sheep and goats; also beauty and goodness.
+124|||feather|Feathers and wings: flying.
+125|耂||old|Old age.
+126|||and|A beard; mostly a shape heading.
+127|||plough|Ploughs and farming.
+128|||ear|The ear: hearing and listening.
+129|⺻||brush|A hand holding a brush: writing.
+130|月||meat|Flesh and the body: organs, limbs, health. Written like 月 at the side or bottom.
+131|||minister|A minister bowing.
+132|||self|The nose, oneself.
+133|||arrive|Arriving and reaching.
+134|||mortar|A mortar: pounding grain.
+135|||tongue|The tongue: tasting and speaking.
+136|||oppose|Feet pointing apart: opposing.
+137|||boat|Boats and ships.
+138|||stopping|Stopping; mostly a shape heading.
+139|||colour|Colours.
+140|艹||grass|Plants and herbs: grass, flowers, vegetables, tea, medicine.
+141|||tiger|Tigers.
+142|||insect|Insects, worms and other small creatures.
+143|||blood|Blood.
+144|||walk|Walking and streets: a crossroads around the middle part.
+145|衤||clothes|Clothes: shirts, trousers, wrapping.
+146|覀 西||west; cover|A cover over something; often just the shape 西.
+147|||see|Seeing and looking.
+148|||horn|Horns.
+149|訁||speech|Words and speech: talking, saying, language, asking.
+150|||valley|Valleys.
+151|||bean|Beans; also old vessels.
+152|||pig|Pigs.
+153|||badger|Cats and other beasts of prey.
+154|||shell|Cowrie shells, the old money: buying, selling, paying, value.
+155|||red|Red.
+156|||run|Running and walking: going away, getting up.
+157|||foot|The foot: walking, running, jumping, kicking.
+158|||body|The body.
+159|||cart|Carts and vehicles: transport and turning wheels.
+160|||bitter|Bitter; punishment.
+161|||morning|Early morning; farming time.
+162|辶||walk|Walking and roads: moving, coming, going, far and near.
+163|阝||city|A town or place (阝 on the right): places and their names.
+164|||wine|Wine jars: alcohol, fermenting, vinegar.
+165|||distinguish|Telling things apart.
+166|||village|Villages and a measure of distance.
+167|釒||metal|Metal and gold: money, tools, things made of metal.
+168||cháng|long|Long.
+169|||gate|Gates and doors: opening, closing, rooms.
+170|阝||mound|A hill or mound (阝 on the left): heights, steps, walls, places.
+171|||slave|Seizing; mostly a shape heading.
+172|||short-tailed bird|Birds; often just the shape 隹.
+173|||rain|Rain and the weather: snow, clouds, thunder.
+174|青||blue; green|Blue-green and freshness.
+175|||wrong|Wrong; opposite.
+176|||face|The face.
+177|||leather|Leather and hides: shoes, saddles.
+178|||tanned leather|Tanned leather.
+179|||leek|Leeks.
+180|||sound|Sounds and music.
+181|||page|The head and face: heads, foreheads, topics.
+182|||wind|Wind.
+183|||fly|Flying.
+184|飠||eat|Food and eating: meals, hunger, drinks.
+185|||head|The head; first.
+186|||fragrant|Fragrance.
+187|||horse|Horses: riding and speed.
+188|||bone|Bones.
+189|||tall|Tall and high.
+190|||long hair|Long hair: beards, wigs.
+191|||fight|Fighting.
+192|||sacrificial wine|Sacrificial wine.
+193|||cauldron|A tripod cauldron.
+194|||ghost|Ghosts and spirits.
+195|||fish|Fish.
+196|||bird|Birds.
+197|||salt|Salt.
+198|||deer|Deer.
+199|||wheat|Wheat.
+200|||hemp|Hemp.
+201|黄||yellow|Yellow.
+202|||millet|Millet.
+203|||black|Black and darkness.
+204|||embroidery|Embroidery.
+205|||frog|Frogs and turtles.
+206|||tripod|A ritual tripod.
+207|||drum|Drums.
+208|||rat|Rats and mice.
+209|||nose|The nose.
+210|||even|Even, uniform.
+211|||tooth|Teeth.
+212|||dragon|Dragons.
+213|||turtle|Turtles.
+214|||flute|Flutes.

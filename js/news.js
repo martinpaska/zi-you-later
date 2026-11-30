@@ -3,6 +3,10 @@
 /* id: a new id makes the sheet open once after the update; d: the real date shown on the card; t: title.
    The newest entry is the big card on top: art (a home tile's picture), what, where, go (what "Try it" opens). */
 const NEWS=[
+  {id:'2026-11-29',d:'2026-11-29',t:'Radicals: every character by its radical',art:'radicals',go:()=>radicals(),
+    what:'A new screen lists the radicals (部首) of your course. Tap one to see every character that has it, lesson by lesson.',
+    where:'Home › Learn something new › Radicals',
+    items:['Each radical shows its forms (水 and 氵, 言 and 讠), its pinyin, its meaning and what it usually tells you about a character.','The characters are drawn with the radical in red. Tap one for its details.','Search by radical, pinyin or meaning, and show only the lessons you have had so far.',"A character's details now link to its radical and the other characters with it."]},
   {id:'2026-11-28b',d:'2026-11-28',t:'Your path: go anywhere',go:()=>album(),
     what:'Every lesson and unit on Your path is open: jump wherever you like, and the path goes on from where you last played.',
     where:'Home › Your path',
