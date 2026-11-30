@@ -8,7 +8,7 @@ function match(kind){
   let sel=null,left=items.length,t0=null,pen=0,combo=0;const missed=new Set();
   const updTally=()=>{const n=items.length-left,T=M().querySelector('.tally');M().querySelector('.progress .g').style.width=n/items.length*100+'%';M().querySelector('.bar .count').textContent=n+' / '+items.length;
     if(T){T.querySelector('.no b').textContent=pen;T.querySelector('.left b').textContent=left;T.querySelector('.yes b').textContent=n}};
-  const bestKey='ic-best-'+state.set+kind+'-'+[...state.sel].sort().join(','),best=store.get(bestKey,null),fmt=t=>(t/10).toFixed(1)+' s';
+  const bestKey='ic-best-'+(XPOOL?'x':state.set)+kind+'-'+(XPOOL?kOf(XPOOL).length:[...state.sel].sort().join(',')),best=store.get(bestKey,null),fmt=t=>(t/10).toFixed(1)+' s';
   const other=x=>kind==='en'?esc(short(x.en)):`<span class="mpy">${pyHtml(x.p)}</span>`;
   const ICOLS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>',
         IMIX='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1.5"/><rect x="9.5" y="3" width="5" height="5" rx="1.5"/><rect x="16" y="3" width="5" height="5" rx="1.5"/><rect x="3" y="9.5" width="5" height="5" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.5"/><rect x="16" y="9.5" width="5" height="5" rx="1.5"/><rect x="3" y="16" width="5" height="5" rx="1.5"/><rect x="9.5" y="16" width="5" height="5" rx="1.5"/><rect x="16" y="16" width="5" height="5" rx="1.5"/></svg>';

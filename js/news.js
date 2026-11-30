@@ -3,6 +3,10 @@
 /* id: a new id makes the sheet open once after the update; d: the real date shown on the card; t: title.
    The newest entry is the big card on top: art (a home tile's picture), what, where, go (what "Try it" opens). */
 const NEWS=[
+  {id:'2026-11-29',d:'2026-11-29',t:"Extra words for Chinese 1",go:()=>{if(PACK==='cin1')extraWords();else packSheet()},
+    what:"The supplementary “How About You?” words of Integrated Chinese 1/1, 80 of them, now in the app by theme: countries, jobs, holidays, drinks, languages, clothes and more.",
+    where:"Home › Extra words",
+    items:["Practise them with Flashcards, Writing or Match, one theme or all of them.", "They are optional: they never count in your lessons, tests, seals, progress or the leaderboard.", "In the Vocabulary list, every lesson has its extra words folded away at the bottom, marked “extra”.", "Star an extra word and, once you have practised it, it comes back in Today’s review."]},
   {id:'2026-11-28b',d:'2026-11-28',t:'Your path: go anywhere',go:()=>album(),
     what:'Every lesson and unit on Your path is open: jump wherever you like, and the path goes on from where you last played.',
     where:'Home › Your path',

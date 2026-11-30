@@ -43,7 +43,7 @@ function recognise(strokes,cands,data,top=8){const u=recPrep(strokes,false);cons
 const wlen=()=>1.7;
 function write(rest0,at){
   // Characters: one at a time. Words: write each character of the word in turn.
-  const words=state.set==='w';
+  const words=state.set==='w'||!!XPOOL;
   const hanOf=x=>[...x.s.replace(/[()…]/g,'')].filter(isHan);
   const src=words?pool().filter(x=>hanOf(x).length):pool();if(at&&!fromK(at.k).length)at=null;let [deck,rest]=at?[fromK(at.k),fromK(at.r)]:roundOf(Array.isArray(rest0)?rest0:shuffle(src.length?src:basePool('c')));
   let i=at?Math.min(at.i,deck.length-1):0,j=0,level=store.get('ic-wlevel','trace'),writer=null,wordMis=0,got=at?at.g:0,again=at?at.a:0;

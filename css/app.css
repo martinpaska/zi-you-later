@@ -1321,3 +1321,26 @@ body.nopy :is(.ucard,.udone,.usheet) .rb small{visibility:hidden}
 .uhome:active{transform:scale(.94)}
 .ifback{align-self:flex-start;padding:2px 0;font-size:.95rem}.ifback .han{font-size:1.1rem}
 .relw{cursor:pointer}
+/* Extra words (Chinese 1, "How About You?"): the badge, the Home entry, the group in the Vocabulary list, the themes screen */
+.xbadge{display:inline-block;vertical-align:.15em;margin-left:4px;padding:1px 7px;border-radius:999px;background:var(--sunk);color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.02em;text-transform:lowercase;line-height:1.5;white-space:nowrap}
+h2 .xbadge{font-size:.8rem;vertical-align:.3em}
+.xentry{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:10px 14px;background:var(--surface);border:1.5px dashed var(--line);border-radius:16px;text-align:left;transition:border-color .12s}
+.xentry:hover{border-color:var(--accent)}
+.xzh{flex:none;width:40px;height:40px;border-radius:12px;background:var(--sunk);display:grid;place-items:center;font-size:1.35rem;color:var(--accent)}
+.xtx{flex:1;min-width:0}.xtx b{font-size:1rem}
+.xsub{display:block;color:var(--muted);font-size:.85rem;margin-top:1px}
+.xentry .go{font-size:1.5rem;color:var(--muted);flex:none}
+.vxtra{margin-top:16px;width:100%}
+.vxtra summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;cursor:pointer;padding:10px 12px;border-radius:12px;background:var(--sunk);font-weight:700;list-style:none}
+.vxtra summary::-webkit-details-marker{display:none}
+.vxtra summary::before{content:'›';display:inline-block;width:1em;text-align:center;color:var(--muted);transition:transform .15s}
+.vxtra[open] summary::before{transform:rotate(90deg)}
+.vxtra summary .xbadge{margin-left:0;background:var(--surface)}
+.vxtra summary .hint{margin:0 0 0 auto;font-weight:600}
+.vxtra .vrow .xbadge{display:none}
+.vxgo{margin-top:10px;width:100%}
+.xthemes{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.xthemes .peek{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+.xgh{margin:18px 0 0;font-size:1rem}
+#xlist{width:100%}
+#xwhy:empty{display:none}

@@ -67,6 +67,7 @@ const CS_P=[
  [/^(\d+) of (\d+) known$/,(m,a,b)=>`${a} z ${b} umíš`],
  [/^(\d+) (characters and words|characters|words|sentences|twin groups|cards)$/,(m,n,k)=>csN(n,k)],
  [/^(\d+) characters, (\d+) words and (\d+) sentences from the selected lessons\.$/,(m,a,b,c)=>`${csN(a,'characters')}, ${csN(b,'words')} a ${csN(c,'sentences')} z vybraných lekcí.`],
+ [/^Extra words \((\d+)\)$/,(m,n)=>`Slovíčka navíc (${n})`],
  [/^(\d+) points?$/,(m,n)=>`${n} ${csPl(n,'bod','body','bodů')}`],
  [/^(\d+) day streak(, studied today)?$/,(m,n,t)=>`${n} ${csPl(n,'den','dny','dní')} v řadě${t?', dnes splněno':''}`],
  [/^Question (\d+)$/,(m,n)=>`Otázka ${n}`],
