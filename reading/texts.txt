@@ -198,7 +198,7 @@ names: 小美=Xiǎoměi; 马明=Mǎ Míng; 大文=Dàwén; 金=Jīn
 @马明 现在六点{diǎn@3}半。 | It's half past six now.
 @小美 那{nà@4}我们喝点儿茶，聊天儿吧。 | Then let's have some tea and chat.
 @马明 好{hǎo}，谢谢！ | OK, thanks!
-@小美 现在八点{diǎn@3}了{le}。大文来了{le}！ | It's eight now. Dawen's here!
+@小美 现在八点{diǎn@3}。大文来了{le}！ | It's eight o'clock. Dawen's here!
 @大文 小美，马明，你们好{hǎo}！这是我的{de}朋友金小姐。你们认识一下吧。 | Xiaomei, Ma Ming, hello! This is my friend Ms Jin. You should get to know each other.
 @金小姐 你们好{hǎo}！ | Hello!
 @大文 小美，你弟弟呢？ | Xiaomei, where's your younger brother?
@@ -312,19 +312,19 @@ grammar: 除了…以外，还… | 能 and 会 compared | 一边…一边… | 
 names: 小美=Xiǎoměi; 王=Wáng; 马明=Mǎ Míng
 姐姐： | Dear sister,
 你好{hǎo}！你的{de}学校怎么样？忙不忙？ | Hi! How is your school? Are you busy?
-我现在在{zài@5}北京学习中文。除了中文课以外，我还{hái}有音乐课。 | I'm studying Chinese in Beijing now. Besides my Chinese class, I also have a music class.
+除了中文课以外，我还{hái}有音乐课。 | Besides my Chinese class, I also have a music class.
 我的{de}中文老师是王老师，她教{jiāo}得{de}很好{hǎo}。 | My Chinese teacher is Teacher Wang. She teaches very well.
 我现在会写很多{duō@7}汉字了{le}，可是我的{de}发音不太好{hǎo}。 | I can write a lot of characters now, but my pronunciation isn't very good.
 我的{de}同学马明是中国人。我们常常一起去图书馆复习生词。 | My classmate Ma Ming is Chinese. We often go to the library together to review new words.
 周末我常常一边听录音，一边念课文。 | At the weekend I often listen to the recordings while I read the texts aloud.
-你什么时候能来北京？ | When can you come to Beijing?
+你什么时候能回家？ | When can you come home?
 你的{de}妹妹 | Your younger sister,
 小美 | Xiaomei
 十月三十号{hào} | 30 October
 ? Besides Chinese, what other class does Xiaomei have? | a music class | a computer class | an English class
 ? What does Xiaomei say about her Chinese? | She can write a lot of characters, but her pronunciation isn't very good. | Her pronunciation is very good. | She can't write characters yet.
 ? Where do Xiaomei and Ma Ming often review new words? | in the library | at Xiaomei's home | in the classroom
-? gap | 你什么时候＿来北京？ | 能 | 在 | 的
+? gap | 你什么时候＿回家？ | 能 | 在 | 的
 
 === 9a
 title: A shirt for Dad
