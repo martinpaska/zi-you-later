@@ -56,3 +56,38 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ss]');if(b){e.stopPropagation();speakSent(SENTS.get(b.dataset.ss))}},true);
 
+
+/* "Can't listen now": an exercise that needs sound has a small "Can't listen now" link under its answers (only in practice:
+   Your path, Learn and the listening trainers; never in the Final test, the chapter tests or the HSK and phonetics
+   practice tests, so a test stays complete). Tapping it skips the exercise without a mistake and switches listening
+   exercises off for 15 minutes; Settings › Sound switches them off for good. Both are kept in this browser only
+   (ic-listenoff: until when, ic-listen: false when off for good), like the other per-device preferences, not in the synced progress. */
+const LISTEN_PAUSE=15*60*1000;
+const listenOff=()=>store.get('ic-listen',true)===false;                       // switched off for good in Settings
+const listenPaused=()=>!listenOff()&&(+store.get('ic-listenoff',0)||0)>Date.now(); // off for 15 minutes
+const listenOn=()=>!listenOff()&&!listenPaused();
+const SPEAKER_OFF='<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="M13.5 7.5l4 5M17.5 7.5l-4 5"/></svg>';
+const nlBtn=()=>`<button class="link nolisten" id="nolisten" type="button">Can't listen now</button>`;
+function listenPause(){stopAudio();store.set('ic-listenoff',Date.now()+LISTEN_PAUSE);listenToast();lchipSync()}
+function listenResume(){store.set('ic-listenoff',0);store.set('ic-listen',true);const t=$('lsnt');if(t)t.remove();lchipSync()}
+function listenToast(){let d=$('lsnt');if(d)d.remove();d=document.createElement('div');d.id='lsnt';d.className='toast';d.setAttribute('role','status');
+  d.innerHTML='<span>Listening exercises off for 15 min</span><button type="button" id="lsnton">Turn on</button>';
+  document.body.appendChild(d);trTree(d);$('lsnton').onclick=()=>{listenResume();if(LISTEN_BACK)LISTEN_BACK()};
+  clearTimeout(listenToast.tm);listenToast.tm=setTimeout(()=>{if(d.isConnected)d.remove()},6000)}
+/* while listening is paused, the top bar of a practice session (a card marked .lmix) shows a crossed-out speaker; a tap turns it back on */
+function lchipSync(){const b=M()&&M().querySelector('.bar');if(!b)return;const c=b.querySelector('.lchip');
+  const want=listenPaused()&&!!M().querySelector('.lmix');if(!want){if(c)c.remove();return}if(c)return;
+  b.querySelector('.count').insertAdjacentHTML('beforebegin',`<button class="lchip" type="button" data-listenon aria-label="Listening exercises are off. Turn them on" title="Listening exercises are off. Turn them on">${SPEAKER_OFF}</button>`)}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-listenon]'))return;e.preventDefault();listenResume()});
+/* a mode that is only about listening cannot skip to another kind of exercise: there the round ends, politely.
+   back: what the way back opens; again: starts the mode again once listening is on. LISTEN_BACK lets the toast's
+   "Turn on" restart such a round straight away. */
+let LISTEN_BACK=null;
+function listenStop(again,backHtml){LISTEN_BACK=null;
+  const forGood=listenOff();
+  open(bar(0,'')+`<div class="card nlcard lmixstop"><span class="nlic" aria-hidden="true">${SPEAKER_OFF}</span><p class="eyebrow">${forGood?'Listening exercises are off':'Listening exercises off for 15 min'}</p>
+    <h2>${forGood?'Listening is switched off':'No listening for now'}</h2>
+    <p class="hint">${forGood?'You switched the listening exercises off in Settings › Sound. This exercise is all about listening.':'This exercise is all about listening, so the round ends here. Nothing counts as a mistake. Come back when you can listen.'}</p>
+    <div class="btns">${backHtml||'<button class="btn ghost" data-home type="button">‹ Home</button>'}<button class="btn" id="nlon" type="button">Turn on listening</button></div></div>`);
+  $('nlon').onclick=()=>{listenResume();again()};
+  if(!forGood)LISTEN_BACK=()=>{if($('nlon'))again()}}

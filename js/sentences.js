@@ -43,6 +43,9 @@ function rubyHtml(s){const z=sentHz(s);
     g.push(isPunct(c)?cell('&nbsp;',c):ch.length>1&&ch.length===sy.length?ch.map((h,j)=>cell(pyHtml(sy[j]),h)).join(''):cell(pyHtml(s.py[i]),c))});
   return `<div class="ruby">${g.map(x=>`<span class="rw">${x}</span>`).join('')}</div>`}
 function build(list,listen){
+  // Build from listening while listening is off: the round ends politely, with Build sentences (no sound) as the way on
+  const stop=()=>listenStop(()=>build(list,true),'<button class="btn ghost" id="nlbs" type="button">Build sentences instead</button>');
+  if(listen&&!listenOn()){stop();$('nlbs').onclick=()=>build(list,false);return}
   const qs=shuffle(list).slice(0,8);let qi=0,score=0;
   function draw(){
     if(qi>=qs.length)return finish();
@@ -50,8 +53,8 @@ function build(list,listen){
     open(tallyBar(qi-score,score,qs.length,(qi+1)+' / '+qs.length)+(listen&&!$('noVoice').hidden?`<p class="notice">This browser has no Chinese voice, so you may not hear the sentence. Try Build sentences instead.</p>`:'')+`<div class="card top-align"><p class="eyebrow">${listen?'Listen and build':'Build the sentence'} · ${LNAME(s.l)}</p>
       ${listen?`<button class="play huge" id="sp">${PLAY}Play sentence</button>`:`<p class="meaning" style="font-size:1.25rem;font-weight:700">${esc(s.en)}</p><button class="play" id="sp">${PLAY}Hint: listen</button>`}
       <div class="ansrow" id="ar" aria-label="Your sentence" data-end="${endMark(z,s.en)}"></div><div class="bank" id="bk">${bank.map((w,j)=>`<button class="chunk han" data-j="${j}">${esc(w.c)}</button>`).join('')}</div>
-      <div class="btns"><button class="btn ghost" id="clr">Clear</button><button class="btn" id="chk" disabled>Check</button></div><div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
-    $('sp').onclick=()=>speakSent(s);if(listen)setTimeout(()=>speakSent(s),250);
+      <div class="btns"><button class="btn ghost" id="clr">Clear</button><button class="btn" id="chk" disabled>Check</button></div>${listen?nlBtn():''}<div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
+    $('sp').onclick=()=>speakSent(s);if(listen){const sp=$('sp');setTimeout(()=>{if(sp.isConnected)speakSent(s)},250);$('nolisten').onclick=()=>{listenPause();stop();$('nlbs').onclick=()=>build(list,false)}}
     let tries=0,locked=false,marks=null;
     const renderAns=()=>{$('ar').innerHTML=picked.map((j,n)=>`<button class="chunk han${marks?(marks[n]?' cok':' cbad'):''}" data-n="${n}">${esc(bank[j].c)}</button>`).join('');
       M().querySelectorAll('#bk .chunk').forEach(b=>b.classList.toggle('used',picked.includes(+b.dataset.j)));$('chk').disabled=locked||picked.length!==bank.length};
@@ -60,7 +63,7 @@ function build(list,listen){
     // tap a piece in your sentence to send it back; drag it to move it
     $('ar').onclick=e=>{const b=e.target.closest('.chunk');if(!b||locked||dr.dragged())return;marks=null;picked.splice(+b.dataset.n,1);renderAns()};
     $('clr').onclick=()=>{if(locked)return;picked.length=0;marks=null;renderAns()};
-    const reveal=ok=>{locked=true;renderAns();speakSent(s);
+    const reveal=ok=>{locked=true;renderAns();speakSent(s);if($('nolisten'))$('nolisten').remove();
       $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?(tries===1?'Correct!':'Correct now!'):'The sentence is:'}</h3>${rubyHtml(s)}<p>${esc(s.en)}</p><button class="btn" id="nx">${qi<qs.length-1?'Next ›':'See result'}</button></div>`;
       $('nx').onclick=()=>{qi++;draw()};keyHandler=e=>{if(e.key==='Enter')$('nx').click()}};
     $('chk').onclick=()=>{if(locked)return;tries++;

@@ -196,6 +196,9 @@ if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',
 
 /* ---------- practice rounds: 15 items, a wrong one comes back about 4 items later ---------- */
 function pyPractice(mode){
+  // a dictation is all about listening: while listening is off the round ends politely, back to the trainer
+  const stop=()=>listenStop(()=>pyPractice(mode),'<button class="btn ghost" id="nlpy" type="button">‹ Back</button>');
+  if(!listenOn()){stop();$('nlpy').onclick=phonetics;return}
   const gen=pyGen(mode),q=Array.from({length:15},gen),miss=[],confs=[];let qi=0,good=0,bad=0;
   function render(){
     if(qi>=q.length)return end();
@@ -203,10 +206,11 @@ function pyPractice(mode){
     open(tallyBar(bad,good,q.length,(qi+1)+' / '+q.length)+`<div class="card top-align pycard"><p class="eyebrow">${pyName(mode)}${it.again?' · again':''}</p>
       <button class="play huge" id="pyp">${PLAY}Play again</button>
       ${pyAsk(it)}<p class="hint pykeys">${PY_KEYS[mode]}</p>
-      <div class="btns" id="pyb"><button class="btn ghost" id="pyidk">I don't know</button><button class="btn" id="pyc">Check</button></div>
+      <div class="btns" id="pyb"><button class="btn ghost" id="pyidk">I don't know</button><button class="btn" id="pyc">Check</button></div>${nlBtn()}
       <div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
     pyBack(phonetics);
-    const play=()=>pySay(it);$('pyp').onclick=play;setTimeout(play,250);
+    const play=()=>pySay(it);$('pyp').onclick=play;{const pp=$('pyp');setTimeout(()=>{if(pp.isConnected)play()},250)}
+    $('nolisten').onclick=()=>{listenPause();stop();$('nlpy').onclick=phonetics};
     const w=pyWire(it,auto=>{if(auto)check()});
     const check=(give)=>{if(done)return;done=true;const ans=give?null:w.get(),g=pyGrade(it,ans);
       if(g.ok)good++;else{bad++;miss.push(it);confs.push(...g.confs);if((it.tries||0)<2)q.splice(Math.min(q.length,qi+4),0,{...it,again:true,tries:(it.tries||0)+1})}
@@ -216,7 +220,7 @@ function pyPractice(mode){
       if($('pyslot')){const s=$('pyslot');s.textContent=it.m==='ini'?it.s.i:it.m==='fin'?pyFinal(it.s):pyFull(it);s.classList.add(g.ok?'ok':'bad')}
       if(it.m==='pair'){const box=$('qo');box.classList.add('answered');box.querySelectorAll('.opt').forEach((o,i)=>{const s=it.opts[i];if(s===it.play)o.classList.add('is-ok');else if(s===ans)o.classList.add('is-bad');o.insertAdjacentHTML('beforeend',`<span class="han" lang="zh-Hans">${esc(s.c)}</span>`)})}
       if(it.m==='tone')$('qo').classList.add('answered');
-      $('pyb').hidden=true;
+      $('pyb').hidden=true;$('nolisten').remove();
       $('fb').innerHTML=`<div class="fb ${g.ok?'ok':'bad'}"><h3>${g.ok?'✓ Correct':'✗ Not quite'}</h3>
         <p class="pyans"><b class="han" lang="zh-Hans">${esc(pyChars(it))}</b> ${PYH(`<b>${pyHtml(pyFull(it))}</b>`)}<button class="mini" id="pyfp" aria-label="Play">${PLAY}</button></p>
         ${g.ok?'':`<p class="pyyou"><span>Your answer:</span> ${g.u?PYH(`<b>${g.u}</b>`):'<b>(nothing)</b>'}</p>`}

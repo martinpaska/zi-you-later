@@ -75,9 +75,10 @@ body.tc-off{--t1:var(--ink);--t2:var(--ink);--t3:var(--ink);--t4:var(--ink);--t0
 .btn .pen{width:17px;height:17px;vertical-align:-3px;margin-right:6px;flex:none}
 .barsp{flex:1}
 #upd span{white-space:nowrap}
-#upd{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;
+.toast{width:max-content}.toast span{line-height:1.3;min-width:0}.toast button{flex:none}
+#upd,.toast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;
   background:var(--panel);color:var(--panel-ink);border-radius:999px;padding:8px 8px 8px 16px;box-shadow:var(--sh2);font-weight:600;font-size:.9rem;max-width:calc(100vw - 24px);animation:rise .3s ease-out}
-#upd #updgo{background:var(--accent);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;min-height:36px}
+#upd #updgo,.toast button{background:var(--accent);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;min-height:36px}
 #upd #updx{color:var(--panel-muted);font-size:1.25rem;width:32px;height:32px;border-radius:50%}
 .statlink{text-align:left;color:inherit;font:inherit;cursor:pointer;border:0}
 .hero .statlink span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -1321,3 +1322,14 @@ body.nopy :is(.ucard,.udone,.usheet) .rb small{visibility:hidden}
 .uhome:active{transform:scale(.94)}
 .ifback{align-self:flex-start;padding:2px 0;font-size:.95rem}.ifback .han{font-size:1.1rem}
 .relw{cursor:pointer}
+
+/* Can't listen now: a quiet text link under the answers, a crossed-out speaker in the top bar while listening is paused */
+.nolisten{align-self:center;color:var(--muted);font-weight:600;font-size:.88rem;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;min-height:44px;padding:6px 10px;margin:-4px 0 -6px;background:none;border:0;cursor:pointer}
+.nolisten:hover{color:var(--ink);text-decoration-color:currentColor}
+.lchip{flex:none;display:grid;place-items:center;width:44px;height:36px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;padding:0}
+.lchip svg{width:20px;height:20px}
+.lchip:active{transform:scale(.94)}
+.nlcard{text-align:center;align-items:center}
+.nlcard .nlic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);color:var(--muted)}
+.nlcard .nlic svg{width:28px;height:28px}
+.nlcard h2{margin:0}.nlcard .hint{max-width:32ch;margin:0 auto}

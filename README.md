@@ -40,6 +40,7 @@ Prohlížečové testy potřebují Playwright s Chromiem (`npx playwright instal
 | `04-data` | data HSK 1–3 a Čínštiny 1, tahy znaků, cvičení, cvičné testy; HSK 2 a 3 se nenačítají při startu |
 | `05-service-worker` | připomínky a nová verze (služba v simulovaném prostředí) |
 | `10-smoke` … `16-reminders` | načtení všech kurzů a obou jazyků, data HSK 2 a 3 jen po výběru, všechny obrazovky, cesta s pečetěmi a Finální test, seznam slovíček bez duplicit, cvičný test HSK 1, dokončení cvičení, překlady, připomínky |
+| `17-listen` | „Teď nemůžu poslouchat“: odkaz jen u cvičení se zvukem, přeskočení bez chyby, 15 minut bez poslechu (posunutý čas), Zapnout, přepínač v Nastavení › Zvuk, Finální test a cvičný test HSK 1 bez odkazu |
 
 ## Design: Impeccable
 

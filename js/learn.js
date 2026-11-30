@@ -56,21 +56,24 @@ function learn(at){
   function pick(){const left=items.filter(x=>stage.get(x)<2);if(!left.length)return null;if(!queue.length)queue=shuffle(left);if(queue.length>1&&queue[0]===last)queue.push(queue.shift());return queue.shift()}
   function head(){const left=items.filter(x=>stage.get(x)<2).length;
     return tallyBar([...missed].filter(x=>!done.has(x)).length,mastered,all.length,'Round '+round+' · '+mastered+' / '+all.length,'Mistakes','Mastered')}
+  // while listening is off (Can't listen now, or Settings › Sound), the first step is never a listening one
   function ask(){
     const x=pick();if(!x)return roundDone();last=x;
-    const st=stage.get(x),type=st===0?MC[Math.random()*3|0]:'pinyin';
+    const st=stage.get(x),mc=listenOn()?MC:MC.slice(0,2);show(x,st===0?mc[Math.random()*mc.length|0]:'pinyin')}
+  function show(x,type){
     if(type==='pinyin'){
-      open(head()+`<div class="card top-align"><span class="tag">Step 2 of 2 · type it</span>${qHead(x,type)}${typeHtml('lin')}<div class="btns"><button class="btn ghost" id="idk">I don't know</button><button class="btn" id="chk">Check</button></div><div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
+      open(head()+`<div class="card top-align lmix"><span class="tag">Step 2 of 2 · type it</span>${qHead(x,type)}${typeHtml('lin')}<div class="btns"><button class="btn ghost" id="idk">I don't know</button><button class="btn" id="chk">Check</button></div><div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
       const inp=$('lin');inp.focus();
       const check=give=>{if(inp.disabled)return;const ok=!give&&pyOk(inp.value,x);inp.disabled=true;inp.classList.add(ok?'is-ok':'is-bad');result(x,ok,true,inp.value)};
       $('chk').onclick=()=>check(false);$('idk').onclick=()=>check(true);
       inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check(false)}};
     }else{
       const opts=mcOptions(x,type);
-      open(head()+`<div class="card top-align"><span class="tag">Step 1 of 2 · choose</span>${qHead(x,type)}${optsHtml(x,type,opts)}<div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
+      open(head()+`<div class="card top-align lmix"><span class="tag">Step 1 of 2 · choose</span>${qHead(x,type)}${optsHtml(x,type,opts)}${type==='audio'?nlBtn():''}<div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
       const box=M().querySelector('.opts');
-      if(type==='audio'){M().querySelector('[data-say]').onclick=()=>speak(x);setTimeout(()=>speak(x),200)}
-      const choose=b=>{if(box.classList.contains('answered'))return;box.classList.add('answered');const y=opts[+b.dataset.i],ok=y===x;
+      // Can't listen now: the same item, read instead of heard; no mistake, and no listening for 15 minutes
+      if(type==='audio'){M().querySelector('[data-say]').onclick=()=>speak(x);setTimeout(()=>{if(box.isConnected)speak(x)},200);$('nolisten').onclick=()=>{listenPause();show(x,Math.random()<.5?'char':'mean')}}
+      const choose=b=>{if(box.classList.contains('answered'))return;box.classList.add('answered');if($('nolisten'))$('nolisten').remove();const y=opts[+b.dataset.i],ok=y===x;
         box.querySelector(`[data-i="${opts.indexOf(x)}"]`).classList.add('is-ok');if(!ok)b.classList.add('is-bad');if(type!=='mean')revealChars(box,opts);result(x,ok,false)};
       box.onclick=e=>{const b=e.target.closest('.opt');if(b)choose(b)};
       keyHandler=e=>{const n=+e.key;if(n>=1&&n<=opts.length)choose(box.querySelector(`[data-i="${n-1}"]`))};

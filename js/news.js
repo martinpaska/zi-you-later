@@ -3,6 +3,12 @@
 /* id: a new id makes the sheet open once after the update; d: the real date shown on the card; t: title.
    The newest entry is the big card on top: art (a home tile's picture), what, where, go (what "Try it" opens). */
 const NEWS=[
+  {id:'2026-11-30-listen',d:'2026-11-30',t:"Can't listen now? Skip it",go:()=>album(),
+    what:"In a lesson, every exercise that needs sound has a small Can't listen now link under the answers.",
+    where:'A lesson, Learn, or the listening trainers',
+    items:['A tap skips it without a mistake: the same word comes as a reading exercise instead, so the unit keeps its length.',
+      'Listening exercises then stay off for 15 minutes. The crossed-out speaker at the top turns them back on.',
+      'Studying on the bus every day? Switch them off for good in Settings › Sound. The Final test and the practice tests always keep the listening.']},
   {id:'2026-11-28b',d:'2026-11-28',t:'Your path: go anywhere',go:()=>album(),
     what:'Every lesson and unit on Your path is open: jump wherever you like, and the path goes on from where you last played.',
     where:'Home › Your path',
