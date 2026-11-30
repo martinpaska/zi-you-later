@@ -17,6 +17,7 @@ Aplikace na procvičování čínských znaků. Běží jako statická stránka 
 Žádný build, žádné moduly: stránka načte `css/app.css` a pak postupně všechny skripty z `js/` (`<script src>` v `index.html`, ve stejném pořadí, v jakém jsou tam). Jsou to obyčejné skripty se **společným globálním prostorem**, takže funkce a konstanty z jednoho souboru jsou vidět v dalších.
 
 - Soubor smí při načtení použít jen to, co deklarují soubory **před ním** a on sám (funkce uvnitř funkcí a v obsluze kliknutí můžou volat cokoli). To hlídá test `03-load-order`.
+- Slovo v `wd` má šest polí: lekce, znaky, pinyin, slovní druh, význam a druh (`m` slovo lekce, `p` jméno, `s` **slovíčko navíc**). Slovíčka navíc jsou modrá slova „How About You?“ z učebnice (Čínština 1, 80 slov): nepočítají se do lekcí, testů, pečetí, pokroku ani žebříčku, mají vlastní obrazovku (`js/extra.js`, Domů › Slovíčka navíc) a sbalenou skupinu v Seznamu slovíček. V kódu jsou v `SUPP`, ne ve `WD`.
 - `js/data-cin1.js` a `js/data-hsk1.js` jsou data kurzů (HSK 1 generuje `hsk/build.py`; HSK 2 a 3 jsou v `packs/`, viz výše), `js/data-chars.js` rozklad a příběhy znaků, `js/strings-cs.js` slovník českých překladů, `js/i18n.js` překladač.
 - Nový soubor: přidej ho do `index.html` na správné místo, do `CORE` v `sw.js` a spusť testy.
 - **Vydání:** při každé změně kódu nebo dat zvyš `CACHE` v `sw.js` (`zyl-vN`), jinak by se starým návštěvníkům mísily staré a nové soubory. Služba pak po aktualizaci ukáže „Nová verze · Načíst znovu“. Velké soubory, které se mění zřídka (`strokes.json`, `fonts/ziyoukai.woff2`, skript hanzi-writer; seznam `DATA_FILES`), mají vlastní cache `DATA` (`zyl-data-vN`), kterou vydání nemaže, takže se znovu nestahují. Do `DATA` jdou i tahy a písma HSK 2 a výš (`packs/hsk<N>-strokes.json`, `fonts/ziyoukai-hsk<N>.woff2`), až když je někdo poprvé potřebuje. Když se některý z nich změní (třeba po `hsk/build.py` nebo `fonts/build_font.py`), zvyš kromě `CACHE` i `DATA`.
@@ -42,6 +43,7 @@ Prohlížečové testy potřebují Playwright s Chromiem (`npx playwright instal
 | `05-service-worker` | připomínky a nová verze (služba v simulovaném prostředí) |
 | `06-radicals` | radikály z Unihan (好→女, 汉→水/氵, 语→言/讠, 都→邑/阝 …), každý znak kurzů má radikál, `radStrokes` v datech tahů |
 | `10-smoke` … `17-radicals` | načtení všech kurzů a obou jazyků, data HSK 2 a 3 jen po výběru, všechny obrazovky, cesta s pečetěmi a Finální test, seznam slovíček bez duplicit, cvičný test HSK 1, dokončení cvičení, překlady, připomínky, Radikály (hledání, řazení, filtr lekcí, karta radikálu, odkaz z detailu znaku) |
+| `17-extra` | slovíčka navíc: nepočítají se nikam, obrazovka s tématy, skupina ve Slovníčku |
 
 ## Design: Impeccable
 
