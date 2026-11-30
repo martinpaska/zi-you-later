@@ -59,7 +59,7 @@ names: 田=Tián; 金=Jīn; 王=Wáng
 === 2a
 title: A family photo
 kind: dialogue
-grammar: The particle 的 (I) | Question pronouns | 有 meaning "to have" | Measure words (I) | 二 and 两 | The adverb 都
+grammar: The particle 的 (I) | Question pronouns | 有 meaning "to have" | Measure words (I) | The adverb 都
 names: 小美=Xiǎoměi; 大文=Dàwén
 @大文 小美，这是谁的{de}照片？ | Xiaomei, whose photo is this?
 @小美 是我家的{de}照片。我爸爸是律师，我妈妈是医生。 | It's a photo of my family. My dad is a lawyer, and my mum is a doctor.
@@ -100,15 +100,15 @@ kind: dialogue
 grammar: Dates and time | Pronouns as modifiers and 的 (II) | The structure 我请你吃饭 | Alternative questions with 还是 | Numbers 0 to 100
 names: 小美=Xiǎoměi; 马明=Mǎ Míng
 @马明 小美，今天几{jǐ}月几{jǐ}号{hào}？ | Xiaomei, what's the date today?
-@小美 今天十月二号{hào}，星期五。明天是我的{de}生日。 | Today is Friday, October 2nd. Tomorrow is my birthday.
+@小美 今天十月二十二号{hào}，星期四。明天是我的{de}生日。 | Today is Thursday, October 22nd. Tomorrow is my birthday.
 @马明 是吗？明天是你的{de}生日？ | Really? Tomorrow is your birthday?
 @小美 明天晚上我请你和{hé}同学吃饭。你有事儿吗？ | Tomorrow evening I'm taking you and some classmates out to dinner. Are you busy?
 @马明 我明天晚上没有事儿。晚饭几{jǐ}点{diǎn@3}？七点{diǎn@3}还是八点{diǎn@3}？ | I'm not doing anything tomorrow evening. What time is dinner? Seven or eight?
 @小美 八点{diǎn@3}。我们吃美国菜。 | Eight. We're having American food.
 @马明 太好{hǎo}了{le}，我很喜欢美国菜。谢谢你！ | Great, I really like American food. Thank you!
 @小美 明天见！ | See you tomorrow!
-? When is Xiaomei's birthday? | October 3rd | October 2nd | September 3rd
-? What day of the week is it today? | Friday | Saturday | Thursday
+? When is Xiaomei's birthday? | October 23rd | October 22nd | September 23rd
+? What day of the week is it today? | Thursday | Friday | Saturday
 ? What time is the dinner? | eight o'clock | seven o'clock | half past seven
 ? gap | 晚饭几点？七点＿八点？ | 还是 | 和 | 也
 
@@ -198,10 +198,12 @@ names: 小美=Xiǎoměi; 马明=Mǎ Míng; 大文=Dàwén; 金=Jīn
 @马明 现在六点{diǎn@3}半。 | It's half past six now.
 @小美 那{nà@4}我们喝点儿茶，聊天儿吧。 | Then let's have some tea and chat.
 @马明 好{hǎo}，谢谢！ | OK, thanks!
+@小美 现在八点{diǎn@3}了{le}。大文来了{le}！ | It's eight now. Dawen's here!
 @大文 小美，马明，你们好{hǎo}！这是我的{de}朋友金小姐。你们认识一下吧。 | Xiaomei, Ma Ming, hello! This is my friend Ms Jin. You should get to know each other.
-@金小姐 你们好{hǎo}！小美，你弟弟呢？ | Hello! Xiaomei, where's your younger brother?
+@金小姐 你们好{hǎo}！ | Hello!
+@大文 小美，你弟弟呢？ | Xiaomei, where's your younger brother?
 @小美 他去打球了{le}。请坐{zuò@5}，请喝茶。 | He's gone to play ball. Please sit down and have some tea.
-? Where is Dawen at first? | at the library | at school | at home
+? Where is Dawen at first? | at the library | at Ma Ming's home | at home
 ? What do Xiaomei and Ma Ming do while they wait? | They have tea and chat. | They watch TV. | They play ball.
 ? Who comes with Dawen? | his friend Ms Jin | his younger sister | his teacher
 ? gap | 他在图书馆，八点＿来。 | 才 | 也 | 都
@@ -300,7 +302,7 @@ names: 马明=Mǎ Míng; 大文=Dàwén
 现在十一点{diǎn@3}了{le}。我很累，洗澡以后就睡觉。 | It's eleven o'clock now. I'm very tired. I'll go to bed right after my shower.
 ? What time did Ma Ming get up? | at half past eight | at eight o'clock | at half past seven
 ? Why did Ma Ming have lunch in his dorm? | He was too tired. | The dining hall was closed. | Dawen came to see him.
-? What did he do in the afternoon? | He listened to music and wrote characters. | He went online at the library. | He went to a concert.
+? What did he do in the afternoon? | He listened to music and wrote characters. | He went to the library. | He went to a concert.
 ? gap | 下午我＿听音乐，＿写汉字。 | 一边 | 一下 | 一点儿
 
 === 8b
@@ -314,7 +316,7 @@ names: 小美=Xiǎoměi; 王=Wáng; 马明=Mǎ Míng
 我的{de}中文老师是王老师，她教{jiāo}得{de}很好{hǎo}。 | My Chinese teacher is Teacher Wang. She teaches very well.
 我现在会写很多{duō@7}汉字了{le}，可是我的{de}发音不太好{hǎo}。 | I can write a lot of characters now, but my pronunciation isn't very good.
 我的{de}同学马明是中国人。我们常常一起去图书馆复习生词。 | My classmate Ma Ming is Chinese. We often go to the library together to review new words.
-周末我常常一边听音乐，一边写汉字。 | At the weekend I often write characters while I listen to music.
+周末我常常一边听录音，一边念课文。 | At the weekend I often listen to the recordings while I read the texts aloud.
 你什么时候能来北京？ | When can you come to Beijing?
 你的{de}妹妹 | Your younger sister,
 小美 | Xiaomei
