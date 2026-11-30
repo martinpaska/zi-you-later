@@ -1,5 +1,5 @@
 /* Chinese characters everywhere use the same glyphs as the stroke-order data (Make Me a Hanzi, Arphic PL): fonts/ziyoukai.woff2 is built from it */
-@font-face{font-family:"ZiYou Kai";src:url(../fonts/ziyoukai.woff2) format("woff2");font-display:swap;unicode-range:U+3400-4DBF,U+4E00-9FFF}
+@font-face{font-family:"ZiYou Kai";src:url(../fonts/ziyoukai.woff2) format("woff2");font-display:swap;unicode-range:U+2E80-2EFF,U+3400-4DBF,U+4E00-9FFF}
 /* the same file without a range: Chinese-only elements (.han) take their line metrics from it, so a character sits exactly in the middle of its square */
 @font-face{font-family:"ZiYou Han";src:url(../fonts/ziyoukai.woff2) format("woff2");font-display:swap}
 /* Layout: one narrow column like a phone app; lessons and modes on the home view, each practice mode replaces it full-width. */
@@ -1322,6 +1322,33 @@ body.nopy :is(.ucard,.udone,.usheet) .rb small{visibility:hidden}
 .uhome:active{transform:scale(.94)}
 .ifback{align-self:flex-start;padding:2px 0;font-size:.95rem}.ifback .han{font-size:1.1rem}
 .relw{cursor:pointer}
+/* Radicals: a grid of the course's radicals; a sheet with one radical and its characters, the radical's strokes in the accent colour */
+.rhead{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.rhead h2{font-family:var(--f-display);font-size:clamp(1.7rem,6vw,2.2rem);margin:0}
+.rhead .hint{margin:0;line-height:1.45}.rhead .hint .han{font-size:1.1rem;color:var(--ink)}
+.rtools{display:flex;flex-wrap:wrap;gap:8px}
+.rcount{margin:2px 0 0}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:10px}
+.rtile{background:var(--surface);border-radius:16px;padding:10px 6px 9px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:var(--sh1);text-align:center;min-width:0;transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s ease}
+.rtile .rz{font-size:2rem;line-height:1.2;display:flex;align-items:baseline;gap:4px}
+.rtile .rvar{font-size:1.1rem;color:var(--muted)}
+.rtile .rpy{font-size:.9rem;font-weight:700}
+.rtile .ren{font-size:.8rem;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+.rtile small{margin-top:3px;font-size:.72rem;font-weight:700;color:var(--muted);background:var(--sunk);border-radius:999px;padding:1px 8px}
+@media (hover:hover){.rtile:hover{transform:translateY(-2px);box-shadow:var(--sh2)}}
+.rtile:active{transform:scale(.97)}
+.rsh{display:flex;gap:16px;align-items:center}
+.rsh h2{margin:0;font-size:1.25rem;line-height:1.3}.rsh h2 .han{font-size:1.5rem}.rsh .hint{margin:2px 0 0}
+.rbig{flex:none;font-size:clamp(3rem,16vw,4.2rem);color:var(--accent)}
+.rforms{margin:4px 0 0;color:var(--muted);font-size:.9rem}.rforms .han{font-size:1.5rem;color:var(--ink);margin-left:2px}
+.rnote{margin:0;background:var(--sunk);border-radius:12px;padding:10px 12px;line-height:1.45}
+.rtitle{margin:6px 0 0;font-size:1.1rem;font-family:var(--f-display)}
+.rles h4{margin:4px 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}.rles h4 .han{font-size:1rem}
+.rsvg{display:block;width:1.5rem;height:1.5rem;margin:2px auto 1px;fill:currentColor}.rsvg .rs{fill:var(--accent)}
+.cell .han .rsvg{width:1.75rem;height:1.75rem}
+.big .rsvg{width:.92em;height:.92em;margin:0}
+.radlink{margin:4px 0 0}.radlink .link{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 .3em;text-align:left;padding:4px 0;min-height:36px}.radlink .han{font-size:1.25rem}
+.rsheet~.wsheet{z-index:70}   /* a character's details open over the radical's sheet */
 
 /* Can't listen now: a quiet text link under the answers, a crossed-out speaker in the top bar while listening is paused */
 .nolisten{align-self:center;color:var(--muted);font-weight:600;font-size:.88rem;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;min-height:44px;padding:6px 10px;margin:-4px 0 -6px;background:none;border:0;cursor:pointer}
