@@ -1371,3 +1371,81 @@ h2 .xbadge{font-size:.8rem;vertical-align:.3em}
 .xgh{margin:18px 0 0;font-size:1rem}
 #xlist{width:100%}
 #xwhy:empty{display:none}
+/* Reading (js/reading.js): the texts of each lesson, the reader (pinyin as ruby over tone-coloured characters, tap a word), the word popup, the questions */
+.rdlist{display:flex;flex-direction:column;gap:22px}
+.rdl{display:flex;flex-direction:column;gap:8px}
+.rdlh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.rdlh h3{margin:0;font:700 1.1rem/1.15 var(--f-display)}
+.rdlh h3 .han{font-size:1.1rem;font-weight:500;color:var(--muted);margin-left:4px}
+.rdn{flex:none;font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.rdn.all{color:var(--accent-fg,var(--accent))}
+.rdcards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.rdcard{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--surface);color:var(--ink);border-radius:16px;padding:12px;box-shadow:var(--sh1);min-height:120px;transition:transform .15s,box-shadow .15s}
+.rdcard:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+.rdcard:active{transform:scale(.98)}
+.rdfirst{font-size:1.1rem;line-height:1.4;padding-right:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rdtopic{font-weight:700;font-size:.9rem;line-height:1.3}
+.rdmeta{font-size:.72rem;font-weight:600;color:var(--muted);margin-top:auto}
+.rdcard .rdseal{position:absolute;top:10px;right:10px}
+@media (max-width:359px){.rdcards{grid-template-columns:minmax(0,1fr)}}
+.rdhead h2{margin:0}.rdhead p{margin:4px 0 0}
+.rdtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rdtools .seg button{padding:6px 10px;min-height:36px}
+.rdtools .seg[aria-label="Speed"] button{padding:6px 8px}
+.rdtools .upy{display:inline-flex;align-items:center;gap:6px}
+.rdplayall svg,.rdbar .btn svg{width:14px;height:14px;flex:none}
+.rdplayall.on{border-color:var(--accent);color:var(--accent-fg,var(--accent))}
+.rdtext{display:flex;flex-direction:column;gap:14px;background:var(--surface);border-radius:22px;padding:18px 12px 18px 14px;box-shadow:var(--sh1)}
+.rdline{text-align:left;display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:10px;align-items:start;border-radius:12px;padding:4px;margin:-4px;transition:background .2s}
+.rdline.nosp{grid-template-columns:minmax(0,1fr) 36px}
+.rdline.rdcur{background:var(--sunk)}
+.rdav{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-han);font-size:1.1rem;line-height:1;color:#fff;background:#d72323;margin-top:2px}
+.rdav.c1{background:#3e3636}.rdav.c2{background:#0a68ad}.rdav.c3{background:#7a4a1c}
+:root[data-theme="dark"] .rdav.c1{background:#5c5050}
+.rdsp{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:2px}
+.rdsp .han{font-size:.9rem}.rdsp .pyl{font-weight:600;margin-left:2px}
+.rdzh.ruby{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;gap:6px 3px;text-align:left}
+.rdzh .rw{display:inline-flex;align-items:flex-end;gap:0;white-space:nowrap}
+.rdzh .rb,.rdpz .rb{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
+.rdzh .rb small{visibility:visible;font-size:.72rem;font-weight:600;line-height:1.3;min-height:1.3em;color:var(--muted);padding:0 1px}
+.rdzh .rb .han{font-size:1.5rem;line-height:1.3;font-weight:500}
+.rdw{display:inline-flex;align-items:flex-end;padding:0 1px 1px;margin:0;border:0;border-bottom:2px solid transparent;border-radius:6px 6px 0 0;background:none;color:inherit;font:inherit;cursor:pointer}
+.rdw:hover,.rdw.on{background:var(--sunk)}
+.rdw:disabled{cursor:default;background:none}
+.rdw.rdnew{border-bottom-color:var(--accent)}
+.nopy .rdzh .rb small{display:none}
+.rden{display:none;margin:4px 0 0;font-size:.9rem;line-height:1.45;color:var(--muted)}
+.showen .rden{display:block}
+.rdlp{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);color:var(--ink)}
+.rdlp svg{width:14px;height:14px}
+.prose .rdline:first-child .rdzh .han{font-weight:700}
+.prose.k-letter .rdline:nth-last-child(-n+2) .rdzh,.prose.k-email .rdline:nth-last-child(-n+2) .rdzh{justify-content:flex-end}
+.rdkey,.rdsrc{margin:0;font-size:.8rem}
+.rdnewk{border-bottom:2px solid var(--accent);font-weight:700;color:var(--ink)}
+.rdgram{font-size:.9rem}.rdgram summary{cursor:pointer;font-weight:700;padding:4px 0}.rdgram ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:2px}
+.rdbar{display:flex;gap:8px}.rdbar .btn{flex:1 1 0;min-width:0}
+.rdpop{position:absolute;z-index:60;display:flex;flex-direction:column;gap:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh2)}
+.rdpop .meaning{margin:0}.rdpop .hint{margin:0;font-size:.8rem}
+.rdph{display:flex;align-items:center;gap:10px}
+.rdpz{display:inline-flex}.rdpz .rb .han{font-size:2rem;line-height:1.15}.rdpz .rb small{display:none}
+.rdpp{flex:1;min-width:0;font-weight:700;font-size:1.1rem}
+.rdpbtn{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);color:var(--ink);font-size:.9rem}
+.rdpbtn svg{width:14px;height:14px}
+.rdstar{align-self:stretch;flex:none}
+.rdstar[aria-pressed="true"]{color:var(--star)}
+.rdqs{display:flex;flex-direction:column;gap:12px}
+.rdq{display:flex;flex-direction:column;gap:10px;background:var(--surface);border-radius:16px;padding:14px;box-shadow:var(--sh1)}
+.rdqt{margin:0;font-weight:600;display:flex;gap:8px;line-height:1.4}
+.rdqt b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:.8rem}
+.rdopts{grid-template-columns:minmax(0,1fr)}
+.rdopts.chars{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rdopts .opt{min-height:48px}
+.rdgs .rb .han{font-size:1.25rem}
+.rdgapb{min-width:2.2em;border-bottom:2px solid var(--accent);color:transparent}
+.rdqfb{margin:0;min-height:1.3em;font-size:.9rem;font-weight:700}
+.rdqfb.ok{color:var(--ok)}.rdqfb.bad{color:var(--bad)}
+.rdres{align-items:center;text-align:center;gap:8px}
+.rdres h3,.rdres p{margin:0}
+.stamp.lg.rdseal{width:84px;height:84px;font-size:2.5rem;transform:rotate(-5deg)}
+.rdres .fresh{animation:sdown .45s cubic-bezier(.3,1.5,.5,1) .1s backwards}
+@media (prefers-reduced-motion:reduce){.rdres .fresh{animation:none}}

@@ -1,0 +1,405 @@
+# Reading texts for Chinese 1 (Čtení): two ORIGINAL texts per lesson of Integrated Chinese 1/1, Lessons 1–10.
+# They are written for this app on the themes of each lesson. They are NOT the textbook dialogues and must never copy
+# or closely paraphrase them (see docs/content-audit.md). The Intro has no words of its own (only characters), so it has no texts.
+#
+# Build: python3 reading/build.py   (writes reading.json; needs pip install pypinyin==0.55.0)
+#
+# Format
+#   === 3a                 a text: lesson number + a/b
+#   title: …               the topic in English (shown on the card; Czech in js/strings-cs.js)
+#   kind: dialogue|diary|letter|email
+#   grammar: A | B         grammar points practised: titles from GRAMMAR_CIN1 (js/grammar-data.js), this lesson or earlier
+#   names: 小美=Xiǎoměi; 马=Mǎ     names introduced in the text, with their pinyin (they count as known words)
+#   @小美 你好！… | Hello! …   a line said by 小美 (Chinese | English); a line without @ has no speaker (diary, letter)
+#   ? Question? | right answer | wrong | wrong                      multiple choice in English, the first option is right
+#   ? gap | 马明：我姓＿，叫马明。 | 马 | 王 | 李                     fill the gap from the text, the first option is right
+# Chinese is written as normal text. build.py segments it against the course vocabulary (longest match): every word
+# must be a word of this lesson or an earlier one, a name from names:, or a number. A space forces a word boundary.
+# Readings: a word with more than one entry or a character with more than one reading must be marked right after it,
+# 了{le}, 得{děi}, and an entry of another lesson with @, 那{nà@4}. 一 and 不 get their tone changes by rule, as in the
+# app's sentences (bú shì, yí ge, yì bēi), 个 after a number or 这/那/哪 is read ge, as in the app's sentences.
+
+=== 1a
+title: Who is the teacher?
+kind: dialogue
+grammar: The verb 是 | Questions ending with 吗 | Questions ending with 呢 | The negative adverb 不 | The adverb 也 | The verb 姓 | The verb 叫
+names: 小美=Xiǎoměi; 马明=Mǎ Míng; 马=Mǎ; 王=Wáng
+@小美 你好{hǎo}！请问，你是中国人吗？ | Hello! Excuse me, are you Chinese?
+@马明 是，我是中国人。你呢？ | Yes, I am. And you?
+@小美 我是美国人，我叫小美。你姓什么？ | I'm American. My name is Xiaomei. What's your surname?
+@马明 我姓马，叫马明。小美，你是老师吗？ | My surname is Ma, and my name is Ma Ming. Xiaomei, are you the teacher?
+@小美 不是。马明，你呢？你是老师吗？ | No. And you, Ma Ming? Are you the teacher?
+@马明 我也不是。我是学生。 | I'm not either. I'm a student.
+@小美 请问，老师姓什么？ | Excuse me, what is the teacher's surname?
+@马明 老师姓王。 | The teacher's surname is Wang.
+? Is Ma Ming the teacher? | No, he is a student. | Yes, he is the teacher. | No, he is a doctor.
+? Where is Xiaomei from? | America | China | Beijing
+? What is the teacher's surname? | Wang | Ma | Mei
+? gap | 我姓＿，叫马明。 | 马 | 王 | 李
+
+=== 1b
+title: Looking for Ms Wang
+kind: dialogue
+grammar: The verb 姓 | The negative adverb 不 | Questions ending with 吗 | Questions ending with 呢 | The verb 是
+names: 田=Tián; 金=Jīn; 王=Wáng
+@田先生 请问，你是王小姐吗？ | Excuse me, are you Ms Wang?
+@金小姐 不是，我不姓王，我姓金。你贵姓？ | No, my surname isn't Wang. It's Jin. What is your surname?
+@田先生 金小姐，你好{hǎo}！我姓田。 | Hello, Ms Jin! My surname is Tian.
+@金小姐 田先生，你好{hǎo}！你是老师吗？ | Hello, Mr Tian! Are you a teacher?
+@田先生 是，我是老师。你呢？ | Yes, I'm a teacher. And you?
+@金小姐 我是学生。 | I'm a student.
+@田先生 你是中国人吗？ | Are you Chinese?
+@金小姐 是。田先生，你也是中国人吗？ | Yes. Mr Tian, are you Chinese too?
+@田先生 不是，我不是中国人，我是美国人。 | No, I'm not Chinese. I'm American.
+? Who is Mr Tian looking for? | Ms Wang | Ms Jin | Teacher Ma
+? What does Mr Tian do? | He is a teacher. | He is a student. | He is a lawyer.
+? What is Mr Tian's nationality? | American | Chinese | British
+? gap | 不是，我不姓＿，我姓金。 | 王 | 金 | 田
+
+=== 2a
+title: A family photo
+kind: dialogue
+grammar: The particle 的 (I) | Question pronouns | 有 meaning "to have" | Measure words (I) | The adverb 都
+names: 小美=Xiǎoměi; 大文=Dàwén
+@大文 小美，这是谁的{de}照片？ | Xiaomei, whose photo is this?
+@小美 是我家的{de}照片。我爸爸是律师，我妈妈是医生。 | It's a photo of my family. My dad is a lawyer, and my mum is a doctor.
+@大文 这个孩子是谁？ | Who is this child?
+@小美 他是我弟弟。我没有哥哥。 | He's my younger brother. I don't have an older brother.
+@大文 你有姐姐妹妹吗？ | Do you have any sisters?
+@小美 有，我有一个姐姐，一个妹妹。 | Yes, I have an older sister and a younger sister.
+@大文 你姐姐也是医生吗？ | Is your older sister a doctor too?
+@小美 不是。我姐姐和{hé}妹妹都{dōu}是学生，我姐姐是大学生。 | No. My older sister and younger sister are both students. My older sister is a university student.
+? Does Xiaomei have an older brother? | No, she doesn't. | Yes, she has one. | Yes, she has two.
+? What does Xiaomei's father do? | He is a lawyer. | He is a teacher. | He is a doctor.
+? Who in the family is a doctor? | Xiaomei's mother | Xiaomei's older sister | Xiaomei's father
+? gap | 我有一＿姐姐，一个妹妹。 | 个 | 口 | 的
+
+=== 2b
+title: Dawen's family
+kind: dialogue
+grammar: 有 meaning "to have" | Measure words (I) | 二 and 两 | The adverb 都 | The particle 的 (I) | Question pronouns
+names: 小美=Xiǎoměi; 大文=Dàwén
+@小美 大文，你有哥哥姐姐吗？ | Dawen, do you have any older brothers or sisters?
+@大文 我没有姐姐，有两个哥哥和{hé}一个妹妹。我家有六口人。 | I don't have an older sister. I have two older brothers and a younger sister. There are six people in my family.
+@小美 你哥哥做什么工作？ | What do your older brothers do?
+@大文 我的{de}两个哥哥都{dōu}是律师。 | Both of my older brothers are lawyers.
+@小美 你妹妹呢？她也工作吗？ | And your younger sister? Does she work too?
+@大文 她不工作，她是大学生。 | She doesn't work. She's a university student.
+@小美 你妈妈也是律师吗？ | Is your mum a lawyer too?
+@大文 不是，我妈妈是医生，我爸爸是老师。 | No, my mum is a doctor, and my dad is a teacher.
+@小美 你爸爸是英文老师吗？ | Is your dad an English teacher?
+@大文 是，他是英文老师。 | Yes, he's an English teacher.
+? How many people are there in Dawen's family? | six | five | four
+? What do Dawen's older brothers do? | They are both lawyers. | They are both doctors. | One is a lawyer, one is a doctor.
+? What does Dawen's younger sister do? | She is a university student. | She is a lawyer. | She is a doctor.
+? gap | 我的两个哥哥＿是律师。 | 都 | 和 | 有
+
+=== 3a
+title: A birthday tomorrow
+kind: dialogue
+grammar: Dates and time | Pronouns as modifiers and 的 (II) | The structure 我请你吃饭 | Alternative questions with 还是 | Numbers 0 to 100
+names: 小美=Xiǎoměi; 马明=Mǎ Míng
+@马明 小美，今天几{jǐ}月几{jǐ}号{hào}？ | Xiaomei, what's the date today?
+@小美 今天十月二十二号{hào}，星期四。明天是我的{de}生日。 | Today is Thursday, October 22nd. Tomorrow is my birthday.
+@马明 是吗？明天是你的{de}生日？ | Really? Tomorrow is your birthday?
+@小美 明天晚上我请你和{hé}同学吃饭。你有事儿吗？ | Tomorrow evening I'm taking you and some classmates out to dinner. Are you busy?
+@马明 我明天晚上没有事儿。晚饭几{jǐ}点{diǎn@3}？七点{diǎn@3}还是八点{diǎn@3}？ | I'm not doing anything tomorrow evening. What time is dinner? Seven or eight?
+@小美 八点{diǎn@3}。我们吃美国菜。 | Eight. We're having American food.
+@马明 太好{hǎo}了{le}，我很喜欢美国菜。谢谢你！ | Great, I really like American food. Thank you!
+@小美 明天见！ | See you tomorrow!
+? When is Xiaomei's birthday? | October 23rd | October 22nd | September 23rd
+? What day of the week is it today? | Thursday | Friday | Saturday
+? What time is the dinner? | eight o'clock | seven o'clock | half past seven
+? gap | 晚饭几点？七点＿八点？ | 还是 | 和 | 也
+
+=== 3b
+title: Two birthdays in November
+kind: dialogue
+grammar: Dates and time | The structure 我请你吃饭 | Alternative questions with 还是 | Pronouns as modifiers and 的 (II) | Numbers 0 to 100
+names: 大文=Dàwén; 马明=Mǎ Míng
+@大文 马明，你的{de}生日是几{jǐ}月几{jǐ}号{hào}？ | Ma Ming, when is your birthday?
+@马明 十一月二十号{hào}。你呢？ | November 20th. And yours?
+@大文 我的{de}生日也是十一月！十一月二十一号{hào}。 | My birthday is in November too! November 21st.
+@马明 太好{hǎo}了{le}！今年你的{de}生日是星期几{jǐ}？ | Great! What day of the week is your birthday this year?
+@大文 星期六。 | Saturday.
+@马明 我的{de}生日是星期五。星期五晚上我请你吃饭，星期六晚上你请我，怎么样？ | Mine is on Friday. On Friday evening I'll take you out to dinner, and on Saturday evening you take me. How about it?
+@大文 好{hǎo}！星期五我们吃美国菜还是英国菜？ | OK! On Friday, shall we have American food or British food?
+@马明 美国菜！星期六我们吃中国菜。 | American food! On Saturday we'll have Chinese food.
+? When is Ma Ming's birthday? | November 20th | November 21st | October 20th
+? What day of the week is Dawen's birthday this year? | Saturday | Friday | Sunday
+? What will they eat on Saturday? | Chinese food | American food | British food
+? gap | 星期五我们吃美国菜＿英国菜？ | 还是 | 和 | 也
+
+=== 4a
+title: Weekend plans
+kind: dialogue
+grammar: A-not-A questions (II) | 去 + action | Questions with 好吗 | The modal verb 想 | Word order in Chinese
+names: 小美=Xiǎoměi; 马明=Mǎ Míng
+@小美 马明，你周末常常做什么？ | Ma Ming, what do you usually do at the weekend?
+@马明 我常常去打球。你喜欢不喜欢打球？ | I often go and play ball. Do you like playing ball?
+@小美 不喜欢。我喜欢跳舞，也喜欢听音乐。 | No. I like dancing, and I also like listening to music.
+@马明 这个周末我们去跳舞，好{hǎo}吗？ | Shall we go dancing this weekend?
+@小美 你也喜欢跳舞吗？ | Do you like dancing too?
+@马明 我不喜欢跳舞，可是我想去。 | I don't like dancing, but I'd like to go.
+@小美 好{hǎo}！星期六晚上去，怎么样？ | Great! Let's go on Saturday evening. How about that?
+@马明 星期六晚上我去打球。星期天晚上，好{hǎo}吗？ | On Saturday evening I'm playing ball. How about Sunday evening?
+@小美 好{hǎo}，星期天晚上见！ | OK, see you on Sunday evening!
+? What does Ma Ming often do at the weekend? | He plays ball. | He goes dancing. | He listens to music.
+? Does Xiaomei like playing ball? | No. | Yes. | Only at the weekend.
+? When will they go dancing? | on Sunday evening | on Saturday evening | on Friday evening
+? gap | 你＿喜欢跳舞吗？ | 也 | 都 | 和
+
+=== 4b
+title: Do you like singing?
+kind: dialogue
+grammar: Verb + object as a detachable compound | 去 + action | Questions with 好吗 | The conjunction 那(么) | The modal verb 想
+names: 大文=Dàwén; 金=Jīn
+@金小姐 大文，周末的{de}时候你常常做什么？ | Dawen, what do you usually do at the weekend?
+@大文 我喜欢看书，也常常听音乐。你呢？ | I like reading, and I often listen to music too. And you?
+@金小姐 我常常去唱歌，因为我的{de}朋友都{dōu}喜欢唱歌。 | I often go singing, because all my friends like singing.
+@大文 你喜欢唱什么歌？ | What songs do you like to sing?
+@金小姐 我只{zhǐ}喜欢唱外国歌。你也唱歌吗？ | I only like singing foreign songs. Do you sing too?
+@大文 我只{zhǐ}听歌，不唱歌。 | I only listen to songs. I don't sing.
+@金小姐 这个周末我想去唱歌。你也去，好{hǎo}吗？我请客！ | This weekend I'd like to go singing. Will you come too? My treat!
+@大文 好{hǎo}！那{nà@4}我请你吃晚饭。 | OK! Then I'll take you out to dinner.
+? Why does Ms Jin often go singing? | All her friends like singing. | Dawen likes singing. | She only likes foreign films.
+? What songs does Ms Jin like to sing? | only foreign songs | only Chinese songs | Chinese and foreign songs
+? What does Dawen say about singing? | He only listens to songs and does not sing. | He sings every weekend. | He does not like music.
+? gap | 我＿喜欢唱外国歌。 | 只 | 都 | 去
+
+=== 5a
+title: At Xiaomei's home
+kind: dialogue
+grammar: The particle 吧 | The particle 了 (I)
+names: 小美=Xiǎoměi; 大文=Dàwén; 小文=Xiǎowén
+@小美 大文，你来了{le}！进来坐{zuò@5}吧。 | Dawen, you're here! Come in and sit down.
+@大文 谢谢。这是你弟弟吗？ | Thanks. Is this your younger brother?
+@小美 对，他叫小文，今年八岁。 | Yes, he's called Xiaowen. He's eight this year.
+@大文 小文，你好{hǎo}！你喜欢打球吗？ | Hi, Xiaowen! Do you like playing ball?
+@小文 喜欢！我们一起去打球吧！ | Yes! Let's go and play ball together!
+@小美 小文，我们现在聊天儿，你去玩儿吧。 | Xiaowen, we're chatting now. Go and play.
+@小文 好{hǎo}吧。 | All right.
+@小美 大文，我家有咖啡，也有水。你喝什么？ | Dawen, we have coffee, and we have water too. What would you like to drink?
+@大文 咖啡吧，谢谢。 | Coffee, please. Thanks.
+@小文 姐姐，我也要{yào@5}咖啡！ | Sister, I want coffee too!
+@小美 你喝水吧。给{gěi@5}你一杯水。 | You have water. Here's a glass of water for you.
+? Who is Xiaowen? | Xiaomei's younger brother | Dawen's younger brother | Xiaomei's classmate
+? How old is Xiaowen? | eight | ten | eighteen
+? What does Dawen drink? | coffee | tea | water
+? gap | 我家有咖啡，＿有水。 | 也 | 都 | 还是
+
+=== 5b
+title: Waiting for Dawen
+kind: dialogue
+grammar: The adverb 才 | The particle 吧 | 一下 and (一)点儿 to soften | The particle 了 (I)
+names: 小美=Xiǎoměi; 马明=Mǎ Míng; 大文=Dàwén; 金=Jīn
+@马明 小美，大文在{zài@5}哪儿？ | Xiaomei, where is Dawen?
+@小美 他在{zài@5}图书馆，八点{diǎn@3}才来。 | He's at the library. He won't come until eight.
+@马明 现在六点{diǎn@3}半。 | It's half past six now.
+@小美 那{nà@4}我们喝点儿茶，聊天儿吧。 | Then let's have some tea and chat.
+@马明 好{hǎo}，谢谢！ | OK, thanks!
+@小美 现在八点{diǎn@3}。大文来了{le}！ | It's eight o'clock. Dawen's here!
+@大文 小美，马明，你们好{hǎo}！这是我的{de}朋友金小姐。你们认识一下吧。 | Xiaomei, Ma Ming, hello! This is my friend Ms Jin. You should get to know each other.
+@金小姐 你们好{hǎo}！ | Hello!
+@大文 小美，你弟弟呢？ | Xiaomei, where's your younger brother?
+@小美 他去打球了{le}。请坐{zuò@5}，请喝茶。 | He's gone to play ball. Please sit down and have some tea.
+? Where is Dawen at first? | at the library | at Ma Ming's home | at home
+? What do Xiaomei and Ma Ming do while they wait? | They have tea and chat. | They watch TV. | They play ball.
+? Who comes with Dawen? | his friend Ms Jin | his younger sister | his teacher
+? gap | 他在图书馆，八点＿来。 | 才 | 也 | 都
+
+=== 6a
+title: When shall we play?
+kind: dialogue
+grammar: Time expressions | The modal verb 要 (I) | The modal verb 得
+names: 马明=Mǎ Míng; 大文=Dàwén
+@马明 喂，大文，你好{hǎo}！我是马明。 | Hello, Dawen! It's Ma Ming.
+@大文 马明啊，什么事儿？ | Oh, Ma Ming! What's up?
+@马明 这个星期六上午我们去打球，行{xíng}吗？ | Shall we go and play ball this Saturday morning?
+@大文 星期六上午不行{xíng}，我要{yào@6}跟我妹妹去图书馆。 | Saturday morning doesn't work. I'm going to the library with my younger sister.
+@马明 下午呢？下午你有空儿吗？ | What about the afternoon? Are you free in the afternoon?
+@大文 下午我得{děi}在{zài@5}家准备考试。下个星期一我有两个考试。 | In the afternoon I have to stay at home and prepare for my exams. I have two exams next Monday.
+@马明 那{nà@4}星期天呢？ | Then how about Sunday?
+@大文 星期天上午我有时间。我们十点{diǎn@3}见面，行{xíng}吗？ | I'm free on Sunday morning. Let's meet at ten, OK?
+@马明 行{xíng}！我们在{zài@5}学校见。 | OK! See you at school.
+? Why can't Dawen play on Saturday morning? | He is going to the library with his younger sister. | He has an exam. | He has to work.
+? What does Dawen have next Monday? | two exams | a meeting | a Chinese class
+? When will they meet? | on Sunday at ten in the morning | on Saturday afternoon | on Sunday at two in the afternoon
+? gap | 下午我＿在家准备考试。 | 得 | 跟 | 给
+
+=== 6b
+title: A call from the teacher
+kind: dialogue
+grammar: The modal verb 得 | Time expressions
+names: 田=Tián; 小金=Xiǎo Jīn; 金=Jīn
+@田老师 喂，小金，你好{hǎo}！我是田老师。 | Hello, Xiao Jin! This is Teacher Tian.
+@金小姐 田老师，您好{hǎo}！ | Hello, Teacher Tian!
+@田老师 明天上午我得{děi}去开会，所以上午没有课。 | Tomorrow morning I have to go to a meeting, so there is no class in the morning.
+@金小姐 那{nà@4}明天下午有课吗？ | Then is there a class tomorrow afternoon?
+@田老师 有，下午两点{diǎn@3}有课。你跟同学说一下，好{hǎo}吗？ | Yes, there is a class at two in the afternoon. Could you let your classmates know?
+@金小姐 好{hǎo}。考试呢？考试也是明天下午吗？ | OK. And the exam? Is the exam also tomorrow afternoon?
+@田老师 不是，考试是下个星期三。你们得{děi}准备一下。 | No, the exam is next Wednesday. You need to prepare for it.
+@金小姐 好{hǎo}，我们明天下午见。谢谢您！ | OK, see you tomorrow afternoon. Thank you!
+@田老师 不客气。 | You're welcome.
+? Why is there no class tomorrow morning? | Teacher Tian has to go to a meeting. | Teacher Tian has an exam. | It is the weekend.
+? When is the class tomorrow? | at two in the afternoon | at ten in the morning | at four in the afternoon
+? When is the exam? | next Wednesday | tomorrow afternoon | next Monday
+? gap | 明天上午我得去开会，＿上午没有课。 | 所以 | 因为 | 但是
+
+=== 7a
+title: How do you read this character?
+kind: dialogue
+grammar: Double objects | Ordinal numbers | 有(一)点儿 meaning "a bit" | Descriptive complements (I) | The adverbs 太 and 真
+names: 小美=Xiǎoměi; 马明=Mǎ Míng
+@小美 马明，给{gěi@5}我一枝笔，好{hǎo}吗？ | Ma Ming, could you give me a pen?
+@马明 好{hǎo}。你还{hái}要{yào@5}纸吗？ | Sure. Do you want some paper too?
+@小美 要{yào@5}，也给{gěi@5}我一张纸吧。我想复习第六课的{de}汉字。 | Yes, give me a sheet of paper too, please. I want to review the characters of Lesson 6.
+@马明 第六课的{de}汉字难吗？ | Are the characters of Lesson 6 hard?
+@小美 有一点儿难。这个字怎么念？ | A bit. How do you read this character?
+@马明 这是“课”，上课的{de}“课”，课文的{de}“课”。 | This is “kè”: the “kè” of “shàng kè” (to attend class), the “kè” of “kèwén” (lesson text).
+@小美 你说得{de}太快了{le}，我不懂。你说慢一点儿，好{hǎo}吗？ | You're speaking too fast. I don't understand. Could you speak a bit more slowly?
+@马明 好{hǎo}。这个字是“课”，上课的{de}“课”。 | OK. This character is “kè”, the “kè” of “shàng kè”.
+@小美 我懂了{le}！谢谢你教{jiāo}我。 | I get it now! Thank you for teaching me.
+? What does Xiaomei ask Ma Ming for? | a pen and a sheet of paper | a book and a pen | a sheet of paper and a recording
+? Which lesson's characters is Xiaomei reviewing? | Lesson 6 | Lesson 7 | Lesson 8
+? Why doesn't Xiaomei understand at first? | Ma Ming speaks too fast. | The character is too hard. | She has no paper.
+? gap | 你说＿太快了，我不懂。 | 得 | 的 | 了
+
+=== 7b
+title: The first new word
+kind: dialogue
+grammar: Descriptive complements (I) | 怎么 meaning "how come" | Ordinal numbers | Double objects
+names: 王=Wáng; 大文=Dàwén; 小美=Xiǎoměi
+@王老师 大家早！今天我们学习第七课。你们预习了{le}吗？ | Good morning, everyone! Today we're studying Lesson 7. Did you prepare it?
+@大文 我预习了{le}。我昨天晚上听了{le}课文的{de}录音。 | I did. Last night I listened to the recording of the text.
+@王老师 很好{hǎo}。小美，你呢？ | Very good. Xiaomei, what about you?
+@小美 对不起，我没有预习。昨天我很忙。 | Sorry, I didn't prepare. I was very busy yesterday.
+@王老师 你昨天怎么这么忙？ | How come you were so busy yesterday?
+@小美 昨天是我妹妹的{de}生日。 | Yesterday was my younger sister's birthday.
+@王老师 好{hǎo}吧。今天我教{jiāo}你们十个生词。第一个是“笔”。大家跟我念：笔！ | All right. Today I'll teach you ten new words. The first one is “bǐ”. Everyone, read after me: bǐ!
+@大家 笔！ | Bǐ!
+@王老师 小美，你念一下。 | Xiaomei, you read it.
+@小美 笔。 | Bǐ.
+@王老师 你念得{de}很好{hǎo}！ | You read that very well!
+? What did Dawen do last night? | He listened to the recording of the text. | He wrote characters. | He went to his sister's birthday party.
+? Why didn't Xiaomei prepare the lesson? | It was her younger sister's birthday. | She was ill. | She had an exam.
+? How many new words will the teacher teach today? | ten | seven | one
+? gap | 你念＿很好！ | 得 | 的 | 了
+
+=== 8a
+title: Ma Ming's diary
+kind: diary
+grammar: The position of time-when expressions | The adverb 就 (III) | 一边…一边… | Series of verbs | The particle 了 (II)
+names: 马明=Mǎ Míng; 大文=Dàwén
+十一月九号{hào}，星期一 | Monday, 9 November
+今天我八点{diǎn@3}半才起床。 | Today I didn't get up until half past eight.
+我没有时间吃早饭，就去教室上课了{le}。 | I had no time for breakfast, so I went straight to class.
+上午我有两节课。 | I had two classes in the morning.
+中午我在{zài@5}宿舍吃午饭，因为我太累了{le}。 | At noon I had lunch in my dorm, because I was too tired.
+下午我一边听音乐，一边写汉字。 | In the afternoon I listened to music while I wrote characters.
+晚上大文给{gěi@6}我打电话。他说星期六学校有一个音乐会。 | In the evening Dawen called me. He said there is a concert at school on Saturday.
+我也很想去，我们星期六晚上一起去。 | I really want to go too. We'll go together on Saturday evening.
+现在十一点{diǎn@3}了{le}。我很累，洗澡以后就睡觉。 | It's eleven o'clock now. I'm very tired. I'll go to bed right after my shower.
+? What time did Ma Ming get up? | at half past eight | at eight o'clock | at half past seven
+? Why did Ma Ming have lunch in his dorm? | He was too tired. | The dining hall was closed. | Dawen came to see him.
+? What did he do in the afternoon? | He listened to music and wrote characters. | He went to the library. | He went to a concert.
+? gap | 下午我＿听音乐，＿写汉字。 | 一边 | 一下 | 一点儿
+
+=== 8b
+title: A letter to my sister
+kind: letter
+grammar: 除了…以外，还… | 能 and 会 compared | 一边…一边… | Series of verbs | The particle 了 (II)
+names: 小美=Xiǎoměi; 王=Wáng; 马明=Mǎ Míng
+姐姐： | Dear sister,
+你好{hǎo}！你的{de}学校怎么样？忙不忙？ | Hi! How is your school? Are you busy?
+除了中文课以外，我还{hái}有音乐课。 | Besides my Chinese class, I also have a music class.
+我的{de}中文老师是王老师，她教{jiāo}得{de}很好{hǎo}。 | My Chinese teacher is Teacher Wang. She teaches very well.
+我现在会写很多{duō@7}汉字了{le}，可是我的{de}发音不太好{hǎo}。 | I can write a lot of characters now, but my pronunciation isn't very good.
+我的{de}同学马明是中国人。我们常常一起去图书馆复习生词。 | My classmate Ma Ming is Chinese. We often go to the library together to review new words.
+周末我常常一边听录音，一边念课文。 | At the weekend I often listen to the recordings while I read the texts aloud.
+你什么时候能回家？ | When can you come home?
+你的{de}妹妹 | Your younger sister,
+小美 | Xiaomei
+十月三十号{hào} | 30 October
+? Besides Chinese, what other class does Xiaomei have? | a music class | a computer class | an English class
+? What does Xiaomei say about her Chinese? | She can write a lot of characters, but her pronunciation isn't very good. | Her pronunciation is very good. | She can't write characters yet.
+? Where do Xiaomei and Ma Ming often review new words? | in the library | at Xiaomei's home | in the classroom
+? gap | 你什么时候＿回家？ | 能 | 在 | 的
+
+=== 9a
+title: A shirt for Dad
+kind: dialogue
+grammar: Measure words (II) | The 的 structure (II) | Amounts of money | 虽然…，可是 / 但是… | 跟 / 和…(不)一样
+names: 大文=Dàwén
+@大文 你好{hǎo}！请问，这种{zhǒng}衬衫有黑的{de}吗？ | Hello! Excuse me, do you have this kind of shirt in black?
+@售货员 有。您穿多{duō@3}大的{de}？ | Yes. What size do you wear?
+@大文 不是我穿，是我爸爸穿。他穿大号{hào@9}的{de}。 | It's not for me, it's for my dad. He wears a large.
+@售货员 这件就是大号{hào@9}的{de}。 | This one is a large.
+@大文 多少钱？ | How much is it?
+@售货员 一百二十块。 | A hundred and twenty kuai.
+@大文 太贵了{le}！有便宜一点儿的{de}吗？ | That's too expensive! Do you have anything a bit cheaper?
+@售货员 这种{zhǒng}黄的{de}八十块，样子跟黑的{de}一样。 | This yellow one is eighty kuai. The style is the same as the black one.
+@大文 虽然黄的{de}很便宜，可是我爸爸不喜欢黄的{de}。算了，我买黑的{de}吧。给{gěi@5}你两百块。 | The yellow one is very cheap, but my dad doesn't like yellow. Never mind, I'll take the black one. Here's two hundred kuai.
+@售货员 找{zhǎo@9}您八十块。 | Here's eighty kuai change.
+? Who is the shirt for? | Dawen's father | Dawen | Dawen's older brother
+? How much is the black shirt? | 120 kuai | 80 kuai | 200 kuai
+? Why doesn't Dawen buy the yellow shirt? | His father doesn't like yellow. | It is too expensive. | It is too small.
+? gap | ＿黄的很便宜，可是我爸爸不喜欢黄的。 | 虽然 | 如果 | 因为
+
+=== 9b
+title: Trousers in the right size
+kind: dialogue
+grammar: Measure words (II) | The 的 structure (II) | Amounts of money
+names: 小美=Xiǎoměi; 小金=Xiǎo Jīn
+@小美 小金，你看，这条裤子怎么样？ | Xiao Jin, look, what do you think of these trousers?
+@小金 颜色挺好{hǎo}的{de}。你试一下吧。 | The colour is quite nice. Try them on.
+@小美 太大了{le}，不合适。 | They're too big. They don't fit.
+@小金 如果你喜欢这个颜色的话，可以换小一号{hào@9}的{de}。 | If you like this colour, you can change them for a smaller size.
+@小美 请问，这种{zhǒng}裤子有没有小号{hào@9}的{de}？ | Excuse me, do you have these trousers in a small?
+@售货员 有。这条是小号{hào@9}的{de}，您再试一下。 | Yes. This pair is a small. Try them on.
+@小美 这条很合适！多少钱？ | These fit very well! How much are they?
+@售货员 八十九块五。 | Eighty-nine fifty.
+@小美 我可以刷卡吗？ | Can I pay by card?
+@售货员 可以。 | Yes, you can.
+? What is wrong with the first pair of trousers? | They are too big. | They are too long. | Xiaomei doesn't like the colour.
+? Which size does Xiaomei buy? | small | medium | large
+? How much are the trousers? | 89.50 kuai | 98.50 kuai | 80.95 kuai
+? gap | 如果你喜欢这个颜色＿，可以换小一号的。 | 的话 | 吗 | 吧
+
+=== 10a
+title: How do we get to Ma Ming's?
+kind: dialogue
+grammar: 或者 and 还是 | 每…都… | 还是…(吧) meaning "had better"
+names: 小美=Xiǎoměi; 大文=Dàwén; 马明=Mǎ Míng
+@小美 大文，星期六我们怎么去马明家？ | Dawen, how are we getting to Ma Ming's place on Saturday?
+@大文 我们可以坐{zuò@10}地铁，或者坐{zuò@10}公共汽车。 | We can take the subway or the bus.
+@小美 坐{zuò@10}地铁吧。地铁很快，也不太贵。 | Let's take the subway. The subway is fast, and it's not too expensive.
+@大文 好{hǎo}。我们坐{zuò@10}蓝线，在{zài@5}第五站下车。 | OK. We take the Blue Line and get off at the fifth stop.
+@小美 马明在{zài@5}哪儿等我们？ | Where will Ma Ming wait for us?
+@大文 他在{zài@5}地铁站等我们。 | He'll wait for us at the station.
+@小美 地铁票多少钱？ | How much is a subway ticket?
+@大文 每张票都{dōu}是四块。 | Every ticket is four kuai.
+@小美 回来的{de}时候，我们打车吧？ | Shall we take a taxi on the way back?
+@大文 打车太贵了{le}。我们还是坐{zuò@10}地铁吧。 | A taxi is too expensive. We'd better take the subway.
+? How will they go to Ma Ming's place? | by subway | by bus | by taxi
+? At which stop do they get off? | the fifth stop | the third stop | the first stop
+? How much is one subway ticket? | four kuai | three kuai | five kuai
+? gap | 我们可以坐地铁，＿坐公共汽车。 | 或者 | 还是 | 都
+
+=== 10b
+title: A winter trip to New York
+kind: email
+grammar: Topic-comment sentences | 要…了 meaning "soon" | 先…再…
+names: 马明=Mǎ Míng; 小美=Xiǎoměi
+马明： | Ma Ming,
+你好{hǎo}！寒假我要{yào@6}去纽约看我姐姐了{le}。 | Hi! In the winter break I'm going to New York to see my older sister.
+飞机票我已经买了{le}，是星期五上午的{de}。 | I've already bought my plane ticket. It's for Friday morning.
+我先坐{zuò@10}地铁到机场，再坐{zuò@10}飞机去纽约。 | First I'll take the subway to the airport, and then I'll fly to New York.
+我一个人坐{zuò@10}飞机，有一点儿紧张。 | I'm flying alone, so I'm a little nervous.
+寒假你做什么？如果你有时间的话，给{gěi@6}我发短信吧。 | What are you doing in the winter break? If you have time, send me a text message.
+小美 | Xiaomei
+十二月二十号{hào@3} | 20 December
+? Where is Xiaomei going for the winter break? | New York | Beijing | Ma Ming's home
+? When is her flight? | Friday morning | Friday evening | Saturday morning
+? How will she get to the airport? | by subway | by bus | by taxi
+? gap | 我先坐地铁到机场，＿坐飞机去纽约。 | 再 | 先 | 还

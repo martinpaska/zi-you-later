@@ -185,7 +185,10 @@ CS_P.push(
  [/^about (\d+) min$/,(m,n)=>`asi ${n} min`],
  [/^Every unit of (.+) is done\. Take the Final test to stamp the seal\.$/,(m,l)=>`${csLessons(l)}: všechny podbody hotové. Udělej Finální test a orazítkuj pečeť.`],
  [/^You typed “(.*)”\.$/,(m,v)=>`Napsal(a) jsi „${v}“.`],
- [/^Accepted: (.+)$/,(m,v)=>`Správně je: ${v}`]);
+ [/^Accepted: (.+)$/,(m,v)=>`Správně je: ${v}`],
+ [/^(\d+) \/ (\d+) read$/,(m,a,b)=>`${a} / ${b} přečteno`],
+ [/^(\d+) \/ (\d+) right the first time$/,(m,a,b)=>`${a} / ${b} správně napoprvé`],
+ [/^You'll find the original text in the textbook IC 1\/1, Lesson (\d+)\.$/,(m,n)=>`Původní text najdeš v učebnici IC 1/1, lekce ${n}.`]);
 /* Privacy, Report a problem and the iPhone Home Screen hint (js/help.js) */
 Object.assign(CS,{"Privacy":"Soukromí","Report a problem":"Nahlásit chybu","Report a problem on this screen":"Nahlásit chybu na téhle obrazovce",
  "What is stored and who can see it:":"Co se ukládá a kdo to vidí:","Home":"Domů",
