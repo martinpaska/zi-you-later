@@ -63,12 +63,12 @@ function write(rest0,at){
     open(tallyBar(i-got,got,deck.length,(i+1)+' / '+deck.length)+`<div class="card top-align">
       <div class="seg" role="group" aria-label="Level"><button data-lv="show" aria-pressed="${level==='show'}">1 Watch</button><button data-lv="trace" aria-pressed="${level==='trace'}">2 Trace</button><button data-lv="memory" aria-pressed="${level==='memory'}">3 From memory</button></div>
       <div class="wprompt">${level==='memory'||L>1?'':`<span class="han" style="font-size:2.5rem">${c}</span>`}<span class="py" style="font-size:1.5rem">${x.kind==='c'?contour(x.tone):''}${pyHtml(x.p)}</span><button class="play" id="say" aria-label="Play">${PLAY}</button></div>${starHtml(x)}
-      <p class="meaning">${esc(x.en)}</p>${boxes}
+      <p class="meaning">${esc(x.en)}</p>${radOn()&&STROKES[c]&&level!=='memory'?`<p class="wrad" data-radc="${esc(c)}"></p>`:''}${boxes}
       <div class="pad" id="pad"><svg class="guide" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-opacity=".18" stroke-width=".6" stroke-dasharray="2 2" fill="none"><line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></g></svg><div class="hw" id="hw"></div></div>
       <p class="strokes" id="wst" role="status" aria-live="polite">${L>1?`Character ${j+1} of ${L} · `:''}${n?n+' strokes':''}</p>${note?`<p class="hint">${note}</p>`:''}
       <div class="btns" id="wbtns"><button class="btn ghost" id="wre">${level==='show'?'Play again':'Start over'}</button><button class="btn ghost" id="wnext">${nextLabel}</button></div></div>
       <p class="hint whint" style="text-align:center">${level==='show'?'Watch the stroke order, then switch to Trace.':level==='trace'?'Trace each stroke in order with your finger. A hint appears after two misses.':'Write it without the outline. A hint appears after three misses.'}${L>1?' Write the word one character at a time. Tap a box above to jump to that character.':''}</p>`);
-    $('say').onclick=()=>speak(x);
+    $('say').onclick=()=>speak(x);radFill(M());
     M().querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{level=b.dataset.lv;store.set('ic-wlevel',level);draw()});
 
     M().querySelectorAll('.wword [data-k]').forEach(b=>b.onclick=()=>{j=+b.dataset.k;draw()});
@@ -77,7 +77,7 @@ function write(rest0,at){
     if(!n)return;
     const size=$('pad').clientWidth;
     writer=hwCreate('hw',c,{width:size,height:size,padding:size*.06,showCharacter:false,showOutline:level!=='memory',
-      strokeColor:css('--ink'),outlineColor:css('--outline')||css('--line'),drawingColor:css('--accent'),highlightColor:css('--accent'),
+      strokeColor:css('--ink'),outlineColor:css('--outline')||css('--line'),drawingColor:css('--accent'),highlightColor:css('--accent'),radicalColor:radColor(c),
       drawingWidth:Math.max(14,size/16),strokeAnimationSpeed:1.1,delayBetweenStrokes:220,
       charDataLoader:(ch,onLoad,onErr)=>STROKES[ch]?onLoad(STROKES[ch]):onErr()});
     const pre=L>1?`Character ${j+1} of ${L} · `:'';
@@ -95,6 +95,7 @@ function write(rest0,at){
           if(lastChar)speak(x);else if(x.kind==='c')speak(x);
           const msg=lastChar&&L>1?(wordMis===0?'Word complete!':'Word complete, with some mistakes.'):totalMistakes===0?'No mistakes!':ok?'Done, nearly perfect.':'Done, with some mistakes.';
           /* the result replaces the stroke counter and the buttons swap in place, so nothing on the screen moves */
+          if(radOn()&&level==='memory'&&!M().querySelector('.wrad')){const p=document.createElement('p');p.className='wrad';p.dataset.radc=c;M().querySelector('.meaning').after(p);radFill(M())}
           const ws=$('wst');ws.classList.add(ok&&wordMis===0?'wok':'wbad');
           ws.innerHTML=`<b>${msg}</b>${lastChar&&level==='trace'&&wordMis===0?' <button class="link" id="tomem">Now from memory ›</button>':''}`;
           if(!lastChar){$('wnext').classList.remove('ghost');$('wnext').focus()}
