@@ -1461,3 +1461,11 @@ h2 .xbadge{font-size:.8rem;vertical-align:.3em}
 .nlcard .nlic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);color:var(--muted)}
 .nlcard .nlic svg{width:28px;height:28px}
 .nlcard h2{margin:0}.nlcard .hint{max-width:32ch;margin:0 auto}
+
+/* Chinese 1: the radical of each character on the back of a card and while writing */
+.cradrow,.wrad{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:6px 0 0}
+.wrad{margin:2px 0 6px}
+.crad{display:inline-flex;align-items:baseline;gap:5px;font-size:.9rem;color:var(--muted,inherit)}
+.crad .han{font-size:1.15rem;color:var(--ink)}.crad .rac{color:var(--accent);font-weight:700}
+.crad .rarr{opacity:.5}
+.cradrow[hidden],.wrad[hidden]{display:none}

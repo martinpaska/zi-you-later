@@ -1,7 +1,7 @@
 /* ---------- Flashcards ---------- */
 /* back of a flashcard: each character in its own grid box, like in Learn (shown complete, no stroke animation) */
 function cardBack(x){
-  return `<span class="py">${pyHtml(x.p)}</span>${x.pos?`<span class="tag">${esc(x.pos)}</span>`:''}<span class="meaning">${esc(x.en)}</span>`;
+  return `<span class="py">${pyHtml(x.p)}</span>${x.pos?`<span class="tag">${esc(x.pos)}</span>`:''}<span class="meaning">${esc(x.en)}</span>${radRowHtml(x)}`;
 }
 function strokeCard(x,front){
   const st=M().querySelector(front?'#card .cfront':'#card .cbox .cst'),box=st&&st.parentNode;if(!st)return;
@@ -16,7 +16,7 @@ function strokeCard(x,front){
       if(isHan(c))h++;wrap.appendChild(cell)});
     if(!ws.length)return;
     st.classList.add('sr-only');box.insertBefore(wrap,st);
-    ws.forEach(cell=>hwCreate(cell.id,[...hz(x)][+cell.id.slice(4)],{width:sz,height:sz,padding:sz*.08,showOutline:false,strokeColor:front?css('--ink'):css('--t'+cell.dataset.t)||css('--ink'),radicalColor:null,charDataLoader:(ch,ok,err)=>STROKES[ch]?ok(STROKES[ch]):err()}));
+    ws.forEach(cell=>hwCreate(cell.id,[...hz(x)][+cell.id.slice(4)],{width:sz,height:sz,padding:sz*.08,showOutline:false,strokeColor:front?css('--ink'):css('--t'+cell.dataset.t)||css('--ink'),radicalColor:front?null:radColor([...hz(x)][+cell.id.slice(4)]),charDataLoader:(ch,ok,err)=>STROKES[ch]?ok(STROKES[ch]):err()}));
     };
   STROKES?go():loadStrokes().then(go).catch(()=>{})}
 
@@ -52,7 +52,7 @@ function cards(deck0,rest0,at,rv){
     $('star').onclick=()=>$('star').setAttribute('aria-pressed',toggleStar(x));
     $('tw').onclick=()=>tryWrite(x);
     M().querySelectorAll('[data-cd2]').forEach(b=>b.onclick=()=>{dir=state.cdir=b.dataset.cd2;saveState();fromEn.clear();flipped=false;draw()});
-    strokeCard(x,!flipped);
+    strokeCard(x,!flipped);radFill(M());
     const sort=ok=>{card.classList.remove('flipin');card.classList.add(ok?'swipe-r':'swipe-l');grade(x,ok);(ok?yes:no).push(x);setTimeout(()=>{i++;flipped=false;draw();if($('card'))$('card').classList.add('cardin')},MOTION?200:0)};
     // review: rate() sets when the card comes back; Again keeps it for 'Go over again', the other three count as remembered
     const rateK=k=>{if(!flipped)return;card.classList.remove('flipin');card.classList.add(k==='again'?'swipe-l':'swipe-r');rate(x,k);(k==='again'?no:yes).push(x);setTimeout(()=>{i++;flipped=false;draw();if($('card'))$('card').classList.add('cardin')},MOTION?200:0)};

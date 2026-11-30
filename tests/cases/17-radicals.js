@@ -6,6 +6,16 @@ const noErrors=a=>assert.deepEqual(a.errors,[],'\n'+a.errors.join('\n'));
 const tiles=a=>a.page.$$eval('#rgrid .rtile',b=>b.map(x=>x.dataset.radgo));
 
 module.exports=[
+['Chinese 1: the back of a card and the writing screen show the radical of each character',async t=>{
+  const a=await open(t,{pack:'cin1',lang:'cs'});
+  try{const p=a.page;
+    await p.evaluate(()=>{const x=BYKEY.get([...BYKEY.keys()].find(k=>hz(BYKEY.get(k))==='汉')||'');cards([x],[]);});
+    await p.click('#card');await p.waitForSelector('.cradrow .crad');
+    assert.match(await a.text('.cradrow'),/汉.*氵/);
+    await p.evaluate(()=>{const x=BYKEY.get([...BYKEY.keys()].find(k=>hz(BYKEY.get(k))==='汉')||'');write([x]);});
+    await p.waitForSelector('.wrad .crad');assert.match(await a.text('.wrad'),/汉.*氵/);
+    noErrors(a)}finally{await a.close()}
+}],
 ['Chinese 1, Czech: the Home tile opens the grid; search, order and the lesson filter work',async t=>{
   const a=await open(t,{pack:'cin1',lang:'cs'});
   try{const p=a.page;

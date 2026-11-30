@@ -26,6 +26,17 @@ function radSvg(c,cls='rsvg'){const d=STROKES&&STROKES[c];if(!d)return null;cons
   // centred in its square like the stroke-order drawings (hwCreate)
   return `<svg class="${cls}" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><g transform="translate(${Math.round(512-(x0+x1)/2)} ${Math.round(512+(y0+y1)/2)}) scale(1 -1)">${d.strokes.map((p,i)=>`<path d="${p}"${rs.has(i)?' class="rs"':''}/>`).join('')}</g></svg>`}
 
+/* Chinese 1 only: the radical of each character shown on the back of a flashcard and while writing, and drawn in the accent colour */
+const radOn=()=>PACK==='cin1';
+const radColor=c=>radOn()&&!(RADS&&RADS.nc.includes(c))?(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||null):null;
+// "说 讠 speech": a character, its radical and the meaning of the radical
+function radChipHtml(c){const r=radOf(c);if(!r)return '';const R=RADS.r[r.n];
+  return `<span class="crad"><span class="han" lang="zh-Hans">${esc(c)}</span><span class="rarr" aria-hidden="true">›</span><span class="han rac" lang="zh-Hans">${esc(radLabel(r.n,r.simp))}</span><span class="ren" data-noi18n>${esc(R[4].split(/[;,]/)[0])}</span></span>`}
+// placeholders are filled once radicals.json is there: the back of a card (a row for a word) and the writing screen (one character)
+const radRowHtml=x=>radOn()?`<span class="cradrow" data-radw="${esc(hz(x))}"></span>`:'';
+function radFill(root){if(!radOn())return;const els=(root||document).querySelectorAll('[data-radw]:empty,[data-radc]:empty');if(!els.length)return;
+  loadRadicals().then(()=>els.forEach(el=>{if(!el.isConnected)return;const cs=el.dataset.radw!=null?[...el.dataset.radw].filter(isHan):[el.dataset.radc];
+    el.innerHTML=cs.map(radChipHtml).join('');el.hidden=!el.innerHTML})).catch(()=>{})}
 // "Radical: 氵 water › 28 more characters" under "Built from" in a character's details
 function radLinkHtml(x){
   if(!RADS){loadRadicals().then(()=>document.querySelectorAll('.radlink[data-radof]').forEach(el=>{const y=BYKEY.get(el.dataset.radof);if(y)el.outerHTML=radLinkHtml(y)})).catch(()=>{});
