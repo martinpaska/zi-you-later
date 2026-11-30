@@ -211,6 +211,22 @@ function T(s){
 }
 function trWS(s){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2]||!/[A-Za-z]/.test(m[2]))return s;const t=T(m[2]);return t==null?s:m[1]+t+m[3]}
 const I18N_SKIP='script,style,textarea,.han,.py,.meaning,.examzh,[data-lang],[data-noi18n]';
+/* Czech for "Can't listen now" (js/speech.js) */
+Object.assign(CS,{"Can't listen now":"Teď nemůžu poslouchat","Listening exercises off for 15 min":"Poslechová cvičení vypnutá na 15\u00a0min","Turn on":"Zapnout",
+ "Listening exercises are off. Turn them on":"Poslechová cvičení jsou vypnutá. Zapnout","Listening exercises are off":"Poslechová cvičení jsou vypnutá",
+ "Listening is switched off":"Poslech je vypnutý","No listening for now":"Teď bez poslechu","Turn on listening":"Zapnout poslech",
+ "You switched the listening exercises off in Settings › Sound. This exercise is all about listening.":"Poslechová cvičení máš vypnutá v Nastavení › Zvuk. Tohle cvičení je celé o poslechu.",
+ "This exercise is all about listening, so the round ends here. Nothing counts as a mistake. Come back when you can listen.":"Tohle cvičení je celé o poslechu, takže kolo tady končí. Nic se nepočítá jako chyba. Vrať se, až budeš moct poslouchat.",
+ "Build sentences instead":"Radši skládat věty","Listening exercises":"Poslechová cvičení",
+ "Lessons and practice leave out the exercises that need sound, for example on the way to school. The tests keep them.":"Lekce a procvičování vynechají cvičení, která potřebují zvuk, třeba cestou do školy. Testy je nechávají.",
+ "Exercises where you listen and choose, build a sentence from listening or take a dictation. Switch them off if you often study where you cannot listen.":"Cvičení, kde posloucháš a vybíráš, skládáš větu podle poslechu nebo píšeš diktát. Vypni je, pokud se často učíš tam, kde nemůžeš poslouchat.",
+ "Can't listen now? Skip it":"Nemůžeš teď poslouchat? Přeskoč to",
+ "In a lesson, every exercise that needs sound has a small Can't listen now link under the answers.":"V lekci má každé cvičení, které potřebuje zvuk, pod odpověďmi malý odkaz Teď nemůžu poslouchat.",
+ "A tap skips it without a mistake: the same word comes as a reading exercise instead, so the unit keeps its length.":"Klepnutím ho přeskočíš bez chyby: stejné slovo přijde jako cvičení na čtení, takže podbod zůstane stejně dlouhý.",
+ "Listening exercises then stay off for 15 minutes. The crossed-out speaker at the top turns them back on.":"Poslechová cvičení pak zůstanou 15 minut vypnutá. Přeškrtnutý reproduktor nahoře je zase zapne.",
+ "Studying on the bus every day? Switch them off for good in Settings › Sound. The Final test and the practice tests always keep the listening.":"Učíš se každý den v autobuse? Vypni je natrvalo v Nastavení › Zvuk. Finální test a cvičné testy si poslech nechávají vždycky.",
+ "A lesson, Learn, or the listening trainers":"Lekce, Učení nebo poslechová cvičení"});
+CS_P.push([/^Paused until (.+)\. Tap On to have them back now\.$/,(m,t)=>`Vypnutá do ${t}. Klepnutím na Zapnuto je máš zpátky hned.`]);
 const ORIG=new WeakMap(),ORIGA=new WeakMap();
 function trText(n){const p=n.parentElement;if(!p||p.closest(I18N_SKIP))return;const cur=n.nodeValue;let en=ORIG.get(n);
   if(en===undefined||(cur!==en&&cur!==trWS(en))){en=cur;ORIG.set(n,en)}

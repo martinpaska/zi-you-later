@@ -1,6 +1,7 @@
 /* ---------- Tone trainer: hear it, pick the tone (single syllables, then tone pairs) ---------- */
 function tones(level){
   level=level||store.get('ic-tlevel','one');store.set('ic-tlevel',level);
+  if(!listenOn())return listenStop(()=>tones(level));   // all about listening: no round while listening is off
   const ROUND=12,stat=store.get('ic-tonestat',{});
   const han=x=>[...x.s].filter(isHan);
   const singles=[...new Map(basePool('c').filter(x=>x.tone>=1&&x.tone<=4).map(x=>[x.s,x])).values()];
@@ -18,17 +19,18 @@ function tones(level){
       <p class="eyebrow">${level==='two'?'Which two tones do you hear?':'Which tone do you hear?'}</p>
       <div style="display:flex;gap:10px;justify-content:center;align-items:center"><button class="play huge" id="tp">${PLAY}Play</button><button class="btn ghost" id="ts" style="flex:none">🐢 Slower</button></div>
       <div id="tq" style="width:100%;display:flex;flex-direction:column;gap:10px">${tt.map((_,r)=>`${level==='two'?`<p class="hint" style="margin:0">Syllable ${r+1}</p>`:''}<div class="tones four" data-row="${r}">${[1,2,3,4].map(t=>tb(t,r)).join('')}</div>`).join('')}</div>
-      <div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>
+      ${nlBtn()}<div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>
       <p class="hint" style="text-align:center">Listen without looking. Keys: ${level==='two'?'press two numbers 1 to 4':'1 to 4 pick a tone'}, R replays.</p>`);
     M().querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>tones(b.dataset.tl));
-    const play=()=>speak(x);$('tp').onclick=play;$('ts').onclick=()=>sayText(SAYAS[x.k]||han(x).join(''),true);setTimeout(play,250);
+    const play=()=>speak(x);$('tp').onclick=play;$('ts').onclick=()=>sayText(SAYAS[x.k]||han(x).join(''),true);{const tp=$('tp');setTimeout(()=>{if(tp.isConnected)play()},250)}
+    $('nolisten').onclick=()=>{listenPause();listenStop(()=>tones(level))};
     const choose=(r,t)=>{if($('tq').classList.contains('answered')||pick[r])return;pick[r]=t;
       $('tq').querySelector(`[data-row="${r}"] [data-t="${t}"]`).classList.add('picked');
       if(pick.filter(Boolean).length===tt.length)check()};
     $('tq').onclick=e=>{const b=e.target.closest('.tbtn');if(b)choose(+b.dataset.r,+b.dataset.t)};
     keyHandler=e=>{const n=+e.key;if(n>=1&&n<=4){const r=pick[0]&&tt.length>1?1:0;choose(r,n)}else if(e.key==='r'||e.key==='R')play()};
     function check(){
-      $('tq').classList.add('answered');
+      $('tq').classList.add('answered');$('nolisten').remove();
       const sandhi=level==='two'&&tt[0]===3&&tt[1]===3;
       const okEach=tt.map((t,r)=>pick[r]===t||(sandhi&&r===0&&pick[r]===2));
       const ok=okEach.every(Boolean);
@@ -106,6 +108,7 @@ function toneFill(){
   render();
 }
 function twinQuiz(qmode){
+  if(qmode==='listen'&&!listenOn())return listenStop(()=>twinQuiz(qmode));
   const ROUND=10,p=basePool('c'),qs=[];
   if(qmode==='tone'){const all=twinGroups(p).flatMap(g=>g.items.map(x=>({x,g})));let it=shuffle(all);while(qs.length<ROUND){if(!it.length)it=shuffle(all);qs.push(it.shift())}}
   else{const groups=twinGroups(p,true);let gs=shuffle(groups);while(qs.length<ROUND){if(!gs.length)gs=shuffle(groups);const g=gs.shift();
@@ -116,10 +119,10 @@ function twinQuiz(qmode){
     if(qmode==='tone')open(head+`<div class="card top-align"><p class="eyebrow">Pick the tone</p><span data-nosay class="big han">${hz(q.x)}</span><span class="py" style="color:var(--muted)">${q.x.syl}</span><p class="hint">${esc(q.x.en)}</p>
       <div class="tones" id="qo">${[1,2,3,4,0].map(t=>`<button class="tbtn t${t}" data-t="${t}">${contour(t)}${t||'neutral'}<small>${t?TONE[t]:'tone'}</small></button>`).join('')}</div><div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
     else{open(head+`<div class="card top-align"><p class="eyebrow">Listen and pick</p><p class="hint">The syllable <b>${q.x.syl}</b> in ${q.opts.length} tones. Which character did you hear?</p><button class="play huge" id="qp">${PLAY}Play syllable</button>
-      <div class="opts chars" id="qo">${q.opts.map((x,i)=>`<button class="opt" data-i="${i}"><span class="han">${hz(x)}</span><small></small></button>`).join('')}</div><div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
-      $('qp').onclick=()=>speak(q.x);setTimeout(()=>speak(q.x),250)}
+      <div class="opts chars" id="qo">${q.opts.map((x,i)=>`<button class="opt" data-i="${i}"><span class="han">${hz(x)}</span><small></small></button>`).join('')}</div>${nlBtn()}<div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
+      const qp=$('qp');qp.onclick=()=>speak(q.x);setTimeout(()=>{if(qp.isConnected)speak(q.x)},250);$('nolisten').onclick=()=>{listenPause();listenStop(()=>twinQuiz(qmode))}}
     const box=$('qo');
-    box.onclick=e=>{const b=e.target.closest('button');if(!b||box.classList.contains('answered'))return;box.classList.add('answered');let ok,picked;
+    box.onclick=e=>{const b=e.target.closest('button');if(!b||box.classList.contains('answered'))return;box.classList.add('answered');if($('nolisten'))$('nolisten').remove();let ok,picked;
       if(qmode==='tone'){picked=+b.dataset.t;ok=picked===q.x.tone;box.querySelector(`[data-t="${q.x.tone}"]`).classList.add('is-ok')}
       else{picked=q.opts[+b.dataset.i];ok=picked===q.x;revealChars(box,q.opts);box.querySelector(`[data-i="${q.opts.indexOf(q.x)}"]`).classList.add('is-ok')}
       if(!ok)b.classList.add('is-bad');

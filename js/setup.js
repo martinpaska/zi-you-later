@@ -77,7 +77,7 @@ let keyHandler=null,TIMER=null;
 const MOTION=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 function open(html){keyHandler=null;clearInterval(TIMER);stopAudio();
   const was=M().hidden?[]:[...M().querySelectorAll('.progress span')],from=was.map(e=>e.style.width),same=!!html.match(/class="card[^"]*" id="card"/)&&!!M().querySelector('#card');
-  $('home').hidden=true;$('welcome').hidden=true;$('aboutpage').hidden=true;M().hidden=false;M().innerHTML=html;window.scrollTo(0,0);nudgeEnd();lessonRoundEnd();roundDone();
+  $('home').hidden=true;$('welcome').hidden=true;$('aboutpage').hidden=true;M().hidden=false;M().innerHTML=html;window.scrollTo(0,0);nudgeEnd();lessonRoundEnd();roundDone();lchipSync();
   if(!MOTION)return;
   M().classList.toggle('anim',!same);   // new children start their entrance animation by themselves, no forced reflow
   [...M().querySelectorAll('.progress span')].forEach((pb,k)=>{if(from[k]==null)return;const to=pb.style.width;pb.style.transition='none';pb.style.width=from[k];void pb.offsetWidth;pb.style.transition='';pb.style.width=to});

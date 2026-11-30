@@ -161,6 +161,10 @@ function unitPlan(l,u,lv){
   return T}
 // mixes the exercises, keeping every word's first meeting before its questions
 function shuffleTail(T,from){const s=shuffle(T.slice(from));T.splice(from,s.length,...s)}
+/* an exercise without sound in place of one that needs it (while listening is off): listen and choose becomes reading,
+   choose the Chinese or the meaning of the same word; build from listening becomes build from the English. The task
+   object is changed in place, so a mistake on it still comes back as the same exercise. */
+function deafen(t){if(t.t==='audio')t.t=Math.random()<.5?'char':'mean';else if(t.t==='build'&&t.listen)t.listen=false;return t}
 function unitRun(l,id,lv){
   const u=lessonUnits(l).find(x=>x.id===id);if(!u)return;pathMark(l,u);if(u.kind==='f')return startStep(l,'final');
   lv=Math.max(1,Math.min(UNIT_MAX,lv||unitLv(l,u)+1||1));lessonRestore();
@@ -185,24 +189,29 @@ function unitPlay(l,u,lv,extra){
     if(!confirm(T_('Leave this unit? It is not finished yet, so it stays open on your path.'))){e.preventDefault();e.stopImmediatePropagation()}};
   document.addEventListener('click',quit,true);
   function next(){keyHandler=null;const t=q.shift();if(!t){document.removeEventListener('click',quit,true);return finish()}
-    if(t.t==='intro'){if(noIntro)return next();intro(t.x,0,1,()=>next(),()=>{noIntro=true;next()});const ic=M().querySelector('.intro');if(ic)ic.classList.add('upath');return fixBar()}
+    if(t.t==='intro'){if(noIntro)return next();intro(t.x,0,1,()=>next(),()=>{noIntro=true;next()});const ic=M().querySelector('.intro');if(ic)ic.classList.add('upath','lmix');return fixBar()}
     if(t.t==='write'&&noWrite){solved++;return next()}
-    ({gcard:gcardTask,mean:mcTask,char:mcTask,audio:mcTask,pinyin:pyTask,tone:toneTask,match:matchTask,build:buildTask,write:writeTask,gram:gramTask})[t.t](t)}
-  const fixBar=()=>{const b=M().querySelector('.bar');if(b)b.outerHTML=head()};
+    if(!listenOn())deafen(t);run(t)}
+  const run=t=>({gcard:gcardTask,mean:mcTask,char:mcTask,audio:mcTask,pinyin:pyTask,tone:toneTask,match:matchTask,build:buildTask,write:writeTask,gram:gramTask})[t.t](t);
+  /* "Can't listen now": the exercise turns into one without sound on the same word or sentence (it keeps its place, so the
+     unit keeps its length), and it is not a mistake; while listening is off, the exercises still to come do the same */
+  const nlWire=t=>{const b=$('nolisten');if(b)b.onclick=()=>{listenPause();deafen(t);run(t)}};
+  const fixBar=()=>{const b=M().querySelector('.bar');if(b)b.outerHTML=head();lchipSync()};
   // after an answer: feedback, then Continue. A mistake brings the exercise back at the end (twice at most).
   function answered(t,ok,html,extra=''){
     const n=(tries.get(t)||0)+1;tries.set(t,n);if(n===1){asked++;if(ok)firstOk++}
     if(ok){solved++;combo++}else{combo=0;if(t.x)missed.add(t.x);if(n<3)q.splice(Math.min(q.length,3),0,t);else solved++}   // a mistake comes back three exercises later
+    if($('nolisten'))$('nolisten').remove();
     const b=M().querySelector('.ubar .progress span');if(b)b.style.width=Math.min(100,solved/total*100)+'%';const c=M().querySelector('.ubar .count');if(c)c.innerHTML=combo>=3?`<span class="ucombo">${combo}×</span>`:'';
     $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?(combo>=5?'Excellent!':'Correct!'):'Not quite. It will come back.'}</h3>${html||''}<div class="btns">${extra}<button class="btn" id="ucont" type="button">Continue ›</button></div></div>`;
     $('fb').scrollIntoView({block:'nearest',behavior:'smooth'});$('ucont').onclick=next;$('ucont').focus({preventScroll:true});
     keyHandler=e=>{if(e.key==='Enter'){e.preventDefault();next()}};
     try{if(navigator.vibrate)navigator.vibrate(ok?8:[20,40,20])}catch(e){}
   }
-  const card=(body,cls='')=>open(head()+`<div class="card top-align ucard ${cls}">${body}<div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
+  const card=(body,cls='')=>open(head()+`<div class="card top-align ucard lmix ${cls}">${body}<div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
   function mcTask(t){const x=t.x,type=t.t,opts=uChoices(x,type);
-    card(`<p class="eyebrow">${type==='mean'?'Choose the meaning':type==='char'?'Choose the Chinese':'Listen and choose'}</p>${qHead(x,type)}${optsHtml(x,type,opts)}`);
-    const box=M().querySelector('.opts');if(type==='audio'){M().querySelector('[data-say]').onclick=()=>speak(x);setTimeout(()=>speak(x),200)}
+    card(`<p class="eyebrow">${type==='mean'?'Choose the meaning':type==='char'?'Choose the Chinese':'Listen and choose'}</p>${qHead(x,type)}${optsHtml(x,type,opts)}${type==='audio'?nlBtn():''}`);
+    const box=M().querySelector('.opts');if(type==='audio'){M().querySelector('[data-say]').onclick=()=>speak(x);setTimeout(()=>{if(box.isConnected)speak(x)},200);nlWire(t)}
     const choose=b=>{if(!b||box.classList.contains('answered'))return;box.classList.add('answered');const ok=opts[+b.dataset.i]===x;
       box.querySelector(`[data-i="${opts.indexOf(x)}"]`).classList.add('is-ok');if(!ok)b.classList.add('is-bad');if(type!=='mean')revealChars(box,opts);
       gradeOnce(x,ok);speak(x);answered(t,ok,answerLine(x))};
@@ -238,8 +247,8 @@ function unitPlay(l,u,lv,extra){
   function buildTask(t){const s=t.s,z=sentHz(s),words=z.map((c,i)=>({c,i})).filter(w=>!isPunct(w.c)),bank=shuffle(words),picked=[];let locked=false,marks=null,n=0;
     card(`<p class="eyebrow">${t.listen?'Listen and build the sentence':'Build the sentence'}</p>${t.listen?`<button class="play huge" id="sp" type="button">${PLAY}Play sentence</button>`:`<p class="meaning" style="font-size:1.2rem;font-weight:700">${esc(s.en)}</p><button class="play" id="sp" type="button">${PLAY}Hint: listen</button>`}
       <div class="ansrow" id="ar" aria-label="Your sentence" data-end="${endMark(z,s.en)}"></div><div class="bank" id="bk">${bank.map((w,j)=>`<button class="chunk han" data-j="${j}" type="button">${esc(w.c)}</button>`).join('')}</div>
-      <div class="btns" id="bbt"><button class="btn ghost" id="clr" type="button">Clear</button><button class="btn" id="chk" type="button" disabled>Check</button></div>`);
-    $('sp').onclick=()=>speakSent(s);if(t.listen)setTimeout(()=>speakSent(s),250);
+      <div class="btns" id="bbt"><button class="btn ghost" id="clr" type="button">Clear</button><button class="btn" id="chk" type="button" disabled>Check</button></div>${t.listen?nlBtn():''}`);
+    $('sp').onclick=()=>speakSent(s);if(t.listen){const sp=$('sp');setTimeout(()=>{if(sp.isConnected)speakSent(s)},250);nlWire(t)}
     const render=()=>{$('ar').innerHTML=picked.map((j,k)=>`<button class="chunk han${marks?(marks[k]?' cok':' cbad'):''}" data-n="${k}" type="button">${esc(bank[j].c)}</button>`).join('');
       M().querySelectorAll('#bk .chunk').forEach(b=>b.classList.toggle('used',picked.includes(+b.dataset.j)));$('chk').disabled=locked||picked.length!==bank.length};
     const dr=dragReorder($('ar'),picked,render,()=>locked,$('bk'),()=>{marks=null});

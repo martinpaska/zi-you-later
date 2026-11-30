@@ -46,6 +46,7 @@ Prohlížečové testy potřebují Playwright s Chromiem (`npx playwright instal
 | `10-smoke` … `17-radicals` | načtení všech kurzů a obou jazyků, data HSK 2 a 3 jen po výběru, všechny obrazovky, cesta s pečetěmi a Finální test, seznam slovíček bez duplicit, cvičný test HSK 1, dokončení cvičení, překlady, připomínky, Radikály (hledání, řazení, filtr lekcí, karta radikálu, odkaz z detailu znaku) |
 | `17-extra` | slovíčka navíc: nepočítají se nikam, obrazovka s tématy, skupina ve Slovníčku |
 | `17-reading` | obrazovka Čtení: dlaždice jen v Čínštině 1, seznam textů, čtečka (pinyin, překlad, 简/繁, slovo po klepnutí, hvězdička), otázky a pečeť 读 |
+| `18-listen` | „Teď nemůžu poslouchat“: odkaz jen u cvičení se zvukem, přeskočení bez chyby, 15 minut bez poslechu (posunutý čas), Zapnout, přepínač v Nastavení › Zvuk, Finální test a cvičný test HSK 1 bez odkazu |
 
 ## Design: Impeccable
 
