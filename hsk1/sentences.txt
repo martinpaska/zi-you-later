@@ -13,6 +13,14 @@
 你们 都 是 我 的 朋友 。 = You are all my friends.
 那 个 女士 是 谁 ？ = Who is that lady?
 他 有 一 个 儿子 和 一 个 女儿 。 = He has a son and a daughter.
+您 是 老师 吗 ？ = Are you a teacher? (polite)
+她们 是 我 的 同学 。 = They (the girls) are my classmates.
+你 的 老师 是 男 的 吗 ？ = Is your teacher a man?
+那 个 先生 是 医生 。 = That gentleman is a doctor.
+我 姐姐 是 老师 。 = My older sister is a teacher.
+我 爱 我 的 家人 。 = I love the people in my family.
+你 有 孩子 吗 ？ = Do you have children?
+她 有 男朋友 吗 ？ = Does she have a boyfriend?
 
 ## 2
 今天 是 几 月 几 号 ？ = What is the date today?
@@ -24,6 +32,12 @@
 一 个 星期 有 七 天 。 = A week has seven days.
 我 明年 去 中国 。 = I am going to China next year.
 昨天 是 星期 天 。 = Yesterday was Sunday.
+我 家 有 四 口 人 。 = There are four people in my family.
+今年 是 二零二六 年 。 = This year is 2026.
+这 本 书 一百 块 。 = This book costs a hundred kuai.
+这 个 苹果 你 吃 一半 。 = You eat half of this apple.
+今天 是 五 月 一 日 。 = Today is the first of May.
+星期日 我 不 上班 。 = I don't work on Sundays.
 
 ## 3
 这 是 什么 东西 ？ = What is this thing?
@@ -35,6 +49,9 @@
 这 个 椅子 是 新 的 。 = This chair is new.
 我 的 书 很 少 。 = I have few books.
 有些 东西 很 贵 。 = Some things are expensive.
+那些 书 是 谁 的 ？ = Whose books are those?
+你 有 哪些 中文 书 ？ = Which Chinese books do you have?
+我 有 两 只 狗 ， 它们 都 很 小 。 = I have two dogs; they are both small.
 
 ## 4
 今天 天气 很 好 。 = The weather is nice today.
@@ -56,6 +73,10 @@
 这边 是 商店 ， 那边 是 书店 。 = This side is the shop, that side is the bookshop.
 你 的 手机 在 桌子 上 。 = Your phone is on the table.
 我 家 外边 有 一 个 商店 。 = There is a shop outside my home.
+三 天 前 我 生病 了 。 = I fell ill three days ago.
+下课 后 我 去 书店 。 = After class I'm going to the bookshop.
+我 的 书 在 那里 。 = My book is over there.
+这里 有 一 个 超市 。 = There's a supermarket here.
 
 ## 6
 谢谢 ！ 不客气 。 = Thank you! You're welcome.
@@ -68,6 +89,7 @@
 我们 明天 见 ！ = See you tomorrow!
 对 ， 我 是 学生 。 = Right, I am a student.
 没事 ， 你 回 家 吧 。 = It's nothing, go home.
+不要 看 手机 了 ！ = Stop looking at your phone!
 
 ## 7
 我 想 吃 一点儿 面包 。 = I'd like a bit of bread.
@@ -133,6 +155,9 @@
 我 不 知道 。 = I don't know.
 我们 今天 有 汉语 课 。 = We have a Chinese class today.
 请 说 中文 。 = Please speak Chinese.
+我 哥哥 是 大学生 。 = My older brother is a university student.
+这 个 汉字 怎么 读 ？ = How do you pronounce this Chinese character?
+上课 的 时候 不要 说话 。 = Don't talk in class.
 
 ## 13
 我 早上 七 点 起床 。 = I get up at seven in the morning.
@@ -145,6 +170,13 @@
 上午 我 在 学校 ， 下午 我 在 家 。 = In the morning I'm at school, in the afternoon at home.
 他 是 我 的 同学 。 = He is my classmate.
 一 个 小时 有 六十 分钟 。 = An hour has sixty minutes.
+我 妹妹 上 小学 。 = My younger sister is at primary school.
+他 是 小学生 。 = He is a primary-school pupil.
+小朋友 ， 你 几 岁 了 ？ = How old are you, little one?
+我 早上 七 点 上学 。 = I go to school at seven in the morning.
+他 喜欢 读书 。 = He likes reading.
+白天 我 在 学校 。 = During the day I'm at school.
+中午 我们 去 饭店 吃 饭 吧 。 = Let's go to a restaurant at noon.
 
 ## 14
 你 在 哪儿 工作 ？ = Where do you work?

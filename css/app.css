@@ -1228,6 +1228,8 @@ details.gegd>.geg{padding-bottom:12px}
 .cexf{border-top:0;margin-top:6px;text-align:center;display:flex;flex-direction:column;gap:10px}.cexf .exi,.cexf .exi+.exi{text-align:center;padding:0;border:0}
 .cexf .zh{font-size:1.2rem}.cexf .en{font-size:.95rem;color:var(--ink)}
 .cexf mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px}
+/* a word with only longer sentences shows its shortest one (js/examples.js examplesShort), a little smaller */
+.cexin.exlong .zh{font-size:1rem}.cexf.exlong .zh{font-size:1.05rem}.cexf.exlong .en{font-size:.85rem}
 /* Your path (js/units.js): each lesson is a sheet of an old Chinese map, Silk Road style. Paper with a faint grid (the
    old maps' 计里画方), a double frame, ink drawings around a road; the units are stamps on the road, which is red as far as
    you have come. Only the app's colours. */

@@ -31,3 +31,5 @@
 以前 我 不 喜欢 中文 ， 后来 很 喜欢 。 | I didn't like Chinese before, but later I really liked it.
 老师 在 教室 等 我们 。 | The teacher is waiting for us in the classroom.
 你 的 书 在 那儿 。 | Your book is over there.
+除了 他 以外 ， 我们 都 去 。 | Apart from him, we're all going.
+除了 咖啡 以外 ， 我 还 喝 茶 。 | Besides coffee, I also drink tea.

@@ -10,14 +10,19 @@ function examples(x,n=2){
   return ST.concat(EX).filter(s=>{const z=s.zh.join('');if(!z.includes(w)||seen.has(z))return false;seen.add(z);return true}).sort((a,b)=>dist(a)-dist(b)||a.zh.join('').length-b.zh.join('').length).slice(0,n);
 }
 const example=x=>examples(x,1)[0]||null;
-// the short sentences of an item (at most max characters), the same ones on both sides of a flashcard
-const examplesShort=(x,n,max=12)=>examples(x,12).filter(s=>s.zh.join('').length<=max).slice(0,n);
+// the short sentences of an item (at most max characters), the same ones on both sides of a flashcard;
+// a word whose sentences are all longer gets its shortest one anyway, so no card is left without a sentence
+const sLen=s=>s.zh.join('').length;
+const examplesShort=(x,n,max=12)=>{const l=examples(x,12).filter(s=>sLen(s)<=max).slice(0,n);if(l.length)return l;
+  const all=examples(x,1e9);return all.length?[all.reduce((a,b)=>sLen(b)<sLen(a)?b:a)]:[]};
+// over the limit (the fallback above): shown a little smaller so it still fits on the card
+const exLong=(list,max)=>max&&list.some(s=>sLen(s)>max)?' exlong':'';
 // o: {max: only sentences of at most this many characters, heading: false for no "Example" heading, tag: false for no lesson tag, cls: an extra class}
 function exampleHtml(x,n=2,o={}){
   const list=o.max?examplesShort(x,n,o.max):examples(x,n);if(!list.length)return '';
   const w=hz(x).replace(/\(.*?\)/g,'').split('…')[0];
   // one "Examples" heading, then each sentence with a small lesson tag
-  return `<div class="ex exs${o.cls?' '+o.cls:''}">${o.heading===false?'':`<span class="eyebrow">${list.length>1?'Examples':'Example'}</span>`}${list.map(s=>{const zh=sentHz(s).join('');
+  return `<div class="ex exs${o.cls?' '+o.cls:''}${exLong(list,o.max)}">${o.heading===false?'':`<span class="eyebrow">${list.length>1?'Examples':'Example'}</span>`}${list.map(s=>{const zh=sentHz(s).join('');
     return `<div class="exi"><div class="row"><span class="zh han">${esc(zh).split(esc(w)).join(`<mark>${esc(w)}</mark>`)}</span>${o.span?`<span class="play iconplay" role="button" data-ss="${s.id}" aria-label="Play sentence">${PLAY}</span>`:`<button class="play" data-ss="${s.id}" aria-label="Play sentence">${PLAY}</button>`}</div><span class="pyl">${pyHtml(s.py.join(' ').replace(/ ([,.?!])/g,'$1'))}</span><span class="en">${esc(s.en)}${o.tag===false?'':` <span class="exl">${LNAME(s.l)}</span>`}</span></div>`}).join('')}</div>`;
 }
 // Other textbook words that share a character with this item, in lesson order.
