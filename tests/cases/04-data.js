@@ -176,6 +176,19 @@ module.exports=[
   const CS=lit('js/strings-cs.js','CS'),bad=Object.entries(CS).filter(([k,v])=>typeof v!=='string'||!v.trim()||!k.trim());
   assert.deepEqual(bad.slice(0,5),[]);assert.ok(Object.keys(CS).length>=700,'only '+Object.keys(CS).length+' strings');
 }],
+['every word of every course (Chinese 1, HSK 1–3) gets a flashcard sentence, by the card\'s own logic (js/examples.js examplesShort)',()=>{
+  // the extra words ("s", Chinese 1) may have none: they are counted, not required
+  const courses={cin1:[CIN1,json('examples.json')],hsk1:[HSK1,[]],hsk2:[lazy('hsk2'),[]],hsk3:[lazy('hsk3'),[]]},miss=[];let supp=0;
+  for(const [n,[D,ex]] of Object.entries(courses)){
+    const ctx=vm.createContext({PACK:'test',ORD:l=>l==='I'?0:+l,toTrad:s=>s,document:{addEventListener(){}},JSON});
+    vm.runInContext('const ST=JSON.parse(st).map(([l,zh,py,en],i)=>({l:String(l),zh,py,en,id:i}));',Object.assign(ctx,{st:JSON.stringify(D.st)}));
+    vm.runInContext(read('js/examples.js'),ctx);
+    vm.runInContext('EX=JSON.parse(ex).map(([l,zh,py,en],i)=>({l:String(l),zh,py,en,id:"x"+i,ex:true}))',Object.assign(ctx,{ex:JSON.stringify(ex)}));
+    for(const [l,s,,,,kd] of D.wd){ctx.x={l:String(l),s};const got=vm.runInContext('examplesShort(x,1)',ctx).length;
+      if(!got){if(kd==='s')supp++;else miss.push(n+' '+l+':'+s)}}}
+  assert.deepEqual(miss,[],'no sentence on the card: '+miss.join(' '));
+  assert.ok(supp<=80,'extra words without a sentence: '+supp);
+}],
 // a flashcard in EN→中 shows the English of its example sentences: two different Chinese sentences with one translation
 // look like the same sentence twice, and the learner can't tell which Chinese is meant
 ['Sentences: no two different Chinese sentences of a course share one English translation (Chinese 1: st and examples.json; HSK 1–3: st)',()=>{

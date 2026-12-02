@@ -31,3 +31,6 @@
 售货员 说 这儿 没 有 黑 的 。 | The shop assistant says they don't have black ones here.
 我 再 看 一下 。 | I'll take another look.
 一 瓶 水 两 块 五 毛 。 | A bottle of water is two kuai fifty.
+这 条 裤子 长短 合适 。 | These trousers are the right length.
+这 件 衬衫 大小 不 合适 。 | This shirt is not the right size.
+衬衫 很 好看 ， 不过 太 贵 了 。 | The shirt looks nice, but it's too expensive.

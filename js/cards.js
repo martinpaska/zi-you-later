@@ -49,7 +49,7 @@ function cardFit(){
 function cardSentsFront(x,en){
   const list=examplesShort(x,cardN());if(!list.length)return '';
   const w=hz(x).replace(/\(.*?\)/g,'').split('…')[0];
-  return `<div class="cexin cexf" aria-hidden="true">${list.map(s=>en?`<div class="exi"><span class="en">${esc(s.en)}</span></div>`:`<div class="exi"><span class="zh han">${esc(sentHz(s).join('')).split(esc(w)).join(`<mark>${esc(w)}</mark>`)}</span></div>`).join('')}</div>`}
+  return `<div class="cexin cexf${exLong(list,12)}" aria-hidden="true">${list.map(s=>en?`<div class="exi"><span class="en">${esc(s.en)}</span></div>`:`<div class="exi"><span class="zh han">${esc(sentHz(s).join('')).split(esc(w)).join(`<mark>${esc(w)}</mark>`)}</span></div>`).join('')}</div>`}
 function cards(deck0,rest0,at,rv){
   let rest=rest0||[];if(!deck0||!deck0.length)[deck0,rest]=roundOf(shuffle(pool()));
   let deck=deck0,i=at?Math.min(at.i,deck.length-1):0,flipped=false,yes=at?fromK(at.y):[],no=at?fromK(at.n):[],cardH=0;

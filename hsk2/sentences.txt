@@ -12,6 +12,9 @@
 那 个 男孩儿 很 爱 笑 。 = That boy laughs a lot.
 小时候 我 住 在 中国 。 = When I was little I lived in China.
 请 写 一下 你 的 姓名 。 = Please write your full name.
+这 条 路 很 长 。 = This road is long.
+那 个 女孩儿 是 我 妹妹 。 = That girl is my younger sister.
+那 个 小孩儿 在 笑 。 = That little kid is laughing.
 
 ## 2
 你 为什么 来 中国 ？ = Why did you come to China?
@@ -52,6 +55,14 @@
 他 从 外面 回来 了 。 = He has come back from outside.
 你们 上来 吧 ， 我 在 三 楼 。 = Come up, I'm on the third floor.
 老师 走 进来 了 。 = The teacher came in.
+前面 就 是 车站 。 = The station is just ahead.
+书 在 桌子 上面 。 = The book is on the table.
+猫 在 椅子 下面 。 = The cat is under the chair.
+我们 进去 吧 。 = Let's go in.
+你 快 出来 ！ = Come out, quick!
+你 下来 一下 。 = Come down for a moment.
+我 下去 拿 东西 。 = I'm going down to fetch something.
+你 过来 一下 。 = Come over here for a moment.
 
 ## 6
 生日 快乐 ！ = Happy birthday!
@@ -63,6 +74,8 @@
 这 个 电影 很 有意思 。 = This film is very interesting.
 这 个 字 是 什么 意思 ？ = What does this character mean?
 你 能 帮 我 一下 吗 ？ = Can you help me for a moment?
+你 能 帮忙 吗 ？ = Can you help out?
+这 个 电影 没意思 。 = This film is boring.
 
 ## 7
 你 想 喝 什么 ？ = What would you like to drink?
@@ -83,6 +96,8 @@
 飞机 已经 飞 走 了 。 = The plane has already flown off.
 我 想 出国 旅游 。 = I'd like to travel abroad.
 酒店 就 在 车站 旁边 。 = The hotel is right next to the station.
+我 八 点 出门 。 = I leave home at eight.
+我们 走 过去 吧 。 = Let's walk over there.
 
 ## 9
 这 条 裤子 多少 钱 ？ = How much are these trousers?
@@ -112,6 +127,7 @@
 我 喜欢 在 网上 看 电影 。 = I like watching films online.
 她 很 会 画 画 ， 画 得 很 漂亮 。 = She paints well, her paintings are beautiful.
 你 看 ， 那儿 有 一 只 鸟 ！ = Look, there is a bird over there!
+我 每 天 上网 。 = I go online every day.
 
 ## 12
 我 家 有 四 口 人 。 = There are four people in my family.
