@@ -3,6 +3,11 @@
 /* id: a new id makes the sheet open once after the update; d: the real date shown on the card; t: title.
    The newest entry is the big card on top: art (a home tile's picture), what, where, go (what "Try it" opens). */
 const NEWS=[
+  {id:'2026-12-01-cards',d:'2026-12-01',t:'Flashcards: the back fits every screen',art:'cards',go:()=>setup('cards'),
+    what:'The back of a flashcard is laid out again: the character is the biggest thing on it, and nothing is cut off any more.',
+    where:'Home › Flashcards',
+    items:['If the card has more than fits, it scrolls inside, from the top; the Know and Still learning buttons stay where they are.',
+      'On a wide screen the example sentences sit beside the character. On a small phone the second one is under More sentences.']},
   {id:'2026-11-30-listen',d:'2026-11-30',t:"Can't listen now? Skip it",go:()=>album(),
     what:"In a lesson, every exercise that needs sound has a small Can't listen now link under the answers.",
     where:'A lesson, Learn, or the listening trainers',

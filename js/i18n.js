@@ -33,6 +33,7 @@ const CS_P=[
  [/^Radical (\d+) · (\d+) strokes?$/,(m,n,s)=>`Radikál č. ${n} · ${s} ${csPl(+s,'tah','tahy','tahů')}`],
  [/^› (\d+) more characters?$/,(m,n)=>`› ${csPl(+n,'další','další','dalších')} ${n} ${csPl(+n,'znak','znaky','znaků')}`],
  [/^Show the later lessons too \((\d+)\)$/,(m,n)=>`Ukázat i pozdější lekce (${n})`],
+ [/^More sentences \((\d+)\)$/,(m,n)=>`${csPl(+n,'Další věta','Další věty','Dalších vět')} (${n})`],
  [/^(\d+) words · (\d+) characters$/,(m,a,b)=>`${csN(+a,'words')} · ${csN(+b,'characters')}`],
  [/^from (\d+) %$/,(m,n)=>`od ${n} %`],
  [/^Continue: (.+)$/,(m,s)=>`Pokračuj: ${CS[s]||s}`],
