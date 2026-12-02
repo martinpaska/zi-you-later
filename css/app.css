@@ -766,10 +766,7 @@ p,li,.hint{text-wrap:pretty}
 #home #acct .av{margin-right:6px}
 @media (max-width:520px){#home #lb .lbl{display:none}#home #lb{padding:0 10px}}
 @media (max-width:360px){#home .top{gap:6px;padding:7px 7px 7px 8px}#home .mast .logo{width:36px;height:36px}#home .topr{gap:4px}#home .topr .streak{padding:0 8px}#home #lb,#home #gear{padding:0 8px}#home #acct{padding:0 10px}#home #acct .av{margin-right:4px}}
-/* flashcard back: character box on the left (tap to hear it), details on the right */
-#card .cflip{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:center;gap:14px;width:100%}
-#card .cflip .cinfo{flex:none}
-#card .cflip.stack{flex-direction:column;flex-wrap:nowrap}#card .cflip.stack .cinfo{flex:none}
+/* flashcard back: the character (the hero), pinyin, meaning, radical and ▶; then the sentences (beside them on wide cards) */
 #card .cbox{position:relative;width:min(44vw,190px);aspect-ratio:1;display:grid;place-items:center;cursor:pointer}
 #card .cbox.wordbig{width:auto;min-width:min(44vw,190px);aspect-ratio:auto;padding:16px 18px}
 #card .cbox .han{font-size:var(--fs-han-xl);line-height:1}
@@ -782,7 +779,7 @@ p,li,.hint{text-wrap:pretty}
 #card .cstk>span.han,#card .cstk.plain>span{border:0;background:none}
 #card .cbox:has(.cstk){width:auto;min-width:0;aspect-ratio:auto;padding:0}
 #card .cplay.ping{animation:pop .35s ease}
-#card .cinfo{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0;flex:0 1 240px}
+#card .cinfo{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
 /* grammar drills */
 .gdbtn{align-self:flex-start;margin-top:6px}
 #wst{min-height:1.7em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 4px;line-height:1.3}#wst .link{padding:0;min-height:0}
@@ -816,13 +813,11 @@ p,li,.hint{text-wrap:pretty}
 /* flashcards: one fixed card size (front = back), everything on one phone screen */
 #mode:has(#card){gap:12px}
 #mode:has(#card) .cdirseg button{padding-top:6px;padding-bottom:6px}
-#card{width:100%;box-sizing:border-box;height:clamp(300px,calc(100vh - 326px),480px);height:clamp(300px,calc(100svh - 326px),480px);min-height:0;overflow:hidden;margin-bottom:10px}
-#card .cinfo .meaning{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#card{width:100%;box-sizing:border-box;height:clamp(300px,calc(100vh - 326px),560px);height:clamp(300px,calc(100svh - 326px),560px);min-height:0;overflow:hidden;margin-bottom:10px}
 .cardnav .btn{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px;white-space:nowrap}
 #card .cfront{font-size:var(--fs-han-xl);line-height:1}
-#card .cinfo .py{font-size:clamp(1.5rem,8vw,2.5rem)}
-#card .cinfo .meaning{overflow-wrap:anywhere}
-#card.flipped{justify-content:center;gap:14px}
+#card .cinfo .py{font-size:clamp(1.25rem,5vw,1.625rem);line-height:1.2}
+#card .cinfo .meaning{overflow-wrap:anywhere;font-size:1.125rem;line-height:1.35;max-width:36ch}
 /* ---- round 3: app-like phone, textbook lesson names, Learn intro, writing fits the screen ---- */
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 input,select,textarea{font-size:max(16px,1em)}
@@ -1471,3 +1466,50 @@ h2 .xbadge{font-size:.8rem;vertical-align:.3em}
 .crad .han{font-size:1.15rem;color:var(--ink)}.crad .rac{color:var(--accent);font-weight:700}
 .crad .rarr{opacity:.5}
 .cradrow[hidden],.wrad[hidden]{display:none}
+
+/* Flashcards: nothing is cut off. The card keeps one fixed size; whatever does not fit scrolls inside it from the top
+   (centring with auto margins, so content taller than the card never runs off the top edge), and the answer buttons
+   stay under it. */
+#card{justify-content:flex-start}
+#card>:first-child{margin-top:auto}#card>:last-child{margin-bottom:auto}
+#card:not(.flipped){overflow-y:auto;overscroll-behavior:contain}
+#card.flipped{padding:0;gap:0}
+#card .cback{flex:1 1 auto;min-height:0;width:100%;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;
+  padding:18px 18px 16px;container-type:inline-size;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 10px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 10px,#000 calc(100% - 14px),transparent)}
+#card .cexin .iconplay{width:38px;height:38px}#card .cexin .iconplay svg{width:16px;height:16px}
+#card .cflip{margin-block:auto;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+#card .cmain{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;width:100%}
+#card .cbox .han{font-size:clamp(4rem,18vw,6rem)}
+#card .cback .cexin{margin-top:2px}
+#card .cpyrow{display:inline-flex;align-items:center;gap:12px}
+#card .cpyrow .iconplay{width:44px;height:44px}
+#card .cexin .exi{display:flex;flex-direction:column;gap:2px}
+#card .cexin .exi .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#card .cexin .pyl{color:var(--muted)}#card .cexin .en{color:var(--ink)}
+#card .cmore{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:8px 0;min-height:40px;font-weight:700;font-size:.9rem;color:var(--accent-fg,var(--accent));cursor:pointer}
+#card .cmore::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+@container (min-width:560px){
+  /* two columns that fill the card; each one is centred and scrolls on its own if it is taller than the card */
+  #card .cflip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr);gap:28px;height:100%;margin:0}
+  #card .cmain,#card .cback .cexin{max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  #card .cmain{align-self:center}
+  #card .cmain>:first-child{margin-top:auto}#card .cmain>:last-child{margin-bottom:auto}
+  #card .cback .cexin{margin:0;border-top:0;border-left:1.5px solid var(--line);padding:0 44px 0 24px;align-self:stretch;display:flex;flex-direction:column}
+  #card .cback .cexin>:first-child{margin-top:auto}#card .cback .cexin>:last-child{margin-bottom:auto}
+  #card .cexin .exi{padding:10px 0}
+  #card .cexin .zh{font-size:1.25rem}#card .cexin .pyl,#card .cexin .en{font-size:.9rem}
+}
+/* wide windows: a wider flashcard, so the character and the sentences sit side by side */
+@media (min-width:900px){.wrap:has(#card.flipped,#card){max-width:860px}}
+/* short landscape screens: a tighter top so the card and the answer buttons fit */
+@media (max-height:520px) and (orientation:landscape){
+  #mode:has(#card){gap:8px}
+  /* the split progress bar above still shows the two piles; the counts stay for screen readers */
+  #mode:has(#card) .tally{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #mode:has(#card) .cdirseg button{padding-top:3px;padding-bottom:3px;font-size:.85rem}
+  #card{height:max(190px,calc(100svh - 196px))}
+  #card .cback{padding:12px 14px}
+  #mode:has(#card) .cardnav .btn{padding-top:6px;padding-bottom:6px}
+}
+

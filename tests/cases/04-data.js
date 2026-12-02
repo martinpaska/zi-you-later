@@ -188,4 +188,14 @@ module.exports=[
       if(!got){if(kd==='s')supp++;else miss.push(n+' '+l+':'+s)}}}
   assert.deepEqual(miss,[],'no sentence on the card: '+miss.join(' '));
   assert.ok(supp<=80,'extra words without a sentence: '+supp);
+}],
+// a flashcard in EN→中 shows the English of its example sentences: two different Chinese sentences with one translation
+// look like the same sentence twice, and the learner can't tell which Chinese is meant
+['Sentences: no two different Chinese sentences of a course share one English translation (Chinese 1: st and examples.json; HSK 1–3: st)',()=>{
+  const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
+  const courses={cin1:[...CIN1.st,...json('examples.json')],hsk1:HSK1.st,hsk2:lazy('hsk2').st,hsk3:lazy('hsk3').st},bad=[];
+  for(const [n,st] of Object.entries(courses)){const m=new Map();
+    for(const [,zh,,en] of st){const k=norm(en),z=zh.join('');if(!m.has(k))m.set(k,new Set());m.get(k).add(z)}
+    for(const [en,zs] of m)if(zs.size>1)bad.push(`${n}: "${en}" = ${[...zs].join(' / ')}`)}
+  assert.deepEqual(bad,[],'one translation for different sentences:\n'+bad.join('\n'));
 }]];

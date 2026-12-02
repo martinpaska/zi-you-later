@@ -30,7 +30,7 @@ c|你明天＿来吗？|要/在/给|Are you coming tomorrow?
 c|我们下午＿练习说中文。|要/是/给|We are going to practise speaking Chinese this afternoon.
 c|明天上午我＿去办公室。|要/在/给|Tomorrow morning I'm going to the office.
 c|老师下个星期要＿会。|开/打/说|The teacher has a meeting next week.
-p|我下午要开会。/我下午开会要。/要我下午开会。|I have a meeting this afternoon.
+p|我下午要开会。/我下午开会要。/要我下午开会。|I have to go to a meeting this afternoon.
 p|明天我们要考试。/明天要我们考试。/我们考试要明天。|We have an exam tomorrow.
 p|你下个星期要做什么？/你要做什么下个星期？/下个星期要你做什么？|What are you going to do next week?
 p|他下午要去办公室。/他要去办公室下午。/他下午去要办公室。|He's going to the office this afternoon.

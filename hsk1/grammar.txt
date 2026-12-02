@@ -123,7 +123,7 @@ bad: 明天星期天。 / 明天星期七。 / 明天天星期。 = Tomorrow is 
 ex: 几 asks "how many" when the answer is a small number (under ten or so), and it needs a measure word: 几个? It also asks for dates and days: 几号? 星期几? Put 第 before a number for order: 第一 first, 第二 second.
 pat: 几 + measure word + noun？ ; 第 + number
 tip: In 星期几 and 几号, the answer goes in the same place: 星期几？ → 星期三.
-eg: 今天 几 号 ？ = What is the date today?
+eg: 明天 几 号 ？ = What is the date tomorrow?
 eg: 你 家 有 几 口 人 ？ = How many people are there in your family?
 eg: 这 是 我 的 第一 本 书 。 = This is my first book.
 gap: 今天 星期 [几] ？ = What day of the week is it today? / 什么 谁
@@ -428,7 +428,7 @@ pat: Subject + 在 / 正在 + verb (+ object) (+ 呢)
 tip: The negative is 没有在: 我没有在看电视, not 我不在看.
 eg: 我 在 看 电视 。 = I am watching TV.
 eg: 他们 正在 唱 歌 呢 。 = They are singing right now.
-eg: 妈妈 在 做饭 呢 。 = Mum is cooking.
+eg: 爸爸 在 看 书 呢 。 = Dad is reading.
 gap: 我 [在] 听 歌 。 = I am listening to songs. / 有 了
 gap: 你 在 做 什么 [呢] ？ = What are you doing? / 吗 吧
 gap: 他们 [正在] 看 电影 。 = They are watching a film right now. / 了在 正的

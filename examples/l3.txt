@@ -23,7 +23,7 @@
 我 认识 他 。 | I know him.
 你 认识 王朋 吗 ？ | Do you know Wang Peng?
 我 不 认识 她 。 | I don't know her.
-你 喜欢 中国菜 还是 美国菜 ？ | Do you like Chinese food or American food?
+你 的 生日 是 九月 还是 十月 ？ | Is your birthday in September or October?
 你 是 中国人 还是 英国人 ？ | Are you Chinese or British?
 我 喜欢 中国菜 ， 还 喜欢 美国菜 。 | I like Chinese food, and American food too.
 我 很 喜欢 他 ， 可是 他 不 喜欢 我 。 | I like him a lot, but he doesn't like me.
