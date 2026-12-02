@@ -140,7 +140,7 @@
 我们 十二 点 下课 。 = We finish class at twelve.
 我 是 中学生 。 = I am a secondary school student.
 我 的 学校 很 大 。 = My school is big.
-现在 几 点 了 ？ = What time is it now?
+你 晚上 几 点 睡觉 ？ = What time do you go to bed?
 我 没有 时间 。 = I don't have time.
 上午 我 在 学校 ， 下午 我 在 家 。 = In the morning I'm at school, in the afternoon at home.
 他 是 我 的 同学 。 = He is my classmate.
