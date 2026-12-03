@@ -3,6 +3,11 @@
 /* id: a new id makes the sheet open once after the update; d: the real date shown on the card; t: title.
    The newest entry is the big card on top: art (a home tile's picture), what, where, go (what "Try it" opens). */
 const NEWS=[
+  {id:'2026-12-03-gtests',d:'2026-12-03',t:'Chinese Grammar I – tests',art:'gtests',go:()=>gtests(),
+    what:'The weekly grammar tests of the course, the midterm included, to practise one test at a time.',
+    where:'Home › Courses › Chinese Grammar I – tests',
+    items:['Each test has its own sentences and new ones on the same grammar. Practise all of them, or only one group.',
+      'Build the sentence, translate it into Chinese or build it from listening. A note under the answer points out the tricky part.']},
   {id:'2026-12-01-cards',d:'2026-12-01',t:'Flashcards: the back fits every screen',art:'cards',go:()=>setup('cards'),
     what:'The back of a flashcard is laid out again: the character is the biggest thing on it, and nothing is cut off any more.',
     where:'Home › Flashcards',

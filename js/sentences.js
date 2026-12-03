@@ -5,7 +5,11 @@ function sentences(){
     <div class="btns"><button class="btn ghost" id="sb">Build sentences</button><button class="btn ghost" id="st">Translate into Chinese</button><button class="btn ghost" id="sl">Build from listening</button></div></div>`);
   $('sb').onclick=()=>build(list,false);$('st').onclick=()=>translate(list);$('sl').onclick=()=>build(list,true);
 }
-const isPunct=c=>/^[，。？！、,.?!]$/.test(c);
+const isPunct=c=>/^(?:[，。？！、,.?!／“”：]|—+)$/.test(c);
+/* a sentence's optional note (Grammar 1 – tests), shown small under the answer; o.back/o.label: where the round's end leads back to */
+const noteHtml=s=>s.note?`<p class="hint snote" data-noi18n>${esc(s.note)}</p>`:'';
+const doneBack=o=>o.back?`<button class="btn ghost" id="sdb">${esc(o.label)}</button>`:'<button class="btn ghost" data-home>‹ Home</button>';
+const doneBackOn=o=>{if(o.back)$('sdb').onclick=o.back};
 /* sentence building: drag a piece of your answer to another place, or drag a piece from the bank straight to a place
    in the answer (a tap still adds a piece at the end, or sends it back). picked holds bank indexes (data-j) and is
    mutated in place; render() redraws; onChange() runs before every change (e.g. to clear red/green marks). */
@@ -42,19 +46,19 @@ function rubyHtml(s){const z=sentHz(s);
     const ch=[...c],sy=(s.py[i]||'').match(SYL)||[];
     g.push(isPunct(c)?cell('&nbsp;',c):ch.length>1&&ch.length===sy.length?ch.map((h,j)=>cell(pyHtml(sy[j]),h)).join(''):cell(pyHtml(s.py[i]),c))});
   return `<div class="ruby">${g.map(x=>`<span class="rw">${x}</span>`).join('')}</div>`}
-function build(list,listen){
+function build(list,listen,o={}){
   // Build from listening while listening is off: the round ends politely, with Build sentences (no sound) as the way on
-  const stop=()=>listenStop(()=>build(list,true),'<button class="btn ghost" id="nlbs" type="button">Build sentences instead</button>');
-  if(listen&&!listenOn()){stop();$('nlbs').onclick=()=>build(list,false);return}
+  const stop=()=>listenStop(()=>build(list,true,o),'<button class="btn ghost" id="nlbs" type="button">Build sentences instead</button>');
+  if(listen&&!listenOn()){stop();$('nlbs').onclick=()=>build(list,false,o);return}
   const qs=shuffle(list).slice(0,8);let qi=0,score=0;
   function draw(){
     if(qi>=qs.length)return finish();
     const s=qs[qi],z=sentHz(s),words=z.map((c,i)=>({c,i})).filter(w=>!isPunct(w.c)),bank=shuffle(words);let picked=[];
-    open(tallyBar(qi-score,score,qs.length,(qi+1)+' / '+qs.length)+(listen&&!$('noVoice').hidden?`<p class="notice">This browser has no Chinese voice, so you may not hear the sentence. Try Build sentences instead.</p>`:'')+`<div class="card top-align"><p class="eyebrow">${listen?'Listen and build':'Build the sentence'} · ${LNAME(s.l)}</p>
+    open(tallyBar(qi-score,score,qs.length,(qi+1)+' / '+qs.length)+(listen&&!$('noVoice').hidden?`<p class="notice">This browser has no Chinese voice, so you may not hear the sentence. Try Build sentences instead.</p>`:'')+`<div class="card top-align"><p class="eyebrow">${listen?'Listen and build':'Build the sentence'} · ${s.ln||LNAME(s.l)}</p>
       ${listen?`<button class="play huge" id="sp">${PLAY}Play sentence</button>`:`<p class="meaning" style="font-size:1.25rem;font-weight:700">${esc(s.en)}</p><button class="play" id="sp">${PLAY}Hint: listen</button>`}
       <div class="ansrow" id="ar" aria-label="Your sentence" data-end="${endMark(z,s.en)}"></div><div class="bank" id="bk">${bank.map((w,j)=>`<button class="chunk han" data-j="${j}">${esc(w.c)}</button>`).join('')}</div>
       <div class="btns"><button class="btn ghost" id="clr">Clear</button><button class="btn" id="chk" disabled>Check</button></div>${listen?nlBtn():''}<div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
-    $('sp').onclick=()=>speakSent(s);if(listen){const sp=$('sp');setTimeout(()=>{if(sp.isConnected)speakSent(s)},250);$('nolisten').onclick=()=>{listenPause();stop();$('nlbs').onclick=()=>build(list,false)}}
+    $('sp').onclick=()=>speakSent(s);if(listen){const sp=$('sp');setTimeout(()=>{if(sp.isConnected)speakSent(s)},250);$('nolisten').onclick=()=>{listenPause();stop();$('nlbs').onclick=()=>build(list,false,o)}}
     let tries=0,locked=false,marks=null;
     const renderAns=()=>{$('ar').innerHTML=picked.map((j,n)=>`<button class="chunk han${marks?(marks[n]?' cok':' cbad'):''}" data-n="${n}">${esc(bank[j].c)}</button>`).join('');
       M().querySelectorAll('#bk .chunk').forEach(b=>b.classList.toggle('used',picked.includes(+b.dataset.j)));$('chk').disabled=locked||picked.length!==bank.length};
@@ -64,7 +68,7 @@ function build(list,listen){
     $('ar').onclick=e=>{const b=e.target.closest('.chunk');if(!b||locked||dr.dragged())return;marks=null;picked.splice(+b.dataset.n,1);renderAns()};
     $('clr').onclick=()=>{if(locked)return;picked.length=0;marks=null;renderAns()};
     const reveal=ok=>{locked=true;renderAns();speakSent(s);if($('nolisten'))$('nolisten').remove();
-      $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?(tries===1?'Correct!':'Correct now!'):'The sentence is:'}</h3>${rubyHtml(s)}<p>${esc(s.en)}</p><button class="btn" id="nx">${qi<qs.length-1?'Next ›':'See result'}</button></div>`;
+      $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?(tries===1?'Correct!':'Correct now!'):'The sentence is:'}</h3>${rubyHtml(s)}<p>${esc(s.en)}</p>${noteHtml(s)}<button class="btn" id="nx">${qi<qs.length-1?'Next ›':'See result'}</button></div>`;
       $('nx').onclick=()=>{qi++;draw()};keyHandler=e=>{if(e.key==='Enter')$('nx').click()}};
     $('chk').onclick=()=>{if(locked)return;tries++;
       const got=picked.map(j=>bank[j].c),want=words.map(w=>w.c),ok=got.join('')===want.join('');
@@ -73,10 +77,10 @@ function build(list,listen){
       $('fb').innerHTML=`<div class="fb bad"><h3>Not quite.</h3><p>Pieces in red are in the wrong place. Drag them to fix the order, or tap one to send it back, then check again.</p><div class="btns"><button class="btn ghost" id="sa">Show answer</button></div></div>`;
       $('sa').onclick=()=>reveal(false)};
   }
-  function finish(){open(bar(100,qs.length+' / '+qs.length)+`<div class="card"><p class="eyebrow">Sentences done</p><span class="score">${score} / ${qs.length}</span><p>${score===qs.length?'Every sentence right.':'Try the ones you missed again, or switch to Build from listening.'}</p><div class="btns"><button class="btn ghost" data-home>‹ Home</button><button class="btn" id="ag">Again</button></div></div>`);$('ag').onclick=()=>build(list,listen)}
+  function finish(){open(bar(100,qs.length+' / '+qs.length)+`<div class="card"><p class="eyebrow">Sentences done</p><span class="score">${score} / ${qs.length}</span><p>${score===qs.length?'Every sentence right.':'Try the ones you missed again, or switch to Build from listening.'}</p><div class="btns">${doneBack(o)}<button class="btn" id="ag">Again</button></div></div>`);doneBackOn(o);$('ag').onclick=()=>build(list,listen,o)}
   draw();
 }
-function translate(list){
+function translate(list,o={}){
   const qs=shuffle(list).slice(0,8);let qi=0,score=0,how=store.get('ic-tmode','han');
   const strip=t=>[...t.normalize('NFC')].filter(isHan).join('');
   const toSimp=t=>{const back={};for(const k in T2)back[T2[k]]=k;return [...t].map(c=>back[c]||c).join('')};
@@ -110,7 +114,7 @@ function translate(list){
   function draw(){
     if(qi>=qs.length)return finish();
     const s=qs[qi],z=sentHz(s),chunks=shuffle(z.map((c,i)=>({c,p:s.py[i]})).filter(w=>!isPunct(w.c)));let hint=0;
-    open(tallyBar(qi-score,score,qs.length,(qi+1)+' / '+qs.length)+`<div class="card top-align"><p class="eyebrow">Translate into Chinese · ${LNAME(s.l)}</p>
+    open(tallyBar(qi-score,score,qs.length,(qi+1)+' / '+qs.length)+`<div class="card top-align"><p class="eyebrow">Translate into Chinese · ${s.ln||LNAME(s.l)}</p>
       <p class="meaning" style="font-size:1.25rem;font-weight:700">${esc(s.en)}</p>
       <button class="play" id="tsp">${PLAY}Hint: listen</button>
       <div class="seg" role="group" aria-label="Answer with"><button data-how="han" aria-pressed="${how==='han'}">Characters</button><button data-how="py" aria-pressed="${how==='py'}">Pinyin</button><button data-how="draw" aria-pressed="${how==='draw'}">Draw</button></div>
@@ -135,7 +139,7 @@ function translate(list){
       inp.disabled=true;inp.classList.add(ok?'is-ok':'is-bad');if(ok&&!hint)score++;else if(ok)score+=.5;
       speakSent(s);
       const yours=!give&&!ok&&v.trim()?(how!=='py'?`<p class="hint">Your answer, compared:</p><p class="han tdiff">${diff(strip(v),strip(z.join('')))}</p>`:`<p class="hint">You typed “${esc(v)}”.</p>`):'';
-      $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?(hint?'Correct, with a hint.':'Correct!'):give?'The answer is:':'Not quite. One correct translation is:'}</h3>${rubyHtml(s)}<button class="play" data-ss="${s.id}" style="align-self:center">${PLAY}Play sentence</button>${yours}
+      $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?(hint?'Correct, with a hint.':'Correct!'):give?'The answer is:':'Not quite. One correct translation is:'}</h3>${rubyHtml(s)}<button class="play" data-ss="${s.id}" style="align-self:center">${PLAY}Play sentence</button>${noteHtml(s)}${yours}
         <div class="btns">${!ok&&!give&&v.trim()?'<button class="btn ghost" id="tovr">Mine is also right</button>':''}<button class="btn" id="nx">${qi<qs.length-1?'Next ›':'See result'}</button></div></div>`;
       $('fb').scrollIntoView({block:'nearest',behavior:'smooth'});
       if($('tovr'))$('tovr').onclick=()=>{score++;qi++;draw()};
@@ -143,6 +147,6 @@ function translate(list){
     $('tchk').onclick=()=>check(false);$('tidk').onclick=()=>check(true);
     inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check(false)}};
   }
-  function finish(){open(bar(100,qs.length+' / '+qs.length)+`<div class="card"><p class="eyebrow">Translation done</p><span class="score">${+score.toFixed(1)} / ${qs.length}</span><p>${score===qs.length?'Every sentence right without hints.':'A hint counts as half a point. Try again to beat your score.'}</p><div class="btns"><button class="btn ghost" data-home>‹ Home</button><button class="btn" id="ag">Again</button></div></div>`);$('ag').onclick=()=>translate(list)}
+  function finish(){open(bar(100,qs.length+' / '+qs.length)+`<div class="card"><p class="eyebrow">Translation done</p><span class="score">${+score.toFixed(1)} / ${qs.length}</span><p>${score===qs.length?'Every sentence right without hints.':'A hint counts as half a point. Try again to beat your score.'}</p><div class="btns">${doneBack(o)}<button class="btn" id="ag">Again</button></div></div>`);doneBackOn(o);$('ag').onclick=()=>translate(list,o)}
   draw();
 }

@@ -227,6 +227,15 @@ Object.assign(CS,{"Can't listen now":"Teď nemůžu poslouchat","Listening exerc
  "Listening exercises then stay off for 15 minutes. The crossed-out speaker at the top turns them back on.":"Poslechová cvičení pak zůstanou 15 minut vypnutá. Přeškrtnutý reproduktor nahoře je zase zapne.",
  "Studying on the bus every day? Switch them off for good in Settings › Sound. The Final test and the practice tests always keep the listening.":"Učíš se každý den v autobuse? Vypni je natrvalo v Nastavení › Zvuk. Finální test a cvičné testy si poslech nechávají vždycky.",
  "A lesson, Learn, or the listening trainers":"Lekce, Učení nebo poslechová cvičení"});
+/* Czech for Chinese Grammar I – tests (js/grammar.js, gtests) */
+Object.assign(CS,{"Chinese Grammar I – tests":"Gramatika čínštiny 1 – testy","The weekly practice tests and the midterm, with new sentences":"Týdenní cvičné testy a midterm, k tomu nové věty",
+ "Review test":"Opakovací test","From the test":"Z testu","New sentences":"Nové věty","Midterm":"Midterm",
+ "The weekly practice tests of the course Gramatika čínštiny I, with new sentences on the same grammar. A few words are from outside the textbook; the note under a sentence says which.":"Týdenní cvičné testy z předmětu Gramatika čínštiny I a k nim nové věty na stejnou gramatiku. Pár slov není z učebnice; která, to říká poznámka pod větou.",
+ "The weekly grammar tests of the course, the midterm included, to practise one test at a time.":"Týdenní testy z gramatiky včetně midtermu, na procvičení po jednom testu.",
+ "Home › Courses › Chinese Grammar I – tests":"Domů › Předměty › Gramatika čínštiny 1 – testy",
+ "Each test has its own sentences and new ones on the same grammar. Practise all of them, or only one group.":"Každý test má své věty a k nim nové na stejnou gramatiku. Procvičuj všechny, nebo jen jednu skupinu.",
+ "Build the sentence, translate it into Chinese or build it from listening. A note under the answer points out the tricky part.":"Slož větu, přelož ji do čínštiny nebo ji slož podle poslechu. Poznámka pod odpovědí upozorní na záludné místo."});
+CS_P.push([/^Whole test \((\d+)\)$/,(m,n)=>`Celý test (${n})`],[/^From the test \((\d+)\)$/,(m,n)=>`Z testu (${n})`],[/^New sentences \((\d+)\)$/,(m,n)=>`Nové věty (${n})`]);
 CS_P.push([/^Paused until (.+)\. Tap On to have them back now\.$/,(m,t)=>`Vypnutá do ${t}. Klepnutím na Zapnuto je máš zpátky hned.`]);
 const ORIG=new WeakMap(),ORIGA=new WeakMap();
 function trText(n){const p=n.parentElement;if(!p||p.closest(I18N_SKIP))return;const cur=n.nodeValue;let en=ORIG.get(n);

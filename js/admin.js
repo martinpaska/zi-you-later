@@ -9,7 +9,7 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-mode]');if
 
 /* ---------- Admin page (#admin): accounts, activity, usage and every user, for admins only.
    The data comes from admin_stats() in supabase/admin.sql, which refuses anyone not in the admins table. ---------- */
-const ADM_MODES={review:'Dnešní opakování',cards:'Kartičky',learn:'Učení',grammar:'Gramatika',gram1:'Gramatika čínštiny I',write:'Psaní',vocab:'Seznam slovíček',
+const ADM_MODES={review:'Dnešní opakování',cards:'Kartičky',learn:'Učení',grammar:'Gramatika',gram1:'Gramatika čínštiny I',gtests:'Gramatika čínštiny 1 – testy',write:'Psaní',vocab:'Seznam slovíček',
   sentences:'Věty',match:'Přiřazování',tones:'Tóny',twins:'Tóny ve slovech',pinyin:'Fonetika čínštiny – test',test:'Test'};
 let ADMIN=null;
 async function isAdmin(){if(ADMIN!==null)return ADMIN;if(!SUPA_ON||!uid)return false;const c=await loadSupabase();if(!c)return false;

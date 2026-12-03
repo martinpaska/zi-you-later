@@ -1,0 +1,117 @@
+Test 1|1|Jak se jmenuješ? Jmenuji se Li You.|你 叫 什么 名字 ？ 我 叫 李友 。|
+Test 1|2|Ty se jmenuješ Li You? Nejmenuji se Li You, jsem Li Peng.|你 叫 李友 吗 ？ 我 不 叫 李友 ， 我 叫 李朋{Lǐ Péng} 。|
+Test 1|3|Jak se jmenuješ příjmením? Jmenuji se Wang.|你 姓 什么 ？ 我 姓 王 。|zdvořile: 您贵姓？
+Test 1|4|Ty se příjmením jmenuješ Wang? Ano, já jsem Wang.|你 姓 王 吗 ？ 是 ， 我 姓 王 。|
+Test 1|5|On je pan Wang? Ano, on je učitel Wang. / Není, je to pan Li, je student.|他 是 王先生 吗 ？ 是 ， 他 是 王老师 。 ／ 不 是 ， 他 是 李先生{Lǐ xiānsheng} ， 他 是 学生 。|
+Test 1|6|Já jsem student, a ty? Já jsem také student.|我 是 学生 ， 你 呢 ？ 我 也 是 学生 。|
+Test 1|7|Promiňte prosím, vy jste Číňané? Ano, jsme.|请 问 ， 你们 是 中国人 吗 ？ 是 ， 我们 是 中国人 。|
+Test 1|8|My nejsme Číňané, jsme Američané.|我们 不 是 中国人 ， 我们 是 美国人 。|
+Test 1|9|Vy jste Číňané, že?|你们 是 中国人 ， 对 不 对 ？|jde i …，是不是？
+Test 2|1|Z mých kamarádů není žádný Číňan.|我 的 朋友 都 不 是 中国人 。|都不 = žádný z nich
+Test 2|2|Kamarádi mého staršího bratra nejsou všichni Číňané, dva jsou Američané.|我 哥哥 的 朋友 不 都 是 中国人 ， 有 两 个 是 美国人 。|不都 = ne všichni
+Test 2|3|Kolik členů má tvoje rodina? Má 5 členů.|你 家 有 几 口 人 ？ 我 家 有 五 口 人 。|
+Test 2|4|Tohle je tvoje rodina? Kdo z nich je tvůj mladší bratr? Tenhle?|这 是 你 的 家 吗 ？ 谁 是 你 弟弟 ？ 是 这个 吗 ？|
+Test 2|5|Není to tenhle, je to tamten.|不 是 这个 ， 是 那个 。|
+Test 2|6|Toto je tvá mladší sestra?|这 是 你 妹妹 吗 ？|
+Test 2|7|Není, nemám mladší sestru. A ty?|不 是 ， 我 没 有 妹妹 。 你 呢 ？|
+Test 2|8|Já také ne, mám dvě starší sestry.|我 也 没 有 妹妹 ， 我 有 两 个 姐姐 。|
+Test 2|9|Vy jste všichni studenti učitele Wanga?|你们 都 是 王老师 的 学生 吗 ？|
+Test 2|10|Čí je tohle? Tvoje? Moje to není, je to maminky.|这 是 谁 的 ？ 是 你 的 吗 ？ 不 是 我 的 ， 是 妈妈 的 。|
+Test 2|11|Kdo (čím) je tvůj tatínek? Můj tatínek je právník, a tvůj? Můj je lékař.|你 爸爸 做 什么 工作 ？ 我 爸爸 是 律师 ， 你 爸爸 呢 ？ 我 爸爸 是 医生 。|
+Test 2|12|Kdo (z nich) je tvoje maminka? Tamta je moje maminka.|谁 是 你 妈妈 ？ 那个 是 我 妈妈 。|
+Test 3|1|Co je dnes za den? Je sobota.|今天 星期 几 ？ 今天 星期六{xīngqīliù} 。|
+Test 3|2|Kolikátého bude zítra? Zítra bude 9. 10.|明天 几 月 几 号 ？ 明天 十月{shíyuè} 九 号 。|
+Test 3|3|Kdy máš narozeniny?|你 的 生日 是 几 月 几 号 ？|
+Test 3|4|Tvůj starší bratr přijede v sobotu, nebo v neděli?|你 哥哥 星期六{xīngqīliù} 来 还是 星期天{xīngqītiān} 来 ？|
+Test 3|5|Neděle je kolikátého? Patnáctého.|星期天{xīngqītiān} 是 几 号 ？ 十五{shíwǔ} 号 。|
+Test 3|6|Kolik je teď hodin? Je tři čtvrtě na devět.|现在 几 点 ？ 现在 八 点 三 刻 。|
+Test 3|7|V kolik hodin dnes večeříš? O půl šesté, zvu kamarády na večeři.|你 今天 几 点 吃 晚饭 ？ 五 点 半 。 我 请 朋友 吃 晚饭 。|
+Test 3|8|Máš dnes něco (záležitosti)? Mám toho hodně, jsem strašně zaneprázdněný.|你 今天 有 事儿 吗 ？ 我 有 很 多 事儿 ， 我 太 忙 了 。|
+Test 3|9|Kolik ti je let? Je mi dvacet dva.|你 今年 多大{duō dà} ？ 我 今年 二十二{èrshí'èr} 岁 。|
+Test 3|10|Kolik máš spolužáků?|你 有 多少 同学 ？|
+Test 3|11|Mám hodně čínských kamarádů, a ty? Já nemám žádného.|我 有 很 多 中国 朋友 ， 你 呢 ？ 我 没 有 中国 朋友 。|
+Test 3|12|Kdo má více přátel, ty, nebo Wang Peng?|你 的 朋友 多 还是 王朋 的 朋友 多 ？|比 se učí až v lekci 11
+Test 4|1|Budeš večeřet? Večeřet nebudu. Ráno sním hodně jídla.|你 吃 晚饭 吗 ？ 我 不 吃 晚饭 。 我 早上 吃 很 多 东西 。|
+Test 4|2|Večer půjdou tancovat, nebo poslouchat hudbu? Co myslíš ty?|他们 晚上 去 跳舞 还是 去 听 音乐 ？ 你 觉得 呢 ？|
+Test 4|3|Do Pekingu v pátek večer pojedeš ty, nebo tvůj bratr?|星期五{xīngqīwǔ} 晚上 你 去 北京 还是 你 哥哥 去 北京 ？|
+Test 4|4|Chci zatancovat český tanec, a ty?|我 想 跳 捷克{Jiékè} 舞 ， 你 呢 ？|捷克 (Česko) není ve slovní zásobě učebnice
+Test 4|5|Já se chci pořádně vyspat. — Tak co zítra?|我 想 睡 一 个 好 觉{jiào} 。 —— 那 明天 呢 ？|
+Test 4|6|Některé čínské filmy jsou zajímavé, na který se chceš dívat?|有的 中国 电影 很 有意思 ， 你 想 看 哪个 ？|
+Test 4|7|Rád čteš? Jakou knihu teď čteš? Čtu čínskou knihu.|你 喜欢 看 书 吗 ？ 你 现在 看 什么 书 ？ 我 看 中文 书 。|
+Test 4|8|Myslím si, že tvůj bratr nemá pravdu.|我 觉得 你 哥哥 不 对 。|
+Test 4|9|Nejezdím často do Číny, a ty? Já do Číny občas jezdím.|我 不 常{cháng} 去 中国 ， 你 呢 ？ 我 有的 时候 去 中国 。|
+Test 4|10|Jelikož ho neznám, nechci ho pozvat.|因为 我 不 认识 他 ， 所以 我 不 想 请 他 。|
+Test 4|11|Neznám ho, a proto ho nechci pozvat.|我 不 认识 他 ， 所以 不 想 请 他 。|
+Test 4|12|Proč hledáš tu knihu? Není moc zajímavá.|你 为什么 找 那 本{běn} 书 ？ 那 本{běn} 书 不 太 有意思 。|本 (počítadlo knih) není ve slovní zásobě učebnice
+Midterm|A1|Už jsem jedl.|我 吃 饭 了 。|jde i 我吃了。
+Midterm|A2|Snědl jsem trochu jídla.|我 吃 了 一点儿 饭 。|
+Midterm|A3|Až se trochu najím, půjdu domů.|我 吃 了 一点儿 饭 就 回家 。|
+Midterm|A4|Když jsem se trochu najedl, šel jsem domů.|我 吃 了 一点儿 饭 就 回家 了 。|
+Midterm|A5|Mladší bratr se šel dívat na film.|弟弟 去 看 电影 了 。|了 až za druhým slovesem
+Midterm|A6|Včera mě pozval na kávu.|他 昨天 请 我 喝 咖啡 了 。|
+Midterm|A7|Můj mladší bratr je v Pekingu.|我 弟弟 在 北京 。|
+Midterm|A8|V Pekingu je hodně cizinců.|北京 有 很 多 外国人{wàiguórén} 。|bez 在 na začátku
+Midterm|A9|Přišla už v devět hodin. / Přišla až v 9 hodin.|她 九 点 就 来 了 。 ／ 她 九 点 才 来 。|po 才 se nepíše 了
+Midterm|B1|Až přijdu domů, půjdu spát.|我 回 了 家 就 睡觉 。|čínská věta ze zadání
+Midterm|B2|To je mladší bratr mého kamaráda.|那 是 我 朋友 的 弟弟 。|čínská věta ze zadání
+Midterm|B3|Vypil jsem hodně kávy, teď už nepiju.|我 喝 了 很 多 咖啡 。 现在 不 喝 。|čínská věta ze zadání
+Midterm|B4|Tamhle je stůl. Co je na stole?|那儿 有 一 张 桌子{zhuōzi} ， 桌子{zhuōzi} 上 有 什么 ？|čínská věta ze zadání; 桌子 není ve slovní zásobě učebnice
+Midterm|B5|Protože zítra jede do Pekingu, dnes nepřišel.|因为 他 明天 去 北京 ， 所以 今天 没 来 。|čínská věta ze zadání
+Midterm|C1|Večer jsem vypil šálek kávy.|我 晚上 喝 了 一 杯 咖啡 。|ze slov: 喝 我 咖啡 杯 一 了 晚上
+Midterm|C2|Včera ráno jsem snídal až v devět.|我 昨天 早上 九 点 才 吃 早饭 。|ze slov: 昨天 早上 早饭 九点 我 吃 才
+Midterm|C3|Včera jsem ji pozval na čaj.|我 昨天 请 她 喝 茶 了 。|ze slov: 昨天 我 她 喝 请 茶 了
+Midterm|C4|Co chceš studovat v Pekingu?|你 想 在 北京 学 什么 ？|ze slov: 什么 你 北京 学 在 想
+Midterm|D|Kam jdeš? Jdu na večeři. Co budeš dělat po večeři? Půjdu domů studovat čínštinu. A ty? Večer nic nemám, chci jít na film.|你 去 哪儿 ？ 去 吃 晚饭 。 吃 了 晚饭 你 做 什么 ？ 我 回家 学 中文 。 你 呢 ？ 我 晚上 没 有 事 ， 想 看 电影 。|doplnit: 哪儿, 吃, 了, 什么, 回, 呢, 没, 想
+Midterm|E1|Kde studuješ čínštinu?|你 在 哪儿 学习 汉语{Hànyǔ} ？|doplnit 哪儿; 汉语 je ze zadání
+Midterm|E2|Tento čaj je můj, čí je tamten?|这 杯 茶 是 我 的 ， 那 杯 是 谁 的 ？|doplnit 谁的
+Midterm|E3|Kolik máš mladších bratrů?|你 有 几 个 弟弟 ？|doplnit 几
+Midterm|E4|Co chceš pít?|你 想 喝 什么 ？|doplnit 什么
+Midterm|E5|Je tu jedna anglická a jedna čínská kniha. Kterou si chceš přečíst?|这里{zhèlǐ} 有 一 本{běn} 英文 书 ， 也 有 一 本{běn} 中文 书 。 你 想 看 哪 本{běn} ？|doplnit 哪; 本 není ve slovní zásobě učebnice
+Test 6|1|Chtěl bych si koupit dva čaje.|我 想 买 两 杯 茶 。|
+Test 6|2|Čínský čaj nechci, chci japonský.|我 不 要 中国 茶 ， 我 要 日本 茶 。|
+Test 6|3|Nic jsi nepil, musíš si dát šálek čaje.|你 没 喝 什么 ， 你 得{děi} 喝 一 杯 茶 。|得 = děi
+Test 6|4|Zdejší čaj je velmi dobrý, musím si dát šálek.|这儿 的 茶 很 好喝{hǎohē} ， 我 得{děi} 喝 一 杯 。|
+Test 6|5|Nemají tady čínský čaj, musíme si dát japonský.|这儿 没 有 中国 茶 ， 我们 得{děi} 喝 日本 茶 。|
+Test 6|6|Nechoď dovnitř, chvilku počkej, mají schůzi.|别 进去{jìn qu} ， 等 一下 ， 他们 在 开会 。|
+Test 6|7|Pojď rychle sem dovnitř, schůze ještě nezačala.|快 进来 ， 还 没 开会 呢 。|
+Test 6|8|Nemusíš dělat zkoušku, jsi příliš dobrý.|你 不用 考试 ， 你 太 好 了 。|
+Test 6|9|Dnes nepřijde, ale zítra by přijít mohl.|他 今天 不 来 ， 可是 明天 会 来 。|
+Test 6|10|Umíš vařit čínské jídlo?|你 会 做 中国菜 吗 ？|
+Test 6|11|Můžu přijet? Teď ne, přijet můžeš až za týden.|我 可以 来 吗 ？ 现在 不 行 ， 下个 星期 才 可以 来 。|
+Test 6|12|Kup mi čínský čaj.|你 给 我 买 中国 茶 吧 。|
+Test 7|1|Já nahoru nepůjdu, ty pojď dolů.|我 不 上去{shàng qu} ， 你 下来{xià lai} 吧 。|
+Test 7|2|Dolů nesešel, musel jsem jít nahoru ho hledat.|他 没 下来{xià lai} ， 我 得{děi} 上去{shàng qu} 找 他 。|
+Test 7|3|Tvůj bratr hezky tancuje.|你 哥哥 跳舞 跳 得 很 好看{hǎokàn} 。|
+Test 7|4|Na vyučování chodí velmi brzy.|他 上课 来 得 很 早 。|
+Test 7|5|Řekl to tak, že to pochopil i malý bráška.|他 说 得 小 弟弟 也 懂 了 。|
+Test 7|6|První a třetí otázce nerozumím.|第 一{yī} 个 和 第 三 个 问题 我 不 懂 。|
+Test 7|7|Druhý znak jsi napsal opravdu pěkně.|第 二 个 字 你 写 得 真 好看{hǎokàn} 。|
+Test 7|8|Je hezký, ale poněkud hloupý.|他 很 帅 ， 可是 有 点儿 笨{bèn} 。|笨 (hloupý) není ve slovní zásobě učebnice
+Test 7|9|Včera jsem byl trochu zaneprázdněný.|我 昨天 有 点儿 忙 。|
+Test 7|10|Prosím nauč mě, jak se vyslovuje „Peking“.|请 你 教 我 “ 北京 ” 怎么 念 。|
+Test 7|11|Jak to mám udělat?|我 要 怎么 做 ？|
+Test 7|12|Jaktože jsi ještě tu?|你 怎么 还 在 这儿 ？|
+Test 8|1|Ten tvůj čínský čaj byl dobrý. Kolik máš balení?|你 的 那 种 中国 茶 很 好喝{hǎohē} 。 你 有 几 包{bāo} ？|包 (balení) není ve slovní zásobě učebnice
+Test 8|2|Až vstanu, dám si čaj.|我 起床 以后 喝 茶 。|jde i 我起了床就喝茶。
+Test 8|3|Mám čínský čaj a japonský čaj. Který si dáš?|我 有 中国 茶 和 日本 茶 ， 你 喝 哪 种 ？|
+Test 8|4|Mám pár problémů.|我 有 几 个 问题 。|
+Test 8|5|Tyhle knihy jsou všechny moje.|这些{zhèxiē} 书 都 是 我 的 。|些 (tyto) není ve slovní zásobě učebnice
+Test 8|6|Kolik let je tomu pohlednému příteli jeho sestry?|他 姐姐 的 那个 帅 男朋友{nán péngyou} 多大{duō dà} ？|
+Test 8|7|Všechny počítače v této učebně jsou školy.|这个 教室 的 电脑 都 是 学校 的 。|
+Test 8|8|Tohle je počítačová učebna. Tamto je učebna našeho učitele.|这 是 电脑 教室 ， 那 是 我们 老师 的 教室 。|
+Test 8|9|Zrovna se učí čínštinu, zavolej mu po deváté.|他 正在 学 中文 ， 你 九 点 以后 给 他 打电话 吧 。|
+Test 8|10|Čtu si a při tom jím.|我 一边 看 书 一边 吃 饭 。|
+Test 8|11|Kromě něho už jsou všichni doma.|除了 他 以外 ， 大家 都 已经 在 家 了 。|
+Test 8|12|Kromě tebe studuje čínštinu ještě kdo?|除了 你 以外 ， 还 有 谁 学 中文 ？|
+Test 9|1|Kolik stojí tento čaj? 3 yuany 30 za jeden jin.|这 种 茶 多少 钱 ？ 三 块 三 毛 一 斤{jīn} 。|斤 (jin) není ve slovní zásobě učebnice
+Test 9|2|Tento stůl je červený, není žlutý.|这 张 桌子{zhuōzi} 是 红 的 ， 不 是 黄 的 。|桌子 není ve slovní zásobě učebnice
+Test 9|3|Mám rád červenou, koupím si červený svetr.|我 喜欢 红 的 ， 我 要 买 一 件 红 毛衣 。|
+Test 9|4|Tento pár bot je stejný jako tamten.|这 双 鞋 跟 那 双 一样 。|
+Test 9|5|Je jiný než jeho bratr.|他 跟 他 哥哥 不 一样 。|
+Test 9|6|Není stejný jako jeho bratr.|他 跟 他 哥哥 不 一样 。|česky jinak, čínsky stejně jako 5
+Test 9|7|Jsem stejně vysoký jako ty.|我 跟 你 一样 高{gāo} 。|高 (vysoký) není ve slovní zásobě učebnice
+Test 9|8|Tyto dva svetry jsou stejně drahé.|这 两 件 毛衣 一样 贵 。|
+Test 9|9|Zkoušky jsem udělal stejně dobře jako ty.|我 考试 考 得 跟 你 一样 好 。|
+Test 9|10|Jestli se ti to líbí, dám ti to.|要是 你 喜欢 ， 我 就 给 你 。|jde i 如果你喜欢的话…
+Test 9|11|Ten kluk je hezký, ale hloupý.|这个 男孩子{nán háizi} 很 帅 ， 可是 很 笨{bèn} 。|笨 není ve slovní zásobě učebnice
+Test 9|12|Ten kluk je hezký, jenom je trochu hloupý.|这个 男孩子{nán háizi} 很 帅 ， 不过 有 点儿 笨{bèn} 。|笨 není ve slovní zásobě učebnice
