@@ -16,11 +16,11 @@ module.exports=[
     assert.deepEqual(r,{supp:80,inWD:0,inAll:0,byKey:true,inPool:0,same:true,rec:true,dueOff:false,dueOn:true});
     assert.deepEqual(a.errors,[])}finally{await a.close()}
 }],
-['cin1 (Czech): Home › Slovíčka navíc, themes, flashcards with the chosen words only, back Home ends it',async t=>{
+['cin1 (Czech): Home › Slovíčka navíc z lekcí, themes, flashcards with the chosen words only, back Home ends it',async t=>{
   const a=await open(t,{pack:'cin1',lang:'cs'});
   try{const p=a.page;
     await p.evaluate(()=>{store.set('ic-xthemes',null);goHome()});
-    assert.match(await a.text('#home .xentry'),/Slovíčka navíc/);
+    assert.match(await a.text('#home .xentry'),/Slovíčka navíc z lekcí/);
     await p.click('#home .xentry');await p.waitForSelector('#xth .lesson');
     const th=await p.$$eval('#xth .lesson b',e=>e.map(x=>x.textContent));
     assert.deepEqual(th,['Země a města','Povolání','Svátky','Koníčky','Nápoje','Jazyky','Psací potřeby','Obory','Oblečení a barvy','Doprava']);
@@ -38,7 +38,7 @@ module.exports=[
   const a=await open(t,{pack:'cin1',lang:'cs'});
   try{const p=a.page;
     await p.evaluate(()=>{store.set('ic-vlesson','9');goHome();vocab()});
-    assert.match(await a.text('#vxt summary'),/Slovíčka navíc \(14\)\s*navíc\s*Oblečení a barvy/);
+    assert.match(await a.text('#vxt summary'),/Slovíčka navíc z lekcí \(14\)\s*navíc\s*Oblečení a barvy/);
     assert.equal(await p.$eval('#vxt',e=>e.open),false);
     await p.click('#vxt summary');await p.click('#vxt .vrow');await p.waitForSelector('.wsheet .infop');
     assert.match(await a.text('.wsheet .tag'),/Slovíčko navíc · Lekce 9/);
