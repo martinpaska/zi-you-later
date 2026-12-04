@@ -3,6 +3,13 @@
 /* id: a new id makes the sheet open once after the update; d: the real date shown on the card; t: title.
    The newest entry is the big card on top: art (a home tile's picture), what, where, go (what "Try it" opens). */
 const NEWS=[
+  {id:'2026-12-04-draw',d:'2026-12-04',t:'Draw a whole sentence',art:'write',go:()=>{store.set('ic-tmode','draw');setup('sentences')},
+    what:'Translate into Chinese › Draw has a box for every character of the sentence, and what you draw goes in by itself.',
+    where:'Sentences › Translate into Chinese › Draw',
+    items:['A second after you lift the pen, the best guess goes into the red box. Draw on to cancel it, or tap another guess.',
+      'Outline shows the character faintly, how many strokes it has and where the next stroke starts. It costs half a point.',
+      'The result shows your handwriting over the right characters and replays the first wrong one stroke by stroke.',
+      'Chinese Grammar I – tests: the Czech sentence comes first, and two switches hide the Chinese or the pinyin so you can test yourself.']},
   {id:'2026-12-03-gtests',d:'2026-12-03',t:'Chinese Grammar I – tests',art:'gtests',go:()=>gtests(),
     what:'The weekly grammar tests of the course, the midterm included, to practise one test at a time.',
     where:'Home › Courses › Chinese Grammar I – tests',
