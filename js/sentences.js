@@ -90,8 +90,7 @@ function translate(list,o={}){
     let i=0,j=0,out='';while(i<A.length&&j<B.length){if(A[i]===B[j]){out+=`<span class="dok">${esc(A[i])}</span>`;i++;j++}else if(L[i+1][j]>=L[i][j+1]){out+=`<span class="dbad">${esc(A[i])}</span>`;i++}else{out+=`<span class="dmiss">${esc(B[j])}</span>`;j++}}
     while(i<A.length)out+=`<span class="dbad">${esc(A[i++])}</span>`;while(j<B.length)out+=`<span class="dmiss">${esc(B[j++])}</span>`;return out}
   /* Draw mode: one slot per character of the answer (punctuation is already there). Draw a character on the pad; after each
-     pen-up the recogniser's best guess goes into the red slot by itself after a second (another stroke cancels it), or tap
-     another guess. 💡 Outline shows the slot's character faintly, its stroke count and where the next stroke starts. */
+     pen-up the recogniser suggests characters (the best guess first); a tap on one puts it into the red slot. 💡 Outline shows the slot's character faintly, its stroke count and where the next stroke starts. */
   const PADV=62;   // the pad's margin in stroke-data units (1024 = the character's square), as hwCreate pads a drawing by 6%
   const charsOf=s=>{const out=[];sentHz(s).forEach((w,i)=>{const ch=[...w],sy=(s.py[i]||'').match(SYL)||[];
     ch.forEach((c,j)=>out.push({c,han:isHan(c),py:isHan(c)?(ch.length===sy.length?sy[j]:ch.length===1?s.py[i]||'':''):''}))});return out};
@@ -115,7 +114,7 @@ function translate(list,o={}){
     const f=S/h.w;g.setTransform(k*f,0,0,k*f,0,0);g.strokeStyle=getComputedStyle(cv).color||'#24325c';g.lineWidth=Math.max(2.4/f,Math.max(4,h.w/40)*1.15);g.lineCap=g.lineJoin='round';
     for(const st of h.st){g.beginPath();st.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(st.length===1)g.lineTo(st[0][0]+.1,st[0][1]);g.stroke()}}
   function drawPad(inp,s,D){
-    const cv=$('tcv'),pad=$('tpad'),cd=$('tcands'),sl=$('tslots'),cells=D.cells;let strokes=[],cur=null,timer=null,flash=-1;
+    const cv=$('tcv'),pad=$('tpad'),cd=$('tcands'),sl=$('tslots'),cells=D.cells;let strokes=[],cur=null,flash=-1;
     const fit=()=>{const r=pad.getBoundingClientRect(),k=devicePixelRatio||1;cv.width=r.width*k;cv.height=r.height*k;paint()};
     const paint=()=>{const g=cv.getContext('2d'),k=cv.width/(pad.clientWidth||1);g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,cv.width,cv.height);
       const ink=getComputedStyle(pad).color,bad=getComputedStyle(document.documentElement).getPropertyValue('--bad').trim()||'#b3261e';
@@ -137,20 +136,15 @@ function translate(list,o={}){
     const offTrack=()=>{const x=cells[D.cur],d=D.outl&&x&&strokeData(x.c),i=strokes.length-1;if(!d||!d.medians[i])return false;
       const [tx,ty]=box(d),W=pad.clientWidth,f=(1024+2*PADV)/W,u=resample(strokes[i].map(([px,py])=>[px*f-PADV-tx,ty-(py*f-PADV)])),v=resample(d.medians[i]);
       let e=0;for(let j=0;j<u.length;j++)e+=Math.hypot(u[j][0]-v[j][0],u[j][1]-v[j][1]);return e/u.length>230};
-    const stopAuto=()=>{clearTimeout(timer);timer=null;$('tauto').hidden=true};
-    const clear=()=>{stopAuto();strokes=[];flash=-1;paint();suggest()};
+    const clear=()=>{strokes=[];flash=-1;paint();suggest()};
     const put=c=>{if(inp.disabled)return;if(D.cur<0)D.cur=firstEmpty(-1);if(D.cur<0){clear();return}
       const x=cells[D.cur];x.got=c;x.hw={st:strokes.slice(),w:pad.clientWidth};D.cur=firstEmpty(D.cur);clear();slots();ghost()};
-    const suggest=()=>{stopAuto();if(!strokes.length||!STROKES){cd.innerHTML=`<span class="hint">${D.cur<0?'Every box is filled. Check, or tap a box to redraw it.':'Draw a character. It goes into the red box by itself.'}</span>`;return}
+    const suggest=()=>{if(!strokes.length||!STROKES){cd.innerHTML=`<span class="hint">${D.cur<0?'Every box is filled. Check, or tap a box to redraw it.':'Draw a character, then tap it here to put it into the red box.'}</span>`;return}
       const r=recognise(strokes,recCands(),STROKES,6).map(c=>state.script==='t'?T2[c]||c:c).filter((c,i,a)=>a.indexOf(c)===i);
-      cd.innerHTML=`<span class="hint tor">Or:</span>`+r.slice(1).map(c=>`<button type="button" class="chunk han" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-      cd.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>put(b.dataset.c));
-      if(r[0]&&D.cur>=0){const a=$('tauto');a.hidden=false;a.querySelector('.han').textContent=r[0];a.dataset.c=r[0];
-        const ring=a.querySelector('circle.on');ring.style.animation='none';void ring.getBoundingClientRect();ring.style.animation='';
-        timer=setTimeout(()=>{timer=null;if(pad.isConnected)put(r[0])},1000)}};
-    $('tauto').onclick=()=>{const c=$('tauto').dataset.c;if(c)put(c)};
+      cd.innerHTML=r.map((c,i)=>`<button type="button" class="chunk han${i?'':' tbest'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+      cd.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>put(b.dataset.c))};
     const at=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
-    cv.onpointerdown=e=>{if(inp.disabled)return;e.preventDefault();stopAuto();try{cv.setPointerCapture(e.pointerId)}catch(_){}flash=-1;cur=[at(e)];paint()};
+    cv.onpointerdown=e=>{if(inp.disabled)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}flash=-1;cur=[at(e)];paint()};
     cv.onpointermove=e=>{if(!cur)return;const p=at(e),q=cur[cur.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])>1.5){cur.push(p);paint()}};
     cv.onpointerup=cv.onpointercancel=()=>{if(!cur)return;strokes.push(cur);cur=null;
       if(offTrack()){flash=strokes.length-1;setTimeout(()=>{if(flash>=0){flash=-1;paint()}},700)}paint();suggest();ghost()};
@@ -186,7 +180,7 @@ function translate(list,o={}){
       <div class="seg" role="group" aria-label="Answer with"><button data-how="han" aria-pressed="${how==='han'}">Characters</button><button data-how="py" aria-pressed="${how==='py'}">Pinyin</button><button data-how="draw" aria-pressed="${how==='draw'}">Draw</button></div>
       ${how==='draw'?`<input id="tin" type="hidden"><div class="tslots" id="tslots" role="group" aria-label="Your sentence"></div>
       <div class="tdraw"><div class="pad tpad" id="tpad"><svg class="guide" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-opacity=".18" stroke-width=".6" stroke-dasharray="2 2" fill="none"><line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></g></svg><svg class="tghost" id="tghost" viewBox="${-PADV} ${-PADV} ${1024+2*PADV} ${1024+2*PADV}" aria-hidden="true"></svg><canvas id="tcv" aria-label="Drawing pad"></canvas>
-        <span class="tscount" id="tscount" hidden></span><button type="button" class="tauto" id="tauto" hidden aria-label="Insert now"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="on" cx="22" cy="22" r="19"/></svg><span class="han"></span><small>inserting…</small></button></div></div>
+        <span class="tscount" id="tscount" hidden></span></div></div>
       <p class="ttip" id="ttip" hidden></p>
       <div class="bank tcands" id="tcands" aria-label="Suggestions" aria-live="polite"></div>
       <div class="ttools" data-i18n-ctx="draw"><button type="button" class="btn ghost" id="tundo" aria-label="Undo stroke"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Stroke</span></button><button type="button" class="btn ghost" id="tclr" aria-label="Clear drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Clear</span></button><button type="button" class="btn ghost" id="tdel" aria-label="Delete last character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m12 9 6 6m0-6-6 6"/></svg><span>Char</span></button><button type="button" class="btn ghost" id="tout" aria-pressed="false" aria-label="Outline hint, half a point"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Outline</span></button></div>`
@@ -204,7 +198,7 @@ function translate(list,o={}){
     const check=give=>{if(inp.disabled)return;const v=inp.value;let ok=false;const half=hint||(D&&(D.outl||D.seen));
       if(!give){if(how!=='py')ok=toSimp(strip(v))===strip(s.zh.join(''))&&strip(v).length>0;
         else ok=pyKey(v.replace(/[^\p{L}\p{N}]/gu,''))===pyKey(s.py.join(''))}
-      inp.disabled=true;inp.classList.add(ok?'is-ok':'is-bad');got=ok?(half?.5:1):0;score+=got;if(D&&$('tauto'))$('tauto').hidden=true;
+      inp.disabled=true;inp.classList.add(ok?'is-ok':'is-bad');got=ok?(half?.5:1):0;score+=got;
       speakSent(s);
       const R=D?drawResult(D):null;
       const yours=R?'':!give&&!ok&&v.trim()?(how!=='py'?`<p class="hint">Your answer, compared:</p><p class="han tdiff">${diff(strip(v),strip(z.join('')))}</p>`:`<p class="hint">You typed “${esc(v)}”.</p>`):'';
