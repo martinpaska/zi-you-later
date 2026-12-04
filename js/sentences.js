@@ -144,6 +144,9 @@ function translate(list,o={}){
       cd.innerHTML=r.map((c,i)=>`<button type="button" class="chunk han${i?'':' tbest'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
       cd.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>put(b.dataset.c))};
     const at=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+    // iOS: a long press on the pad would select text (and the selection spreads over the slots) or open the callout
+    const noTouch=e=>{if(e.cancelable)e.preventDefault()};['touchstart','touchmove'].forEach(t=>cv.addEventListener(t,noTouch,{passive:false}));
+    cv.oncontextmenu=noTouch;
     cv.onpointerdown=e=>{if(inp.disabled)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}flash=-1;cur=[at(e)];paint()};
     cv.onpointermove=e=>{if(!cur)return;const p=at(e),q=cur[cur.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])>1.5){cur.push(p);paint()}};
     cv.onpointerup=cv.onpointercancel=()=>{if(!cur)return;strokes.push(cur);cur=null;
@@ -174,7 +177,7 @@ function translate(list,o={}){
     if(qi>=qs.length)return finish();
     const s=qs[qi],z=sentHz(s),chunks=shuffle(z.map((c,i)=>({c,p:s.py[i]})).filter(w=>!isPunct(w.c)));let hint=0,got=0;
     const D=how==='draw'?{cells:charsOf(s),cur:-1,outl:false,seen:!!again}:null;if(D)D.cur=D.cells.findIndex(x=>x.han);
-    open(tallyBar(qi-score,score,qs.length,(qi+1)+' / '+qs.length)+`<div class="card top-align"><p class="eyebrow">Translate into Chinese · ${s.ln||LNAME(s.l)}</p>
+    open(tallyBar(qi-score,score,qs.length,(qi+1)+' / '+qs.length)+`<div class="card top-align${how==='draw'?' tdmode':''}"><p class="eyebrow">Translate into Chinese · ${s.ln||LNAME(s.l)}</p>
       <p class="meaning" style="font-size:1.25rem;font-weight:700">${esc(s.en)}</p>
       <button class="play" id="tsp">${PLAY}Hint: listen</button>
       <div class="seg" role="group" aria-label="Answer with"><button data-how="han" aria-pressed="${how==='han'}">Characters</button><button data-how="py" aria-pressed="${how==='py'}">Pinyin</button><button data-how="draw" aria-pressed="${how==='draw'}">Draw</button></div>

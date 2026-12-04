@@ -114,6 +114,9 @@ module.exports=[
     assert.ok(await p.$$eval('#tslots .tpun',e=>e.length)>0,'the punctuation is not shown');
     assert.equal(await p.$$eval('#tslots .tslot.now',e=>e.map(x=>x.dataset.k)).then(x=>x.length),1);
     assert.match(await a.text('.ttools'),/Tah\s*Smazat\s*Znak\s*Obrys/);
+    // a long press while writing selects nothing (iOS): the screen is not selectable and the pad swallows touches
+    assert.deepEqual(await p.evaluate(()=>['#tslots','#tpad','.ttools','#mode .meaning'].map(q=>getComputedStyle(document.querySelector(q)).userSelect)),['none','none','none','none']);
+    assert.equal(await p.evaluate(()=>{const e=new TouchEvent('touchstart',{cancelable:true,bubbles:true});document.querySelector('#tcv').dispatchEvent(e);return e.defaultPrevented}),true);
     const line=async(x0,y0,x1,y1)=>{await p.locator('#tcv').scrollIntoViewIfNeeded();const b=await p.locator('#tcv').boundingBox();
       await p.mouse.move(b.x+b.width*x0,b.y+b.height*y0);await p.mouse.down();
       for(let i=1;i<=8;i++)await p.mouse.move(b.x+b.width*(x0+(x1-x0)*i/8),b.y+b.height*(y0+(y1-y0)*i/8));await p.mouse.up()};
