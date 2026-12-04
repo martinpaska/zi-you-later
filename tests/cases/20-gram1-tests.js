@@ -117,13 +117,12 @@ module.exports=[
     const line=async(x0,y0,x1,y1)=>{await p.locator('#tcv').scrollIntoViewIfNeeded();const b=await p.locator('#tcv').boundingBox();
       await p.mouse.move(b.x+b.width*x0,b.y+b.height*y0);await p.mouse.down();
       for(let i=1;i<=8;i++)await p.mouse.move(b.x+b.width*(x0+(x1-x0)*i/8),b.y+b.height*(y0+(y1-y0)*i/8));await p.mouse.up()};
-    // a stroke: the best guess waits on the pad with its ring, the others are under Nebo:; a tap on one fills the slot at once
-    await line(.2,.5,.8,.5);await p.waitForSelector('#tauto:not([hidden])');
-    assert.match(await a.text('#tauto small'),/vkládám…/);assert.match(await a.text('#tcands'),/^Nebo:/);
+    // a stroke: the suggestions, the best one first; nothing goes in by itself, a tap fills the red slot
+    await line(.2,.5,.8,.5);await p.waitForSelector('#tcands [data-c]');assert.ok(await p.$('#tcands .tbest'));
+    await p.waitForTimeout(1500);assert.equal(await p.$$eval('#tslots .tslot.full',e=>e.length),0,'a character went in by itself');
     const pick=await p.textContent('#tcands [data-c]');await p.click('#tcands [data-c]');
-    assert.equal(await a.text('#tslots .tslot[data-k] .han'),pick);assert.equal(await p.isVisible('#tauto'),false);
-    // left alone, the best guess goes into the next slot after a second
-    await line(.2,.5,.8,.5);await p.waitForFunction(()=>document.querySelectorAll('#tslots .tslot.full').length===2,null,{timeout:3000});
+    assert.equal(await a.text('#tslots .tslot[data-k] .han'),pick);
+    await line(.2,.5,.8,.5);await p.click('#tcands [data-c]');assert.equal(await p.$$eval('#tslots .tslot.full',e=>e.length),2);
     // ⌫ takes the last character out again, and that slot is the red one
     await p.click('#tdel');assert.equal(await p.$$eval('#tslots .tslot.full',e=>e.length),1);
     assert.equal(await p.$eval('#tslots .tslot.now',e=>e.dataset.k),await p.$$eval('#tslots .tslot[data-k]',e=>e[1].dataset.k));

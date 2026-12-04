@@ -241,15 +241,15 @@ Object.assign(CS,{"Chinese Grammar I – tests":"Gramatika čínštiny 1 – tes
  "Build the sentence, translate it into Chinese or build it from listening. A note under the answer points out the tricky part.":"Slož větu, přelož ji do čínštiny nebo ji slož podle poslechu. Poznámka pod odpovědí upozorní na záludné místo."});
 /* Czech for the course screen's Show switches and for drawing a whole sentence (Translate into Chinese · Draw) */
 Object.assign(CS,{"Show:":"Zobrazit:","show|Chinese":"Čínsky","show|Pinyin":"Pinyin","Tap to reveal":"Klepni pro odkrytí",
- "Stroke":"Tah","draw|Clear":"Smazat","Char":"Znak","Outline":"Obrys","Outline hint, half a point":"Nápověda obrys, za půl bodu","inserting…":"vkládám…","Insert now":"Vložit hned",
- "Or:":"Nebo:","Next stroke:":"Další tah:","Empty":"Prázdné","Draw a character. It goes into the red box by itself.":"Nakresli znak. Do červeného rámečku se vloží sám.",
+ "Stroke":"Tah","draw|Clear":"Smazat","Char":"Znak","Outline":"Obrys","Outline hint, half a point":"Nápověda obrys, za půl bodu",
+"Next stroke:":"Další tah:","Empty":"Prázdné","Draw a character, then tap it here to put it into the red box.":"Nakresli znak a klepnutím na něj tady ho vložíš do červeného rámečku.",
  "Every box is filled. Check, or tap a box to redraw it.":"Všechny rámečky jsou plné. Zkontroluj, nebo klepni na rámeček a nakresli ho znovu.",
  "dot":"tečka","with a turn":"se zalomením","rising to the right":"zvedá se doprava","horizontal, left to right":"vodorovně, zleva doprava",
  "falling to the right":"šikmo doprava dolů","vertical, top to bottom":"svisle, shora dolů","falling to the left":"šikmo doleva dolů",
  "the right one is":"správně je","↻ Replay":"↻ Přehrát znovu",
- "Draw a whole sentence":"Kreslení celých vět","Translate into Chinese › Draw has a box for every character of the sentence, and what you draw goes in by itself.":"Překlad do čínštiny › Kreslit má rámeček pro každý znak věty a co nakreslíš, vloží se samo.",
+ "Draw a whole sentence":"Kreslení celých vět","Translate into Chinese › Draw has a box for every character of the sentence.":"Překlad do čínštiny › Kreslit má rámeček pro každý znak věty.",
  "Sentences › Translate into Chinese › Draw":"Věty › Překlad do čínštiny › Kreslit",
- "A second after you lift the pen, the best guess goes into the red box. Draw on to cancel it, or tap another guess.":"Vteřinu po zvednutí pera se nejlepší odhad vloží do červeného rámečku. Když kreslíš dál, vložení se zruší; nebo klepni na jiný odhad.",
+ "Draw a character and tap the right one among the suggestions; it goes into the red box.":"Nakresli znak a mezi návrhy klepni na ten správný; vloží se do červeného rámečku.",
  "Outline shows the character faintly, how many strokes it has and where the next stroke starts. It costs half a point.":"Obrys ukáže znak slabě v pozadí, kolik má tahů a kde začíná další tah. Stojí půl bodu.",
  "The result shows your handwriting over the right characters and replays the first wrong one stroke by stroke.":"Výsledek ukáže tvoje písmo nad správnými znaky a první chybný znak přehraje tah po tahu.",
  "Chinese Grammar I – tests: the Czech sentence comes first, and two switches hide the Chinese or the pinyin so you can test yourself.":"Gramatika čínštiny 1 – testy: česká věta je první a dva přepínače skryjí čínštinu nebo pinyin, aby ses mohl(a) vyzkoušet."});
