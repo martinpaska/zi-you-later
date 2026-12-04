@@ -210,7 +210,11 @@ function T(s){
   if(s.includes(' · ')){const parts=s.split(' · ');let ch=false;const out=parts.map(x=>{const t=x?T(x):null;if(t!=null){ch=true;return t}return x});if(ch)return out.join(' · ')}
   return null;
 }
-function trWS(s){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2]||!/[A-Za-z]/.test(m[2]))return s;const t=T(m[2]);return t==null?s:m[1]+t+m[3]}
+/* a word that needs another Czech word in one place (Clear on the drawing tools is Smazat, not Zrušit): CS['<context>|<text>'],
+   for text inside an element with data-i18n-ctx="<context>" */
+function trWS(s,ctx){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2]||!/[A-Za-z]/.test(m[2]))return s;
+  const t=ctx&&Object.prototype.hasOwnProperty.call(CS,ctx+'|'+m[2])?CS[ctx+'|'+m[2]]:T(m[2]);return t==null?s:m[1]+t+m[3]}
+const trCtx=p=>{const c=p.closest('[data-i18n-ctx]');return c?c.dataset.i18nCtx:''};
 const I18N_SKIP='script,style,textarea,.han,.py,.meaning,.examzh,[data-lang],[data-noi18n]';
 /* Czech for "Can't listen now" (js/speech.js) */
 Object.assign(CS,{"Can't listen now":"Teď nemůžu poslouchat","Listening exercises off for 15 min":"Poslechová cvičení vypnutá na 15\u00a0min","Turn on":"Zapnout",
@@ -235,12 +239,28 @@ Object.assign(CS,{"Chinese Grammar I – tests":"Gramatika čínštiny 1 – tes
  "Home › Courses › Chinese Grammar I – tests":"Domů › Předměty › Gramatika čínštiny 1 – testy",
  "Each test has its own sentences and new ones on the same grammar. Practise all of them, or only one group.":"Každý test má své věty a k nim nové na stejnou gramatiku. Procvičuj všechny, nebo jen jednu skupinu.",
  "Build the sentence, translate it into Chinese or build it from listening. A note under the answer points out the tricky part.":"Slož větu, přelož ji do čínštiny nebo ji slož podle poslechu. Poznámka pod odpovědí upozorní na záludné místo."});
-CS_P.push([/^Whole test \((\d+)\)$/,(m,n)=>`Celý test (${n})`],[/^From the test \((\d+)\)$/,(m,n)=>`Z testu (${n})`],[/^New sentences \((\d+)\)$/,(m,n)=>`Nové věty (${n})`]);
+/* Czech for the course screen's Show switches and for drawing a whole sentence (Translate into Chinese · Draw) */
+Object.assign(CS,{"Show:":"Zobrazit:","show|Chinese":"Čínsky","show|Pinyin":"Pinyin","Tap to reveal":"Klepni pro odkrytí",
+ "Stroke":"Tah","draw|Clear":"Smazat","Char":"Znak","Outline":"Obrys","Outline hint, half a point":"Nápověda obrys, za půl bodu","inserting…":"vkládám…","Insert now":"Vložit hned",
+ "Or:":"Nebo:","Next stroke:":"Další tah:","Empty":"Prázdné","Draw a character. It goes into the red box by itself.":"Nakresli znak. Do červeného rámečku se vloží sám.",
+ "Every box is filled. Check, or tap a box to redraw it.":"Všechny rámečky jsou plné. Zkontroluj, nebo klepni na rámeček a nakresli ho znovu.",
+ "dot":"tečka","with a turn":"se zalomením","rising to the right":"zvedá se doprava","horizontal, left to right":"vodorovně, zleva doprava",
+ "falling to the right":"šikmo doprava dolů","vertical, top to bottom":"svisle, shora dolů","falling to the left":"šikmo doleva dolů",
+ "the right one is":"správně je","↻ Replay":"↻ Přehrát znovu",
+ "Draw a whole sentence":"Kreslení celých vět","Translate into Chinese › Draw has a box for every character of the sentence, and what you draw goes in by itself.":"Překlad do čínštiny › Kreslit má rámeček pro každý znak věty a co nakreslíš, vloží se samo.",
+ "Sentences › Translate into Chinese › Draw":"Věty › Překlad do čínštiny › Kreslit",
+ "A second after you lift the pen, the best guess goes into the red box. Draw on to cancel it, or tap another guess.":"Vteřinu po zvednutí pera se nejlepší odhad vloží do červeného rámečku. Když kreslíš dál, vložení se zruší; nebo klepni na jiný odhad.",
+ "Outline shows the character faintly, how many strokes it has and where the next stroke starts. It costs half a point.":"Obrys ukáže znak slabě v pozadí, kolik má tahů a kde začíná další tah. Stojí půl bodu.",
+ "The result shows your handwriting over the right characters and replays the first wrong one stroke by stroke.":"Výsledek ukáže tvoje písmo nad správnými znaky a první chybný znak přehraje tah po tahu.",
+ "Chinese Grammar I – tests: the Czech sentence comes first, and two switches hide the Chinese or the pinyin so you can test yourself.":"Gramatika čínštiny 1 – testy: česká věta je první a dva přepínače skryjí čínštinu nebo pinyin, aby ses mohl(a) vyzkoušet."});
+CS_P.push([/^(\d+) of (\d+) characters right$/,(m,a,n)=>`${a} z ${n} znaků správně`],
+ [/^(\d+)\/(\d+) strokes$/,(m,a,n)=>`${a}/${n} ${+n===1?'tah':+n<5?'tahy':'tahů'}`],
+ [/^↻ (.+) goes into your character writing review\.$/,(m,c)=>`↻ ${c} se přidá do opakování psaní znaků.`]);
 CS_P.push([/^Paused until (.+)\. Tap On to have them back now\.$/,(m,t)=>`Vypnutá do ${t}. Klepnutím na Zapnuto je máš zpátky hned.`]);
 const ORIG=new WeakMap(),ORIGA=new WeakMap();
 function trText(n){const p=n.parentElement;if(!p||p.closest(I18N_SKIP))return;const cur=n.nodeValue;let en=ORIG.get(n);
-  if(en===undefined||(cur!==en&&cur!==trWS(en))){en=cur;ORIG.set(n,en)}
-  const want=LANG==='cs'?trWS(en):en;if(cur!==want)n.nodeValue=want}
+  const ctx=trCtx(p);if(en===undefined||(cur!==en&&cur!==trWS(en,ctx))){en=cur;ORIG.set(n,en)}
+  const want=LANG==='cs'?trWS(en,ctx):en;if(cur!==want)n.nodeValue=want}
 function trAttrs(el){if(el.closest('[data-lang],[data-noi18n]'))return;let o=ORIGA.get(el);
   for(const a of ['placeholder','aria-label','title']){const v=el.getAttribute(a);if(v==null)continue;if(!o){o={};ORIGA.set(el,o)}let en=o[a];
     if(en===undefined||(v!==en&&v!==trWS(en))){en=v;o[a]=en}const want=LANG==='cs'?trWS(en):en;if(v!==want)el.setAttribute(a,want)}}
