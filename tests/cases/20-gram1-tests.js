@@ -18,7 +18,7 @@ module.exports=[
   const h=await open(t,{pack:'hsk1',lang:'cs'});
   try{assert.ok(!(await tiles(h.page)).includes('gtests'))}finally{await h.close()}
 }],
-['the units: Test 1–4, Midterm (with a badge), Test 6–9; 117 test sentences and 75 new ones; the groups and their counts',async t=>{
+['the units: Test 1–4, Midterm (with a badge), Test 6–9; 117 test sentences and 111 new ones; the groups and their counts',async t=>{
   const a=await open(t,{pack:'cin1',lang:'cs'});
   try{const p=a.page;await p.evaluate(()=>store.set('ic-g1t',null));
     await p.click('#home [data-mode="gtests"]');await p.waitForSelector('.g1tpick');
@@ -26,14 +26,14 @@ module.exports=[
     assert.deepEqual(await p.$$eval('.g1tpick button',b=>b.map(x=>x.textContent)),['T1','T2','T3','T4','Midterm','T6','T7','T8','T9']);
     assert.deepEqual(await p.$$eval('.g1tpick button.g1tmid',b=>b.map(x=>x.dataset.g1t)),['mid']);
     assert.match(await a.text('.g1thead'),/^Test 1 · 24\. 9\.$/);assert.equal(await p.$('.g1tbadge'),null,'a badge on a weekly test');
-    assert.deepEqual(await p.$$eval('[data-g1g]',b=>b.map(x=>x.textContent)),['Celý test (17)','Z testu (9)','Nové věty (8)']);
+    assert.deepEqual(await p.$$eval('[data-g1g]',b=>b.map(x=>x.textContent)),['Celý test (21)','Z testu (9)','Nové věty (12)']);
     const n=await p.evaluate(()=>{const U=g1tData();return [U.length,U.reduce((s,u)=>s+u.t.length,0),U.reduce((s,u)=>s+u.nw.length,0)]});
-    assert.deepEqual(n,[9,117,75]);
+    assert.deepEqual(n,[9,117,111]);
     await p.click('[data-g1t="mid"]');assert.match(await a.text('.g1thead'),/Midterm · 22\. 10\.\s*Opakovací test/);
-    assert.deepEqual(await p.$$eval('[data-g1g]',b=>b.map(x=>x.textContent)),['Celý test (34)','Z testu (24)','Nové věty (10)']);
+    assert.deepEqual(await p.$$eval('[data-g1g]',b=>b.map(x=>x.textContent)),['Celý test (38)','Z testu (24)','Nové věty (14)']);
     // only the new sentences: the list shows that group alone
     await p.click('[data-g1g="n"]');assert.deepEqual(await p.$$eval('[data-g1s]',d=>d.map(x=>x.dataset.g1s)),['n']);
-    assert.equal(await p.$$eval('[data-g1s="n"] .ge',e=>e.length),10);
+    assert.equal(await p.$$eval('[data-g1s="n"] .ge',e=>e.length),14);
     assert.equal(await p.getAttribute('[data-g1g="n"]','aria-pressed'),'true');
     noErrors(a)}finally{await a.close()}
 }],

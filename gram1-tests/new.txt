@@ -6,6 +6,10 @@ Test 1|Pan Wang není Američan, je Číňan.|王先生 不 是 美国人 ， �
 Test 1|Ty jsi student? Ano, jsem student.|你 是 学生 吗 ？ 是 ， 我 是 学生 。
 Test 1|Učitel Li je také Číňan.|李老师 也 是 中国人 。
 Test 1|Jmenuji se Li You, nejsem slečna Wang.|我 叫 李友 ， 我 不 是 王小姐{Wáng xiǎojiě} 。
+Test 1|Jmenuji se Wang Peng, jsem vysokoškolák a obor mám informatiku.|我 叫 王朋 ， 我 是 大学生 ， 我 的 专业 是 电脑 。
+Test 1|Tvůj lékař se taky jmenuje Wang? Ne, jmenuje se Li.|你 的 医生 也 姓 王 吗 ？ 不 是 ， 他 姓 李 。
+Test 1|Promiňte, je to tvůj mobil? Ne, je mého spolužáka.|请 问 ， 这 是 你 的 手机 吗 ？ 不 是 ， 是 我 同学 的 。
+Test 1|On není prodavač, je manažer.|他 不 是 售货员 ， 他 是 经理 。
 Test 2|Tohle je fotka tvé rodiny?|这 是 你 家 的 照片 吗 ？
 Test 2|Kdo je tohle? To je můj starší bratr.|这 是 谁 ？ 这 是 我 哥哥 。
 Test 2|Moje starší sestra je lékařka, a tvoje?|我 姐姐 是 医生 ， 你 姐姐 呢 ？
@@ -14,6 +18,10 @@ Test 2|Můj tatínek i maminka jsou oba právníci.|我 爸爸 妈妈 都 是 �
 Test 2|Tvůj mladší bratr je vysokoškolák? Není.|你 弟弟 是 大学生 吗 ？ 不 是 。
 Test 2|Nemám staršího bratra, mám dva mladší bratry.|我 没 有 哥哥 ， 我 有 两 个 弟弟 。
 Test 2|To není moje fotka, je mé starší sestry.|那 不 是 我 的 照片 ， 是 我 姐姐 的 。
+Test 2|Mají všichni tví spolužáci počítač? Ne všichni, dva nemají.|你 的 同学 都 有 电脑 吗 ？ 不 都 有 ， 有 两 个 没 有 。
+Test 2|Všichni jsou studenti naší školy.|他们 都 是 我们 学校 的 学生 。
+Test 2|Kolik máš svetrů? Dva, jeden červený a jeden černý.|你 有 几 件 毛衣 ？ 我 有 两 件 ， 一 件 红 的 ， 一 件 黑 的 。
+Test 2|Co dělá tvoje starší sestra? Pracuje v knihovně.|你 姐姐 做 什么 工作 ？ 她 在 图书馆 工作 。
 Test 3|Kolikátého je dnes? Dnes je dvanáctého září.|今天 几 月 几 号 ？ 今天 九月 十二{shí'èr} 号 。
 Test 3|Tvoje narozeniny jsou ve čtvrtek?|你 的 生日 是 星期四 吗 ？
 Test 3|Kolik let je tvému mladšímu bratrovi? Je mu dvanáct.|你 弟弟 多大{duō dà} ？ 他 十二{shí'èr} 岁 。
@@ -22,6 +30,10 @@ Test 3|Ve čtvrtek mám hodně práce, co třeba v pátek?|我 星期四 很 忙
 Test 3|V kolik hodin večeříš? Ve čtvrt na osm.|你 几 点 吃 晚饭 ？ 七 点 一 刻 。
 Test 3|Protože máš dnes narozeniny, zvu tě na večeři.|因为 今天 是 你 的 生日 ， 我 请 你 吃 晚饭 。
 Test 3|Znáš mého spolužáka?|你 认识 我 的 同学 吗 ？
+Test 3|Sejdeme se v sobotu v půl čtvrté odpoledne ve škole, co ty na to?|我们 星期六 下午 三 点 半 在 学校 见面 ， 怎么样 ？
+Test 3|Kdy máš narozeniny? Chci ti dát nějaké oblečení.|你 的 生日 是 几 月 几 号 ？ 我 想 送 你 一 件 衣服 。
+Test 3|Poletíš do Pekingu letadlem, nebo pojedeš vlakem?|你 坐 飞机 还是 坐火车 去 北京 ？
+Test 3|Dnešních úkolů je moc, jsem strašně unavený.|今天 的 功课 太 多 了 ， 我 太 累 了 。
 Test 4|Co rád děláš o víkendu?|你 周末 喜欢 做 什么 ？
 Test 4|O víkendu často hraju míčové hry.|我 周末 常常 打球 。
 Test 4|Chceš jít večer do kina?|你 晚上 想 去 看 电影 吗 ？
@@ -30,6 +42,10 @@ Test 4|Občas si zpívám, občas poslouchám hudbu.|我 有的 时候 唱歌 �
 Test 4|Nemá rád tanec, a proto nechce jít tancovat.|他 不 喜欢 跳舞 ， 所以 不 想 去 跳舞 。
 Test 4|Dlouho jsme se neviděli! Dnes platím já.|好久 不 见 ！ 今天 我 请客 。
 Test 4|Rád čteš, nebo se díváš na televizi?|你 喜欢 看 书 还是 看 电视 ？
+Test 4|Někteří spolužáci rádi surfují na internetu, jiní hrají míčové hry.|有的 同学 喜欢 上网 ， 有的 喜欢 打球 。
+Test 4|Myslím, že jezdit metrem je pohodlné.|我 觉得 坐 地铁 很 方便 。
+Test 4|Protože zítra píšu test, dnes večer nechci jít tancovat.|因为 明天 考试 ， 所以 今天 晚上 我 不 想 去 跳舞 。
+Test 4|Co obvykle děláš o víkendu? Často chodím s kamarády po obchodech.|周末 你 常常 做 什么 ？ 我 常常 跟 朋友 去 逛街 。
 Midterm|Vypil jsem šálek čaje.|我 喝 了 一 杯 茶 。
 Midterm|Až vypiju kávu, půjdu do knihovny.|我 喝 了 咖啡 就 去 图书馆 。
 Midterm|Včera jsem šel domů až v jedenáct.|我 昨天 十一{shíyī} 点 才 回家 。
@@ -40,6 +56,10 @@ Midterm|Kde rád čteš? V knihovně.|你 喜欢 在 哪儿 看 书 ？ 在 图�
 Midterm|Pojďme si spolu popovídat.|我们 一起 聊天儿 吧 。
 Midterm|Co si dáš, kávu, nebo čaj?|你 要 喝 咖啡 还是 茶 ？
 Midterm|Dovolte, abych vás představil: tohle je můj spolužák.|我 介绍 一下 ， 这 是 我 同学 。
+Midterm|Včera jsem si v obchodě koupil pár bot.|我 昨天 在 商店 买 了 一 双 鞋 。
+Midterm|Po vyučování půjdu hned do jídelny na oběd.|下 了 课 我 就 去 餐厅 吃 午饭 。
+Midterm|Na kolej se vrátila až ve dvanáct v noci.|她 晚上 十二 点 才 回 宿舍 。
+Midterm|Dal bych si trochu koly, a ty?|我 想 喝 一点儿 可乐 ， 你 呢 ？
 Test 6|Zítra máme zkoušku, musím se připravit.|明天 考试 ， 我 得{děi} 准备 一下 。
 Test 6|Nechoď tam, chvilku na mě počkej.|别 去 ， 等 我 一下 。
 Test 6|Můžu za tebou odpoledne přijít? Odpoledne ne, přijď zítra dopoledne.|我 下午 可以 去 找 你 吗 ？ 下午 不 行 ， 你 明天 上午 来 吧 。
@@ -48,6 +68,10 @@ Test 6|Zavolej mi, až se vrátíš.|你 回来 以后 给 我 打电话 。
 Test 6|Chci čaj, ne kávu.|我 要 茶 ， 不 要 咖啡 。
 Test 6|Můžeš mi pomoct procvičit čínštinu?|你 可以 帮 我 练习 中文 吗 ？
 Test 6|Jestli máš čas, sejdeme se zítra.|要是 你 有 时间 ， 我们 明天 见面 吧 。
+Test 6|Nejezdi autem, jeď metrem.|你 别 开车 ， 坐 地铁 吧 。
+Test 6|Zítra je test, musím si zopakovat slovíčka.|明天 有 考试 ， 我 得{děi} 复习 生词 。
+Test 6|Nemusíš platit, dnes zvu já.|你 不用 付钱 ， 今天 我 请客 。
+Test 6|Umí mluvit čínsky, ale ještě neumí psát znaky.|他 会 说 中文 ， 可是 还 不 会 写 汉字 。
 Test 7|Píše znaky velmi pěkně.|他 写 字 写 得 很 好看{hǎokàn} 。
 Test 7|Mluvíš příliš rychle, nerozumím.|你 说话 说 得 太 快 了 ， 我 不 懂 。
 Test 7|Učitel mluví pomalu.|老师 说话 说 得 很 慢 。
@@ -56,6 +80,10 @@ Test 7|Jak se čte tenhle znak?|这个 字 怎么 念 ？
 Test 7|Můžeš mě naučit psát čínské znaky?|你 可以 教 我 写 汉字 吗 ？
 Test 7|Jaktože jdeš tak pozdě?|你 怎么 这么 晚 才 来 ？
 Test 7|Gramatika není těžká, ale znaky jsou těžké.|语法 不 难 ， 可是 汉字 很 难 。
+Test 7|Mluvíš čínsky opravdu dobře!|你 中文 说 得 真 好 ！
+Test 7|Každý den vstává pozdě.|他 每天 起床 起 得 很 晚 。
+Test 7|Jak se píše tenhle znak? Neumím ho napsat.|这个 汉字 怎么 写 ？ 我 不 会 写 。
+Test 7|Jaktože jsi ještě nesešel dolů? Musíme jít.|你 怎么 还 没 下来{xià lai} ？ 我们 得{děi} 走 了 。
 Test 8|Snídám a při tom poslouchám hudbu.|我 一边 吃 早饭 一边 听 音乐 。
 Test 8|Zrovna se sprchuje, zavolej mu za chvilku.|他 正在 洗澡 ， 你 等 一下 给 他 打电话 吧 。
 Test 8|Kromě čínštiny se učím i japonštinu.|除了 中文 以外 ， 我 还 学 日文 。
@@ -64,6 +92,10 @@ Test 8|Už je deset hodin a on ještě nevstal.|已经 十 点 了 ， 他 还 �
 Test 8|Kromě mě už všichni obědvali.|除了 我 以外 ， 大家 都 已经 吃 午饭 了 。
 Test 8|Víš, kde je jeho kolej?|你 知道 他 的 宿舍 在 哪儿 吗 ？
 Test 8|Umíš používat tenhle počítač?|你 会 用 这个 电脑 吗 ？
+Test 8|Zpívá si, když se sprchuje.|他 一边 洗澡 一边 唱歌 。
+Test 8|Co si dáš kromě kávy?|除了 咖啡 以外 ， 你 还 想 喝 什么 ？
+Test 8|Už jsem mu poslal SMS, ale ještě nepřišel.|我 已经 给 他 发短信 了 ， 可是 他 还 没 来 。
+Test 8|Zrovna jsem na internetu, chvilku počkej.|我 正在 上网 ， 你 等 一下 。
 Test 9|Kolik stojí ta košile? Čtyřicet pět yuanů.|这 件 衬衫 多少 钱 ？ 四十五{sìshíwǔ} 块 。
 Test 9|Tyhle kalhoty jsou stejně drahé jako tamty.|这 条 裤子 跟 那 条 一样 贵 。
 Test 9|Ty boty jsou levné, ale velikost nesedí.|这 双 鞋 很 便宜 ， 不过 大小 不 合适 。
@@ -73,3 +105,7 @@ Test 9|Kolik to dělá dohromady?|一共 多少 钱 ？
 Test 9|Jestli ti tahle barva nesedí, můžeš si ji vyměnit.|要是 这个 颜色 不 合适 ， 你 可以 换 一 件 。
 Test 9|Jeho košile má stejnou barvu jako moje.|他 的 衬衫 跟 我 的 颜色 一样 。
 Test 9|Je to sice drahé, ale hezké.|这 件 衣服 虽然 很 贵 ， 可是 很 好看{hǎokàn} 。
+Test 9|Tyhle kalhoty mají stejnou barvu jako tamty, ale velikost je jiná.|这 条 裤子 跟 那 条 裤子 颜色 一样 ， 可是 大小 不 一样 。
+Test 9|Dohromady sto dvacet yuanů. Můžu platit kartou?|一共 一百二十{yìbǎi èrshí} 块 ， 可以 刷卡 吗 ？
+Test 9|Ačkoli jsem unavený, musím jet na letiště.|虽然 我 很 累 ， 可是 我 得{děi} 去 机场 。
+Test 9|Jestli nemáš čas, půjdu sám.|要是 你 没 有 空儿 ， 我 自己 去 。

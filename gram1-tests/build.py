@@ -48,7 +48,7 @@ for f,kind in (('tests.txt','t'),('new.txt','n')):
         ws,ps=words(zh,where)
         st.append([UID[u],kind,n,ws,ps,cz.strip()]+([note.strip()] if note.strip() else []))
 nt=sum(1 for s in st if s[1]=='t');nn=len(st)-nt
-if (nt,nn)!=(117,75):errs.append(f'{nt} test sentences and {nn} new ones (expected 117 and 75)')
+if (nt,nn)!=(117,111):errs.append(f'{nt} test sentences and {nn} new ones (expected 117 and 111)')
 if errs:print('\n'.join(errs));sys.exit(1)
 units=[{'id':i,'n':n,'d':d,**({'mid':1} if i=='mid' else {})} for i,n,d in UNITS]
 head=('/* Gramatika čínštiny 1 – testy: the weekly grammar practice tests of KSCA002 Gramatika čínštiny I ("t") and new practice\n'
