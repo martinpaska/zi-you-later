@@ -1569,3 +1569,7 @@ h2 .xbadge{font-size:.8rem;vertical-align:.3em}
 .g1veil>span{white-space:nowrap}
 .g1tlist .g1tc.open .g1tn{background:var(--sunk)}
 .tcands .chunk.tbest{border:2px solid var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+/* Draw: nothing on the drawing screen can be selected by a long press (iOS would start a text selection while you write);
+   the result below stays selectable */
+.tdmode{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.tdmode #fb{-webkit-user-select:text;user-select:text}
+.tpad,.tpad canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
