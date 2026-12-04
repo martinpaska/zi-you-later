@@ -43,6 +43,34 @@ async function gram1(k0){
   M().querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T_(e.textContent)});
 }
 
+/* ---------- Grammar 1 – tests: the weekly practice tests of the course (Test 1–9, the midterm in the week of Test 5) and new
+   sentences on the same grammar. js/data-gram1.js is built by gram1-tests/build.py and kept apart from the Chinese 1 data:
+   a few words are from outside the textbook, so these sentences never become example sentences of a card.
+   Practice uses the sentence exercises of js/sentences.js on one unit: all of it, the test only, or the new sentences only. ---------- */
+let G1T=null;
+function g1tData(){if(G1T)return G1T;
+  const U=GRAM1T.u.map(u=>({...u,lab:u.n+' · '+u.d,t:[],nw:[]})),by=Object.fromEntries(U.map(u=>[u.id,u]));
+  GRAM1T.st.forEach(([l,k,n,zh,py,cz,note],i)=>{const u=by[l],s={l,ln:u.lab,zh,py,en:cz,id:'g'+i,zht:zh.map(toTrad),n,note:note||'',g1t:true};
+    (k==='t'?u.t:u.nw).push(s);SENTS.set(s.id,s)});
+  return G1T=U}
+function gtests(id0,grp0){
+  const U=g1tData();let u=U.find(x=>x.id===(id0||store.get('ic-g1t','t1')))||U[0];store.set('ic-g1t',u.id);
+  const grp=['all','t','n'].includes(grp0)?grp0:'all',list=grp==='t'?u.t:grp==='n'?u.nw:[...u.t,...u.nw],i=U.indexOf(u),zh=t=>state.script==='t'?toTrad(t):t;
+  const row=s=>`<div class="ge"><div>${s.n?`<span class="g1tn">${esc(s.n)}</span>`:''}<span class="han">${esc(zh(s.zh.join('')))}</span><span class="pyl">${pyHtml(s.py.join(' ').replace(/ ([,.?!:/—“”])/g,'$1'))}</span><span class="en" data-noi18n>${esc(s.en)}</span>${s.note?`<span class="g1nw" data-noi18n>${esc(s.note)}</span>`:''}</div><button class="play" data-ss="${s.id}" aria-label="Play">${PLAY}</button></div>`;
+  const back={back:()=>gtests(u.id,grp),label:'‹ '+u.n};
+  open(bar(0,'','‹ Home')+`<div class="row"><h2>Chinese Grammar I – tests</h2><span class="hint">${u.t.length+u.nw.length} sentences</span></div>
+    <div class="lpick g1tpick" role="group" aria-label="Test">${U.map(x=>`<button data-g1t="${x.id}" aria-pressed="${x===u}"${x.mid?' class="g1tmid"':''}>${x.mid?'Midterm':x.n.replace('Test ','T')}</button>`).join('')}</div>
+    <p class="g1title g1thead"><span>${esc(u.lab)}</span>${u.mid?'<span class="g1tbadge">Review test</span>':''}</p>
+    <div class="seg" role="group" aria-label="Sentences"><button data-g1g="all" aria-pressed="${grp==='all'}">Whole test (${u.t.length+u.nw.length})</button><button data-g1g="t" aria-pressed="${grp==='t'}">From the test (${u.t.length})</button><button data-g1g="n" aria-pressed="${grp==='n'}">New sentences (${u.nw.length})</button></div>
+    <div class="btns g1tbtns"><button class="btn" id="g1tb">Build sentences</button><button class="btn ghost" id="g1tt">Translate into Chinese</button><button class="btn ghost" id="g1tl">Build from listening</button></div>
+    ${[['t','From the test',u.t],['n','New sentences',u.nw]].filter(([k])=>grp==='all'||grp===k).map(([k,h,a])=>`<details class="more gegd" data-g1s="${k}"><summary><span><span>${h}</span> <span class="gcnt">${a.length}</span></span></summary><div class="geg">${a.map(row).join('')}</div></details>`).join('')}
+    <div class="vnav">${i>0?`<button class="btn ghost" data-g1t="${U[i-1].id}">‹ <span>${esc(U[i-1].n)}</span></button>`:'<span></span>'}${i<U.length-1?`<button class="btn ghost" data-g1t="${U[i+1].id}"><span>${esc(U[i+1].n)}</span> ›</button>`:''}</div>
+    <p class="hint">The weekly practice tests of the course Gramatika čínštiny I, with new sentences on the same grammar. A few words are from outside the textbook; the note under a sentence says which.</p>`);
+  M().querySelectorAll('[data-g1t]').forEach(b=>b.onclick=()=>{gtests(b.dataset.g1t,grp);window.scrollTo(0,0)});
+  M().querySelectorAll('[data-g1g]').forEach(b=>b.onclick=()=>gtests(u.id,b.dataset.g1g));
+  $('g1tb').onclick=()=>build(list,false,back);$('g1tt').onclick=()=>translate(list,back);$('g1tl').onclick=()=>build(list,true,back);
+}
+
 /* ---------- Grammar drills: 20 exercises for one grammar point ---------- */
 let GDRILL=null;
 async function loadGdrill(){if(GDRILL)return GDRILL;const r=await fetch(PACK==='hsk1'?'grammar-hsk1.json':HSK?`packs/${PACK}-grammar.json`:'grammar-practice.json');GDRILL=await r.json();return GDRILL}
