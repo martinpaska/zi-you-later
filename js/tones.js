@@ -17,7 +17,7 @@ function tones(level){
     open(tallyBar(qi-score,score,ROUND,(qi+1)+' / '+ROUND)+`<div class="card top-align">
       <div class="seg" role="group" aria-label="Level"><button data-tl="one" aria-pressed="${level==='one'}">Single syllables</button><button data-tl="two" aria-pressed="${level==='two'}">Tone pairs</button></div>
       <p class="eyebrow">${level==='two'?'Which two tones do you hear?':'Which tone do you hear?'}</p>
-      <div style="display:flex;gap:10px;justify-content:center;align-items:center"><button class="play huge" id="tp">${PLAY}Play</button><button class="btn ghost" id="ts" style="flex:none">🐢 Slower</button></div>
+      <div style="display:flex;gap:10px;justify-content:center;align-items:center"><button class="play huge" id="tp">${PLAY}Play</button><button class="btn ghost" id="ts" style="flex:none"><svg class="slowic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l-3 2"/></svg>Slower</button></div>
       <div id="tq" style="width:100%;display:flex;flex-direction:column;gap:10px">${tt.map((_,r)=>`${level==='two'?`<p class="hint" style="margin:0">Syllable ${r+1}</p>`:''}<div class="tones four" data-row="${r}">${[1,2,3,4].map(t=>tb(t,r)).join('')}</div>`).join('')}</div>
       ${nlBtn()}<div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>
       <p class="hint" style="text-align:center">Listen without looking. Keys: ${level==='two'?'press two numbers 1 to 4':'1 to 4 pick a tone'}, R replays.</p>`);

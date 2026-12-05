@@ -17,7 +17,7 @@ function test(){
     <div class="row" style="width:100%"><span>Length</span><div class="seg" role="group" aria-label="Length"><button data-len="quick" aria-pressed="true">Quick · 12</button><button data-len="full" aria-pressed="false">Full · 24</button></div></div>
     <div class="row" style="width:100%"><span>Time limit</span><div class="seg" role="group" aria-label="Time limit"><button data-tl="0" aria-pressed="true">None</button><button data-tl="10" aria-pressed="false">10 min</button><button data-tl="20" aria-pressed="false">20 min</button></div></div>
     <p class="hint">${nC} characters, ${nW} words and ${nS} sentences from the selected lessons.</p>
-    <button class="btn" id="go" ${nC+nW<4?'disabled':''}>Start the test</button></div>`);
+    <button class="btn" id="go" style="width:100%" ${nC+nW<4?'disabled':''}>Start the test</button></div>`);
   let len='quick',tl=0;
   M().querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{len=b.dataset.len;M().querySelectorAll('[data-len]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   M().querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{tl=+b.dataset.tl;M().querySelectorAll('[data-tl]').forEach(x=>x.setAttribute('aria-pressed',x===b))});

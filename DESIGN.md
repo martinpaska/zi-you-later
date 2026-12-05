@@ -230,7 +230,7 @@ Every font size in the app is one of ten steps: **.72 · .8 · .9 · 1 · 1.1 ·
 
 ## Layout
 
-One centred column like a phone app (max-width 680px, 16px side padding with safe-area insets). Home stacks: sticky red header bar → Today's review panel → mode groups (Learn something new / Practise) in a 2-column tile grid. A practice view replaces the home view: back button + split progress bar + tally on top, then one card, then answer buttons. Practice screens fit one phone screen (the flashcard height is `clamp(300px, 100svh − 326px, 480px)` and locked for the deck). Breakpoints: 640px (phone vs wider: phone hides helper hints, wider shows more), 480px and 420px for small phones. Rhythm: 6 / 8 / 12 / 16 / 22px; sections 22px apart, practice screens 12px.
+One centred column like a phone app (max-width 680px, 16px side padding with safe-area insets). Home stacks: sticky red header bar → Your path card ("N / M lessons sealed") → Today's review panel → mode groups (Learn something new / Practise / Courses). Each group shows at most 4 illustrated tiles in a 2-column grid; less-used modes (Match, Tones in words, Twins) sit below as compact rows (72px thumbnail + title + one line). A practice view replaces the home view: back button + split progress bar + tally on top, then one card, then answer buttons. Practice screens fit one phone screen (the flashcard height is `clamp(300px, 100svh − 326px, 480px)` and locked for the deck). Breakpoints: 640px (phone vs wider: phone hides helper hints, wider shows more), 480px and 420px for small phones. Rhythm: 6 / 8 / 12 / 16 / 22px; sections 22px apart, practice screens 12px.
 
 ## Elevation & Depth
 
@@ -255,6 +255,12 @@ Six radii only: **4 · 8 · 12 · 16 · 22px and pill (999px)**, plus 50% for ci
 - **Know / Still learning:** solid green / red pair with ✓ / ✗.
 - **Hover / Focus:** lift by 1–2px, focus ring 2px Seal Red with offset; press scales to .97.
 
+### Selected state
+- Selected pills, tabs and toggles (vocab lesson pills, pīn toggle, test pickers) invert to ink (ink fill, paper text). Red fill is never a selected state; red stays for the next action.
+
+### Translate · Draw (whole sentences)
+- Fits one phone screen: the drawing pad takes the height that is left (200–320px) under the slots, with candidates, a tools row (Undo · Clear · Outline · Play + a ⋯ menu for "Hint: the words" and "Show answer") and a sticky bottom bar holding the single Check button. After Check the pad, slots and tools hide and the result tiles take their place; the next-step buttons move into the sticky bar. On desktop the copy says "draw" with the mouse, never "with your finger".
+
 ### Segmented controls
 - Sunk-grey tray (12px radius, 3px padding) with white pressed segment; used for card direction (中 → EN / EN → 中 / Mix), round length, level, filters.
 
@@ -265,7 +271,7 @@ Six radii only: **4 · 8 · 12 · 16 · 22px and pill (999px)**, plus 50% for ci
 - White, 22px radius, centred content. The flashcard: front = the prompt (handwritten character or English) and a "Tap to flip" hint that disappears after five flips; back = the character in 米字格 cells, pinyin, part of speech, meaning and a round play button.
 
 ### Split progress bar and tally
-- Signature: a 9px bar split red (mistakes) / green (correct) / grey (to go), with a legend "● N Chyby · N Zbývá · N Správně ●" underneath. Used in every practice mode with right/wrong answers.
+- Signature: a 9px bar split red (mistakes) / green (correct) / grey (to go), with a legend "● N Chyby · N Zbývá · N Správně ●" underneath. Used in every practice mode with right/wrong answers. The legend always says Chyby / Správně (never Matched, Knew …), and a screen shows the remaining count once (the bar's "N / M" label), not again in the header or card.
 
 ### Today's review panel
 - Charcoal panel with blush text, three stats (the last links to Progress) and a full-width Seal Red CTA; on first run the stats are replaced by one sentence describing the first session.
@@ -285,6 +291,8 @@ Six radii only: **4 · 8 · 12 · 16 · 22px and pill (999px)**, plus 50% for ci
 
 ### Don't:
 - **Don't** fill a selected option with red or make a skip action the red primary.
+- **Don't** give Seal Red a glow in dark mode, and don't stamp the 完 seal on a failing score (under 60 %).
+- **Don't** use emoji as icons (🐢 → a stroke SVG clock); icons are 1.5–2px stroke SVGs in currentColor.
 - **Don't** add a kicker/eyebrow above a page heading.
 - **Don't** add emoji as icons inside the practice UI; use drawn SVG.
 - **Don't** imply MUNI endorsement, invent testimonials or mention price.

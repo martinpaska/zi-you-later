@@ -115,7 +115,12 @@ function translate(list,o={}){
     for(const st of h.st){g.beginPath();st.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(st.length===1)g.lineTo(st[0][0]+.1,st[0][1]);g.stroke()}}
   function drawPad(inp,s,D){
     const cv=$('tcv'),pad=$('tpad'),cd=$('tcands'),sl=$('tslots'),cells=D.cells;let strokes=[],cur=null,flash=-1;
+    // the pad takes the height that is left on the screen, so the suggestions, the tools and Check stay in view (150–320px)
+    const size=()=>{const card=pad.closest('.card'),below=['tcands','ttools','tbar'].map(id=>{const e=$(id)||M().querySelector('.'+id);return e?e.offsetHeight:0}).reduce((a,b)=>a+b,0);
+      const top=pad.getBoundingClientRect().top+scrollY,room=innerHeight-top-below-44,wide=card?card.clientWidth-36:300;
+      pad.style.width=Math.round(Math.max(200,Math.min(320,wide,room)))+'px'};
     const fit=()=>{const r=pad.getBoundingClientRect(),k=devicePixelRatio||1;cv.width=r.width*k;cv.height=r.height*k;paint()};
+    const onResize=()=>{if(!pad.isConnected){removeEventListener('resize',onResize);return}size();fit()};addEventListener('resize',onResize);
     const paint=()=>{const g=cv.getContext('2d'),k=cv.width/(pad.clientWidth||1);g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,cv.width,cv.height);
       const ink=getComputedStyle(pad).color,bad=getComputedStyle(document.documentElement).getPropertyValue('--bad').trim()||'#b3261e';
       g.lineWidth=Math.max(4,pad.clientWidth/40);g.lineCap=g.lineJoin='round';
@@ -156,7 +161,7 @@ function translate(list,o={}){
     $('tdel').onclick=()=>{if(inp.disabled)return;const hs=cells.map((x,k)=>k).filter(k=>cells[k].han&&cells[k].got);const k=hs.pop();
       if(k!=null){cells[k].got='';cells[k].hw=null;D.cur=k}clear();slots();ghost()};
     $('tout').onclick=()=>{if(inp.disabled)return;D.outl=!D.outl;$('tout').setAttribute('aria-pressed',D.outl);slots();ghost()};
-    fit();slots();suggest();loadStrokes().then(()=>{if(pad.isConnected){suggest();ghost()}}).catch(()=>{});
+    slots();size();fit();suggest();loadStrokes().then(()=>{if(pad.isConnected){suggest();ghost()}}).catch(()=>{});
   }
   /* the result of a drawn sentence: each character as you drew it over the right one, the first wrong one replayed stroke by stroke */
   function drawResult(D){const hs=D.cells.filter(x=>x.han),right=hs.filter(x=>x.got&&toSimp(x.got)===toSimp(x.c)).length,bad=hs.find(x=>!(x.got&&toSimp(x.got)===toSimp(x.c)));
@@ -179,18 +184,21 @@ function translate(list,o={}){
     const D=how==='draw'?{cells:charsOf(s),cur:-1,outl:false,seen:!!again}:null;if(D)D.cur=D.cells.findIndex(x=>x.han);
     open(tallyBar(qi-score,score,qs.length,(qi+1)+' / '+qs.length)+`<div class="card top-align${how==='draw'?' tdmode':''}"><p class="eyebrow">Translate into Chinese · ${s.ln||LNAME(s.l)}</p>
       <p class="meaning" style="font-size:1.25rem;font-weight:700">${esc(s.en)}</p>
-      <button class="play" id="tsp">${PLAY}Hint: listen</button>
-      <div class="seg" role="group" aria-label="Answer with"><button data-how="han" aria-pressed="${how==='han'}">Characters</button><button data-how="py" aria-pressed="${how==='py'}">Pinyin</button><button data-how="draw" aria-pressed="${how==='draw'}">Draw</button></div>
+      <div class="trow"><button class="play" id="tsp">${PLAY}Hint: listen</button>
+      <div class="seg" role="group" aria-label="Answer with"><button data-how="han" aria-pressed="${how==='han'}">Characters</button><button data-how="py" aria-pressed="${how==='py'}">Pinyin</button><button data-how="draw" aria-pressed="${how==='draw'}">Draw</button></div></div>
       ${how==='draw'?`<input id="tin" type="hidden"><div class="tslots" id="tslots" role="group" aria-label="Your sentence"></div>
       <div class="tdraw"><div class="pad tpad" id="tpad"><svg class="guide" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-opacity=".18" stroke-width=".6" stroke-dasharray="2 2" fill="none"><line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></g></svg><svg class="tghost" id="tghost" viewBox="${-PADV} ${-PADV} ${1024+2*PADV} ${1024+2*PADV}" aria-hidden="true"></svg><canvas id="tcv" aria-label="Drawing pad"></canvas>
         <span class="tscount" id="tscount" hidden></span></div></div>
       <p class="ttip" id="ttip" hidden></p>
       <div class="bank tcands" id="tcands" aria-label="Suggestions" aria-live="polite"></div>
-      <div class="ttools" data-i18n-ctx="draw"><button type="button" class="btn ghost" id="tundo" aria-label="Undo stroke"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Stroke</span></button><button type="button" class="btn ghost" id="tclr" aria-label="Clear drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Clear</span></button><button type="button" class="btn ghost" id="tdel" aria-label="Delete last character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m12 9 6 6m0-6-6 6"/></svg><span>Char</span></button><button type="button" class="btn ghost" id="tout" aria-pressed="false" aria-label="Outline hint, half a point"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Outline</span></button></div>`
+      <div class="ttools" data-i18n-ctx="draw"><button type="button" class="btn ghost" id="tundo" aria-label="Undo stroke"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Stroke</span></button><button type="button" class="btn ghost" id="tclr" aria-label="Clear drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Clear</span></button><button type="button" class="btn ghost" id="tdel" aria-label="Delete last character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m12 9 6 6m0-6-6 6"/></svg><span>Char</span></button><button type="button" class="btn ghost" id="tout" aria-pressed="false" aria-label="Outline hint, half a point"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Outline</span></button>
+        <details class="tmore" id="tmore"><summary class="btn ghost" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></summary><div class="tmenu"><button type="button" id="th">Hint: the words</button><button type="button" id="tidk">Show answer</button></div></details></div>
+      <div id="hintbox" class="bank" aria-live="polite"></div>`
       :`<div class="typein"><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${how==='han'?'zh':'en'}" placeholder="${how==='han'?'Type in Chinese, e.g. 你好':'e.g. ni3 hao3'}" aria-label="Your translation"></div>
-      <p class="hint">${how==='han'?'Use your Chinese keyboard. Punctuation and spaces do not matter.':'Type tones as numbers 1–4 and ü as v. Spaces and punctuation do not matter.'}</p>`}
+      <p class="hint">${how==='han'?'Use your Chinese keyboard. Punctuation and spaces do not matter.':'Type tones as numbers 1–4 and ü as v. Spaces and punctuation do not matter.'}</p>
       <div id="hintbox" class="bank" aria-live="polite"></div>
-      <div class="btns"><button class="btn ghost" id="th">Hint</button><button class="btn ghost" id="tidk">Show answer</button><button class="btn" id="tchk">Check</button></div><div id="fb" role="status" aria-live="polite" style="width:100%"></div></div>`);
+      <div class="btns"><button class="btn ghost" id="th">Hint</button><button class="btn ghost" id="tidk">Show answer</button><button class="btn" id="tchk">Check</button></div>`}<div id="fb" role="status" aria-live="polite" style="width:100%"></div>${how==='draw'?'<div class="tbar" id="tbar"><button class="btn" id="tchk">Check</button></div>':''}</div>`);
+    if($('tmore'))$('tmore').addEventListener('click',e=>{if(e.target.closest('.tmenu button'))$('tmore').open=false});
     const inp=$('tin');if(how==='draw')drawPad(inp,s,D);else inp.focus();
     $('tsp').onclick=()=>{if(!inp.disabled)hint=Math.max(hint,1);speakSent(s)};
     M().querySelectorAll('[data-how]').forEach(b=>b.onclick=()=>{how=b.dataset.how;store.set('ic-tmode',how);draw()});
@@ -205,9 +213,12 @@ function translate(list,o={}){
       speakSent(s);
       const R=D?drawResult(D):null;
       const yours=R?'':!give&&!ok&&v.trim()?(how!=='py'?`<p class="hint">Your answer, compared:</p><p class="han tdiff">${diff(strip(v),strip(z.join('')))}</p>`:`<p class="hint">You typed “${esc(v)}”.</p>`):'';
+      const btns=`<div class="btns">${!ok&&!give&&v.trim()?'<button class="btn ghost" id="tovr">Mine is also right</button>':''}${D?'<button class="btn ghost" id="tagain">Try again</button>':''}<button class="btn" id="nx">${qi<qs.length-1?'Next ›':'See result'}</button></div>`;
       $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}${R?' tdres':''}"><h3>${R?`${R.right} of ${R.n} characters right`:ok?(hint?'Correct, with a hint.':'Correct!'):give?'The answer is:':'Not quite. One correct translation is:'}</h3>${R?R.html:''}${rubyHtml(s)}<button class="play" data-ss="${s.id}" style="align-self:center">${PLAY}Play sentence</button>${noteHtml(s)}${yours}
-        <div class="btns">${!ok&&!give&&v.trim()?'<button class="btn ghost" id="tovr">Mine is also right</button>':''}${D?'<button class="btn ghost" id="tagain">Try again</button>':''}<button class="btn" id="nx">${qi<qs.length-1?'Next ›':'See result'}</button></div></div>`;
-      $('fb').scrollIntoView({block:'nearest',behavior:'smooth'});
+        ${D?'':btns}</div>`;
+      // Draw: the result takes the place of the pad, and its buttons the place of Check
+      if(D){M().querySelector('.card').classList.add('tdone');$('tbar').innerHTML=btns;$('tmore').open=false;$('fb').scrollIntoView({block:'start',behavior:MOTION?'smooth':'auto'})}
+      else $('fb').scrollIntoView({block:'nearest',behavior:'smooth'});
       if(R)drawResultOn(D);
       // the characters drawn wrong come back in the review (as Writing does), once you go on; not if your sentence was right after all
       const review=()=>{if(D)D.miss.forEach(x=>grade(x,false))};

@@ -12,7 +12,7 @@ module.exports=[
     for(const l of await a.page.evaluate(()=>Object.keys(GRAMMAR))){await a.page.evaluate(l=>{goHome();grammar(l)},l);
       assert.equal(await a.page.$$eval('.gp',e=>e.length),await a.page.evaluate(l=>GRAMMAR[l].length,l),'points of lesson '+l)}
     await a.page.evaluate(()=>gdrill('5',0));await a.page.waitForTimeout(700);await drill(a);
-    assert.match(await a.text('#mode .score'),/\d+ \/ \d+/);assert.ok(await a.page.$('.rstamp'),'no 完 seal');assert.deepEqual(a.errors,[])}finally{await a.close()}
+    {const m=(await a.text('#mode .score')).match(/(\d+) \/ (\d+)/);assert.ok(m);assert.equal(!!(await a.page.$('.rstamp')),+m[1]>=.6*+m[2],'the 完 seal is only on a passing score ('+m[0]+')')}assert.deepEqual(a.errors,[])}finally{await a.close()}
 }],
 ['Chinese 1 grammar keeps the textbook pages and its own exercises',async t=>{
   const a=await open(t,{pack:'cin1'});

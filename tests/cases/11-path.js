@@ -40,7 +40,7 @@ module.exports=[
   const a=await open(t,{pack:'hsk1'});
   try{await a.page.evaluate(()=>unitRun('1','w1'));const types=await playUnit(a);
     for(const k of ['intro','mc','match','tone','pinyin'])assert.ok(types.includes(k),'no '+k+' exercise in '+types.join(' '));
-    assert.match(await a.text('.udone'),/Lekce 1 · Slova 1.*Podbod hotový!.*\d+ ?%.*správně napoprvé · (\d+ min )?\d+ s/);assert.ok(!/asi \d+ min/.test(await a.text('.udone')),'the time is a guess');assert.ok(await a.page.$('.udone .rstamp'),'no 完 seal');
+    assert.match(await a.text('.udone'),/Lekce 1 · Slova 1.*Podbod hotový!.*\d+ ?%.*správně napoprvé · (\d+ min )?\d+ s/);assert.ok(!/asi \d+ min/.test(await a.text('.udone')),'the time is a guess');{const pc=+(await a.text('.udone')).match(/(\d+) ?%/)[1];assert.equal(!!(await a.page.$('.udone .rstamp')),pc>=60,'the 完 seal is only on a passing score ('+pc+' %)')}
     assert.deepEqual(await a.page.evaluate(()=>state.units),{'hsk1:1':{w1:1}});
     assert.ok(await a.page.evaluate(()=>lessonUnits('1')[0].items.every(seen)),'the words of the unit were not learnt');
     await a.page.click('#unext');await a.page.waitForSelector('.ubar');assert.equal(await a.page.evaluate(()=>unitNow().u.id),'w2');
@@ -167,7 +167,7 @@ module.exports=[
 ['Home shows how many cards are due, and nothing when none are',async t=>{
   const day=864e5,chars=await a0(t),due=Object.fromEntries(chars.slice(0,5).map(c=>['c:'+c[1]+'|'+c[3],{e:2.5,i:3,n:2,lp:0,d:Date.now()-day}]));
   let a=await open(t,{pack:'hsk1',srs:due});
-  try{assert.match(await a.text('#premind'),/Dnes tě čeká 5 kartiček/);await a.page.click('#premind');await a.page.waitForTimeout(300);assert.match(await a.text('#mode'),/zbývá/)}finally{await a.close()}
+  try{assert.match(await a.text('#premind'),/Dnes tě čeká 5 kartiček/);await a.page.click('#premind');await a.page.waitForTimeout(300);assert.match(await a.text('#mode'),/zbývá/i)}finally{await a.close()}
   a=await open(t,{pack:'hsk1'});try{assert.ok(!(await a.page.$('#premind')),'a reminder row with nothing due');noErrors(a)}finally{await a.close()}
 }]];
 // plays a unit to its end, choosing the first answer, typing a wrong pinyin, skipping the writing (a mistake comes back twice at most)
