@@ -86,9 +86,10 @@ function open(html){keyHandler=null;clearInterval(TIMER);stopAudio();
     const r=sc.textContent.match(/^(\d+)\s*\/\s*(\d+)/),pc=sc.textContent.match(/^(\d+)%/);if(r?+r[1]>=.6*+r[2]:pc?+pc[1]>=60:true)confetti()}
 }
 /* the end of a round: a red 完 ("done") seal drops onto the result card, the card shakes once, sparks pop around the seal
-   and the score counts up. Not on a failed Final test; with reduced motion the seal is simply there. */
+   and the score counts up. Not on a failing score (under 60 %) or a failed Final test; with reduced motion the seal is simply there. */
 function roundDone(){
   const sc=M().querySelector('.card .score');if(!sc||M().querySelector('#ftag'))return;const card=sc.closest('.card');if(card.querySelector('.rstamp'))return;
+  {const r=sc.textContent.match(/^(\d+)\s*\/\s*(\d+)/),pc=sc.textContent.match(/^(\d+)%/);if(r?+r[1]<.6*+r[2]:pc?+pc[1]<60:false)return}   // no 完 seal on a failing score
   card.classList.add('rdone');
   card.insertAdjacentHTML('beforeend',`<span class="rstamp" aria-hidden="true" lang="zh-Hans"><span>完</span>${[[-34,-8],[-22,-36],[14,-42],[42,-18],[46,20],[-40,26]].map(([x,y],i)=>`<i class="rspark" style="--x:${x}px;--y:${y}px;animation-delay:${.42+i*.03}s"></i>`).join('')}</span>`);
   if(!MOTION)return;

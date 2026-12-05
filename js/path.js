@@ -44,7 +44,7 @@ function sealHtml(l,cls=''){const m=lessonMeta(l),done=!!sealOf(l),p=lessonInk(l
 function pathHome(){const box=$('pathbox');if(!box)return;box.hidden=false;
   const due=dueAll().length,now=unitNow(),n=now.l,got=PL.filter(x=>sealOf(x.l)).length,ch=SEAL_CHAPTERS.findIndex(c=>c[1].includes(n));
   box.innerHTML=`<h2>Your path</h2><button class="jcard" data-go="album" type="button">${sealHtml(n,'pn')}<span class="jct"><small class="eyebrow">${esc(PATH.story)}</small><b>${esc(`Continue: ${LNAME(n)}`)}</b><small class="jnext">${esc(unitName(n,now.u))}</small>
-      <span class="jbar" aria-hidden="true"><i style="width:${Math.round(got/PL.length*100)}%"></i></span><small><span>${esc(`Chapter ${ch+1}`)}</span> · <span>${esc(SEAL_CHAPTERS[ch][0])}</span> · <span>${esc(`${got} / ${PL.length} seals`)}</span></small></span><span class="go" aria-hidden="true">›</span></button>
+      <span class="jbar" aria-hidden="true"><i style="width:${Math.round(got/PL.length*100)}%"></i></span><small><span>${esc(`Chapter ${ch+1}`)}</span> · <span>${esc(SEAL_CHAPTERS[ch][0])}</span> · <span>${esc(`${got} / ${PL.length} lessons sealed`)}</span></small></span><span class="go" aria-hidden="true">›</span></button>
 ${due?`<button class="premind" id="premind" type="button"><span class="prdot" aria-hidden="true">${due>99?'99+':due}</span><span><b>${esc(due===1?'1 card to review today':`${due} cards to review today`)}</b><small>A few minutes keep them in your head.</small></span><span class="go" aria-hidden="true">›</span></button>`:''}`;
   if($('premind'))$('premind').onclick=()=>review();
   $('rvsec').hidden=true;remindSave();   // Today's review is not a section of Home; cards that are due show as a reminder

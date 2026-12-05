@@ -59,7 +59,7 @@ module.exports=[
     await p.click('#home [data-mode="gtests"]');await p.waitForSelector('.g1tpick');assert.match(await a.text('#mode h2'),/Chinese Grammar I – tests/);
     await p.click('[data-g1t="t9"]');await p.click('#g1tt');await p.waitForSelector('#tin');
     assert.match(await a.text('#mode .eyebrow'),/Translate into Chinese · Test 9 · 19\. 11\./);
-    await p.click('#tidk');await p.waitForSelector('#fb .ruby');
+    await p.evaluate(()=>{const m=document.getElementById('tmore');if(m)m.open=true});await p.click('#tidk');await p.waitForSelector('#fb .ruby');
     await p.evaluate(()=>gtests('t2'));await p.click('#g1tl');await p.waitForSelector('#mode .card');
     noErrors(a)}finally{await a.close()}
 }],
@@ -144,7 +144,7 @@ module.exports=[
   const a=await open(t,{pack:'cin1',lang:'en'});
   try{const p=a.page;
     await p.evaluate(()=>{store.set('ic-tmode','draw');translate(ST.slice(0,3))});await p.waitForSelector('#tslots .tslot');
-    await p.click('#tidk');await p.waitForSelector('.ttiles');
+    await p.evaluate(()=>{const m=document.getElementById('tmore');if(m)m.open=true});await p.click('#tidk');await p.waitForSelector('.ttiles');
     const n=await p.$$eval('#tslots .tslot[data-k]',e=>e.length);assert.equal(await p.$$eval('.ttiles .ttile.bad',e=>e.length),n);
     assert.match(await a.text('#fb h3'),new RegExp(`^0 of ${n} characters right$`));
     await p.click('#nx');await p.click('[data-how="han"]');

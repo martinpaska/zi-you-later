@@ -123,7 +123,7 @@ Object.assign(CS,{"Chinese Phonetics – test":"Fonetika čínštiny – test",
  "Voice and speed":"Hlas a rychlost","Your weak spots":"Tvoje slabá místa",
  "Nothing yet. Your most frequent mix-ups show up here, for example ong → eng.":"Zatím nic. Tady se ukáže, co si nejčastěji pleteš, třeba ong → eng.",
  "Practice tests:":"Zkušební testy:","Reset dictation stats…":"Smazat statistiky diktátu…","Delete the dictation stats?":"Smazat statistiky diktátu?",
- "Start":"Začít","Start the test":"Začít test","100 items":"100 položek",
+ "Start":"Začít","Slower":"Pomaleji","Start the test":"Začít test","100 items":"100 položek",
  "No Chinese voice on this device, so you won't hear anything.":"Na tomhle zařízení chybí čínský hlas, takže nic neuslyšíš.",
  "Mac: System Settings → Accessibility → Spoken Content → System voice → Manage voices → Chinese. Download a voice, then reload this page.":"Mac: Nastavení systému → Zpřístupnění → Mluvený obsah → Systémový hlas → Spravovat hlasy → čínština. Stáhni hlas a pak stránku obnov.",
  "Windows: Settings → Time & language → Speech → Add voices → Chinese (Simplified, China).":"Windows: Nastavení → Čas a jazyk → Řeč → Přidat hlasy → čínština (zjednodušená, Čína).",
@@ -246,6 +246,9 @@ Object.assign(CS,{"Show:":"Zobrazit:","show|Chinese":"Čínsky","show|Pinyin":"P
  "Every box is filled. Check, or tap a box to redraw it.":"Všechny rámečky jsou plné. Zkontroluj, nebo klepni na rámeček a nakresli ho znovu.",
  "dot":"tečka","with a turn":"se zalomením","rising to the right":"zvedá se doprava","horizontal, left to right":"vodorovně, zleva doprava",
  "falling to the right":"šikmo doprava dolů","vertical, top to bottom":"svisle, shora dolů","falling to the left":"šikmo doleva dolů",
+ "More":"Další možnosti","Hint: the words":"Nápověda: slova",
+ "Trace each stroke in order. A hint appears after two misses.":"Obtáhni každý tah ve správném pořadí. Po dvou chybách se ukáže nápověda.",
+ "How well did you remember it? Under each button: when the card comes back.":"Jak dobře sis vzpomněl(a)? Pod každým tlačítkem je, kdy se kartička vrátí.",
  "the right one is":"správně je","↻ Replay":"↻ Přehrát znovu",
  "Draw a whole sentence":"Kreslení celých vět","Translate into Chinese › Draw has a box for every character of the sentence.":"Překlad do čínštiny › Kreslit má rámeček pro každý znak věty.",
  "Sentences › Translate into Chinese › Draw":"Věty › Překlad do čínštiny › Kreslit",
@@ -253,6 +256,7 @@ Object.assign(CS,{"Show:":"Zobrazit:","show|Chinese":"Čínsky","show|Pinyin":"P
  "Outline shows the character faintly, how many strokes it has and where the next stroke starts. It costs half a point.":"Obrys ukáže znak slabě v pozadí, kolik má tahů a kde začíná další tah. Stojí půl bodu.",
  "The result shows your handwriting over the right characters and replays the first wrong one stroke by stroke.":"Výsledek ukáže tvoje písmo nad správnými znaky a první chybný znak přehraje tah po tahu.",
  "Chinese Grammar I – tests: the Czech sentence comes first, and two switches hide the Chinese or the pinyin so you can test yourself.":"Gramatika čínštiny 1 – testy: česká věta je první a dva přepínače skryjí čínštinu nebo pinyin, aby ses mohl(a) vyzkoušet."});
+CS_P.push([/^(\d+) \/ (\d+) lessons sealed$/,(m,a,b)=>`${a} / ${b} lekcí s pečetí`]);
 CS_P.push([/^(\d+) of (\d+) characters right$/,(m,a,n)=>`${a} z ${n} znaků správně`],
  [/^(\d+)\/(\d+) strokes$/,(m,a,n)=>`${a}/${n} ${+n===1?'tah':+n<5?'tahy':'tahů'}`],
  [/^↻ (.+) goes into your character writing review\.$/,(m,c)=>`↻ ${c} se přidá do opakování psaní znaků.`]);
