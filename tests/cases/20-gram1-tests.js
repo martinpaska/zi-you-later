@@ -19,21 +19,24 @@ module.exports=[
   const h=await open(t,{pack:'hsk1',lang:'cs'});
   try{assert.ok(!(await tiles(h.page)).includes('gtests'))}finally{await h.close()}
 }],
-['the units: Test 1–4, Midterm (with a badge), Test 6–9; 117 test sentences and 111 new ones; the two sections and their counts, no filter',async t=>{
+['the units: Test 1–4, Midterm, Test 6–9, the end-of-term test (both review tests with a badge); 145 test sentences and 123 new ones; the two sections and their counts, no filter',async t=>{
   const a=await open(t,{pack:'cin1',lang:'cs'});
   try{const p=a.page;await p.evaluate(()=>store.set('ic-g1t',null));
     await p.click('#home [data-mode="gtests"]');await p.waitForSelector('.g1tpick');
     assert.match(await a.text('#mode h2'),/Gramatika čínštiny 1 – testy/);
-    assert.deepEqual(await p.$$eval('.g1tpick button',b=>b.map(x=>x.textContent)),['T1','T2','T3','T4','Midterm','T6','T7','T8','T9']);
-    assert.deepEqual(await p.$$eval('.g1tpick button.g1tmid',b=>b.map(x=>x.dataset.g1t)),['mid']);
+    assert.deepEqual(await p.$$eval('.g1tpick button',b=>b.map(x=>x.textContent)),['T1','T2','T3','T4','Midterm','T6','T7','T8','T9','Závěrečný']);
+    assert.deepEqual(await p.$$eval('.g1tpick button.g1tmid',b=>b.map(x=>x.dataset.g1t)),['mid','fin']);
     assert.match(await a.text('.g1thead'),/^Test 1 · 24\. 9\.$/);assert.equal(await p.$('.g1tbadge'),null,'a badge on a weekly test');
     assert.equal(await p.$('[data-g1g]'),null,'the filter Celý test / Z testu / Nové věty is still there');
     const secs=()=>p.$$eval('[data-g1s]',d=>d.map(x=>[x.dataset.g1s,x.querySelector('h3').textContent.replace(/\s+/g,' ').trim(),x.querySelectorAll('.ge').length]));
     assert.deepEqual(await secs(),[['t','Z testu 9',9],['n','Nové věty 12',12]]);assert.match(await a.text('#mode .row .hint'),/21 vět/);
     const n=await p.evaluate(()=>{const U=g1tData();return [U.length,U.reduce((s,u)=>s+u.t.length,0),U.reduce((s,u)=>s+u.nw.length,0)]});
-    assert.deepEqual(n,[9,117,111]);
+    assert.deepEqual(n,[10,145,123]);
     await p.click('[data-g1t="mid"]');assert.match(await a.text('.g1thead'),/Midterm · 22\. 10\.\s*Opakovací test/);
     assert.deepEqual(await secs(),[['t','Z testu 24',24],['n','Nové věty 14',14]]);
+    await p.click('[data-g1t="fin"]');assert.match(await a.text('.g1thead'),/Závěrečný test · 10\. 12\.\s*Opakovací test/);
+    assert.deepEqual(await secs(),[['t','Z testu 26',26],['n','Nové věty 12',12]]);assert.match(await a.text('.vnav'),/‹ Test 9/);
+    await p.click('[data-g1t="mid"]');
     // a card: Czech first, then the characters, the pinyin
     assert.deepEqual(await p.$eval('.g1tc>div',d=>[...d.children].filter(c=>getComputedStyle(c).display!=='none').map(c=>c.className).slice(0,3)),['g1cz','han','pyl']);
     noErrors(a)}finally{await a.close()}
@@ -47,7 +50,7 @@ module.exports=[
     const m=await a.text('#mode .meaning'),t4=await p.evaluate(()=>[...g1tData()[3].t,...g1tData()[3].nw].map(s=>s.en));assert.ok(t4.includes(m),'not a Test 4 sentence: '+m);
     await answer(p);assert.ok(await p.$('#fb .fb.ok'),'the right order was not accepted');
     // a sentence with a note: the note is under the answer
-    await p.evaluate(()=>build(g1tData()[3].t.filter(s=>s.note).slice(0,1),false,{back:()=>gtests('t4'),label:'‹ Test 4'}));await p.waitForSelector('#bk .chunk');
+    await p.evaluate(()=>build(g1tData()[3].t.filter(s=>/není ve slovní zásobě/.test(s.note)).slice(0,1),false,{back:()=>gtests('t4'),label:'‹ Test 4'}));await p.waitForSelector('#bk .chunk');
     await answer(p);assert.match(await a.text('#fb .snote'),/není ve slovní zásobě učebnice/);
     await p.click('#nx');await p.waitForSelector('#sdb');assert.equal(await a.text('#sdb'),'‹ Test 4');
     await p.click('#sdb');await p.waitForSelector('.g1tpick');assert.match(await a.text('.g1thead'),/Test 4/);
@@ -58,7 +61,7 @@ module.exports=[
   try{const p=a.page;
     await p.click('#home [data-mode="gtests"]');await p.waitForSelector('.g1tpick');assert.match(await a.text('#mode h2'),/Chinese Grammar I – tests/);
     await p.click('[data-g1t="t9"]');await p.click('#g1tt');await p.waitForSelector('#tin');
-    assert.match(await a.text('#mode .eyebrow'),/Translate into Chinese · Test 9 · 19\. 11\./);
+    assert.match(await a.text('#mode .eyebrow'),/Translate into Chinese · Test 9 · 3\. 12\./);
     await p.evaluate(()=>{const m=document.getElementById('tmore');if(m)m.open=true});await p.click('#tidk');await p.waitForSelector('#fb .ruby');
     await p.evaluate(()=>gtests('t2'));await p.click('#g1tl');await p.waitForSelector('#mode .card');
     noErrors(a)}finally{await a.close()}

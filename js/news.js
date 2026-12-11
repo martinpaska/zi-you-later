@@ -3,6 +3,10 @@
 /* id: a new id makes the sheet open once after the update; d: the real date shown on the card; t: title.
    The newest entry is the big card on top: art (a home tile's picture), what, where, go (what "Try it" opens). */
 const NEWS=[
+  {id:'2026-12-11-gtests-official',d:'2026-12-11',t:'Chinese Grammar I – tests: the official solutions',art:'gtests',go:()=>gtests('fin'),
+    what:'The answers now follow the official solutions of all the practice tests, and the end-of-term test of 10 December is there too.',
+    where:'Home › Courses › Chinese Grammar I – tests › End-of-term test',
+    items:['Other right answers from the solutions are in the note under a sentence.','The dates of Tests 6–9 are the real ones now, and Test 6 has two more sentences.','The end-of-term test: 26 sentences from the test and 12 new ones.']},
   {id:'2026-12-04-draw',d:'2026-12-04',t:'Draw a whole sentence',art:'write',go:()=>{store.set('ic-tmode','draw');setup('sentences')},
     what:'Translate into Chinese › Draw has a box for every character of the sentence.',
     where:'Sentences › Translate into Chinese › Draw',
