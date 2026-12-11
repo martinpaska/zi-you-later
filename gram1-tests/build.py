@@ -15,9 +15,11 @@ src=open(os.path.join(root,'examples','build.py'),encoding='utf8').read()
 exec(src[:src.index('out=[];errs=[];seen=set()')])   # vocabulary, pinyin and tone-change helpers (only the helpers)
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUN.update({'／':'/','——':'—','“':'“','”':'”'})
-# the order of the units; no Test 5: the midterm was in its week. Dates other than 24. 9. and 22. 10. follow the weekly rhythm.
+# the order of the units and the dates of the official tests (with solutions) of autumn 2026; no Test 5: the midterm was in
+# its week. The midterm and the end-of-term test are review tests (mid: a badge and their own colour); s: the label in the picker.
 UNITS=[('t1','Test 1','24. 9.'),('t2','Test 2','1. 10.'),('t3','Test 3','8. 10.'),('t4','Test 4','15. 10.'),('mid','Midterm','22. 10.'),
-       ('t6','Test 6','29. 10.'),('t7','Test 7','5. 11.'),('t8','Test 8','12. 11.'),('t9','Test 9','19. 11.')]
+       ('t6','Test 6','5. 11.'),('t7','Test 7','12. 11.'),('t8','Test 8','26. 11.'),('t9','Test 9','3. 12.'),('fin','End-of-term test','10. 12.')]
+SHORT={'mid':'Midterm','fin':'Final'}
 UID={n:i for i,n,_ in UNITS}
 # a reading that differs from the Chinese 1 word list on purpose
 POLY_OK={('得','děi'),('觉','jiào')}
@@ -48,9 +50,9 @@ for f,kind in (('tests.txt','t'),('new.txt','n')):
         ws,ps=words(zh,where)
         st.append([UID[u],kind,n,ws,ps,cz.strip()]+([note.strip()] if note.strip() else []))
 nt=sum(1 for s in st if s[1]=='t');nn=len(st)-nt
-if (nt,nn)!=(117,111):errs.append(f'{nt} test sentences and {nn} new ones (expected 117 and 111)')
+if (nt,nn)!=(145,123):errs.append(f'{nt} test sentences and {nn} new ones (expected 145 and 123)')
 if errs:print('\n'.join(errs));sys.exit(1)
-units=[{'id':i,'n':n,'d':d,**({'mid':1} if i=='mid' else {})} for i,n,d in UNITS]
+units=[{'id':i,'n':n,'d':d,**({'mid':1,'s':SHORT[i]} if i in SHORT else {})} for i,n,d in UNITS]
 head=('/* Gramatika čínštiny 1 – testy: the weekly grammar practice tests of KSCA002 Gramatika čínštiny I ("t") and new practice\n'
       '   sentences on the same grammar ("n"). Built by gram1-tests/build.py, do not edit. Kept apart from DATA_CIN1: the sentences\n'
       '   use a few words from outside the textbook and are not Chinese 1 example sentences.\n'
