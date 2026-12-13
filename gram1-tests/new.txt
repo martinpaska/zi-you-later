@@ -109,3 +109,15 @@ Test 9|Tyhle kalhoty mají stejnou barvu jako tamty, ale velikost je jiná.|这 
 Test 9|Dohromady sto dvacet yuanů. Můžu platit kartou?|一共 一百二十{yìbǎi èrshí} 块 ， 可以 刷卡 吗 ？
 Test 9|Ačkoli jsem unavený, musím jet na letiště.|虽然 我 很 累 ， 可是 我 得{děi} 去 机场 。
 Test 9|Jestli nemáš čas, půjdu sám.|要是 你 没 有 空儿 ， 我 自己 去 。
+End-of-term test|Kávu nepiju.|咖啡 我 不 喝 。
+End-of-term test|Ten film jsem už viděl.|那个 电影 我 已经 看 了 。
+End-of-term test|Pojedeme autobusem, nebo taxíkem?|我们 坐 公共汽车 还是 坐 出租汽车 ？
+End-of-term test|V sobotu nebo v neděli půjdu do knihovny.|星期六{xīngqīliù} 或者 星期天{xīngqītiān} 我 去 图书馆 。
+End-of-term test|Dnes nemám čas, přijď zase zítra.|我 今天 没 有 时间 ， 你 明天 再 来 吧 。
+End-of-term test|Včera zase nepřišel.|他 昨天 又 没 来 。
+End-of-term test|Až se vrátím domů, zavolám ti.|我 回 了 家 就 给 你 打电话 。
+End-of-term test|Čím jezdíš do školy? Metrem.|你 怎么 去 学校 ？ 坐 地铁 。
+End-of-term test|Raději pojedu taxíkem.|我 还是 坐 出租汽车 去 吧 。
+End-of-term test|Každý den si procvičuju psaní znaků.|我 每 天 都 练习 写 汉字 。
+End-of-term test|Každou chvíli začne vyučování, pospěšme si!|就要{jiù yào} 上课 了 ， 我们 快 去 吧 ！
+End-of-term test|Mluví čínsky stejně dobře jako jeho učitel.|他 说 中文 说 得 跟 他 的 老师 一样 好 。

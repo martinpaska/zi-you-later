@@ -43,7 +43,8 @@ async function gram1(k0){
   M().querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T_(e.textContent)});
 }
 
-/* ---------- Grammar 1 – tests: the weekly practice tests of the course (Test 1–9, the midterm in the week of Test 5) and new
+/* ---------- Grammar 1 – tests: the official practice tests of the course with their solutions (Test 1–9, the midterm in the week of Test 5,
+   the end-of-term test) and new
    sentences on the same grammar. js/data-gram1.js is built by gram1-tests/build.py and kept apart from the Chinese 1 data:
    a few words are from outside the textbook, so these sentences never become example sentences of a card.
    Practice uses the sentence exercises of js/sentences.js on one whole unit (its test sentences and the new ones). ---------- */
@@ -62,13 +63,13 @@ function gtests(id0){
   const sw=(k,l)=>`<button type="button" class="g1sw" role="switch" data-g1sw="${k}" aria-checked="${on[k]}"><i aria-hidden="true"></i><span>${l}</span></button>`;
   const back={back:()=>gtests(u.id),label:'‹ '+u.n};
   open(bar(0,'','‹ Home')+`<div class="row"><h2>Chinese Grammar I – tests</h2><span class="hint">${list.length} sentences</span></div>
-    <div class="lpick g1tpick" role="group" aria-label="Test">${U.map(x=>`<button data-g1t="${x.id}" aria-pressed="${x===u}"${x.mid?' class="g1tmid"':''}>${x.mid?'Midterm':x.n.replace('Test ','T')}</button>`).join('')}</div>
+    <div class="lpick g1tpick" role="group" aria-label="Test">${U.map(x=>`<button data-g1t="${x.id}" aria-pressed="${x===u}"${x.mid?' class="g1tmid"':''}>${x.s||x.n.replace('Test ','T')}</button>`).join('')}</div>
     <p class="g1title g1thead"><span>${esc(u.lab)}</span>${u.mid?'<span class="g1tbadge">Review test</span>':''}</p>
     <div class="btns g1tbtns"><button class="btn" id="g1tb">Build sentences</button><button class="btn ghost" id="g1tt">Translate into Chinese</button><button class="btn ghost" id="g1tl">Build from listening</button></div>
     <div class="g1show" role="group" aria-label="Show" data-i18n-ctx="show"><span class="g1showl">Show:</span>${sw('zh','Chinese')}${sw('py','Pinyin')}</div>
     <div class="g1tlist${on.zh?'':' nozh'}${on.py?'':' nopy'}" id="g1tlist">${[['t','From the test',u.t],['n','New sentences',u.nw]].filter(([,,a])=>a.length).map(([k,h,a])=>`<section class="g1sec" data-g1s="${k}"><h3 class="gegh"><span>${h}</span> <span class="gcnt">${a.length}</span></h3><div class="geg">${a.map(row).join('')}</div></section>`).join('')}</div>
     <div class="vnav">${i>0?`<button class="btn ghost" data-g1t="${U[i-1].id}">‹ <span>${esc(U[i-1].n)}</span></button>`:'<span></span>'}${i<U.length-1?`<button class="btn ghost" data-g1t="${U[i+1].id}"><span>${esc(U[i+1].n)}</span> ›</button>`:''}</div>
-    <p class="hint">The weekly practice tests of the course Gramatika čínštiny I, with new sentences on the same grammar. A few words are from outside the textbook; the note under a sentence says which.</p>`);
+    <p class="hint">The practice tests of the course Gramatika čínštiny I with their official solutions, and new sentences on the same grammar. The note under a sentence gives other right answers, and says which words are from outside the textbook.</p>`);
   const L=$('g1tlist');
   // with Chinese hidden, every card is a button that shows its characters and pinyin (and hides them again)
   const cardsA11y=()=>L.querySelectorAll('.g1tc').forEach(c=>{if(on.zh){c.removeAttribute('role');c.removeAttribute('tabindex');c.removeAttribute('aria-expanded');c.classList.remove('open')}

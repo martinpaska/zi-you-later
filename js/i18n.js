@@ -232,6 +232,15 @@ Object.assign(CS,{"Can't listen now":"Teď nemůžu poslouchat","Listening exerc
  "Studying on the bus every day? Switch them off for good in Settings › Sound. The Final test and the practice tests always keep the listening.":"Učíš se každý den v autobuse? Vypni je natrvalo v Nastavení › Zvuk. Finální test a cvičné testy si poslech nechávají vždycky.",
  "A lesson, Learn, or the listening trainers":"Lekce, Učení nebo poslechová cvičení"});
 /* Czech for Chinese Grammar I – tests (js/grammar.js, gtests) */
+Object.assign(CS,{"End-of-term test":"Závěrečný test","Final":"Závěrečný","‹ End-of-term test":"‹ Závěrečný test",
+ "The practice tests with their official solutions, and new sentences":"Cvičné testy s oficiálním řešením a nové věty",
+ "The practice tests of the course Gramatika čínštiny I with their official solutions, and new sentences on the same grammar. The note under a sentence gives other right answers, and says which words are from outside the textbook.":"Cvičné testy z předmětu Gramatika čínštiny I s oficiálním řešením a nové věty na stejnou gramatiku. Poznámka pod větou uvádí další správné odpovědi a která slova nejsou z učebnice.",
+ "Chinese Grammar I – tests: the official solutions":"Gramatika čínštiny 1 – testy: oficiální řešení",
+ "The answers now follow the official solutions of all the practice tests, and the end-of-term test of 10 December is there too.":"Odpovědi teď odpovídají oficiálnímu řešení všech cvičných testů a přibyl i závěrečný test z 10. prosince.",
+ "Home › Courses › Chinese Grammar I – tests › End-of-term test":"Domů › Předměty › Gramatika čínštiny 1 – testy › Závěrečný test",
+ "Other right answers from the solutions are in the note under a sentence.":"Další správné odpovědi z řešení jsou v poznámce pod větou.",
+ "The dates of Tests 6–9 are the real ones now, and Test 6 has two more sentences.":"Testy 6–9 mají správná data a Test 6 má o dvě věty víc.",
+ "The end-of-term test: 26 sentences from the test and 12 new ones.":"Závěrečný test: 26 vět z testu a 12 nových."});
 Object.assign(CS,{"Chinese Grammar I – tests":"Gramatika čínštiny 1 – testy","The weekly practice tests and the midterm, with new sentences":"Týdenní cvičné testy a midterm, k tomu nové věty",
  "Review test":"Opakovací test","From the test":"Z testu","New sentences":"Nové věty","Midterm":"Midterm",
  "The weekly practice tests of the course Gramatika čínštiny I, with new sentences on the same grammar. A few words are from outside the textbook; the note under a sentence says which.":"Týdenní cvičné testy z předmětu Gramatika čínštiny I a k nim nové věty na stejnou gramatiku. Pár slov není z učebnice; která, to říká poznámka pod větou.",

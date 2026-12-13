@@ -7,12 +7,12 @@ const PUNCT=/^(?:[，。？！、：／“”]|—+)$/;
 const sents=()=>G.st.map(([u,k,n,zh,py,cz,note])=>({u,k,n,zh:[...zh],py:[...py],cz,note}));   // (copied: arrays made inside the vm have another prototype)
 
 module.exports=[
-['9 units in order (no Test 5, the midterm in its place), 117 sentences from the tests and 111 new ones',()=>{
-  assert.deepEqual([...G.u.map(u=>u.n+' · '+u.d)],['Test 1 · 24. 9.','Test 2 · 1. 10.','Test 3 · 8. 10.','Test 4 · 15. 10.','Midterm · 22. 10.','Test 6 · 29. 10.','Test 7 · 5. 11.','Test 8 · 12. 11.','Test 9 · 19. 11.']);
-  assert.deepEqual([...G.u.filter(u=>u.mid).map(u=>u.id)],['mid']);
+['10 units in order with the dates of the official tests (no Test 5, the midterm in its place; the end-of-term test last), 145 sentences from the tests and 123 new ones',()=>{
+  assert.deepEqual([...G.u.map(u=>u.n+' · '+u.d)],['Test 1 · 24. 9.','Test 2 · 1. 10.','Test 3 · 8. 10.','Test 4 · 15. 10.','Midterm · 22. 10.','Test 6 · 5. 11.','Test 7 · 12. 11.','Test 8 · 26. 11.','Test 9 · 3. 12.','End-of-term test · 10. 12.']);
+  assert.deepEqual([...G.u.filter(u=>u.mid).map(u=>u.id+':'+u.s)],['mid:Midterm','fin:Final']);
   const S=sents(),count=(u,k)=>S.filter(s=>s.u===u&&s.k===k).length;
-  assert.equal(S.filter(s=>s.k==='t').length,117);assert.equal(S.filter(s=>s.k==='n').length,111);
-  assert.deepEqual([...G.u.map(u=>[count(u.id,'t'),count(u.id,'n')])],[[9,12],[12,12],[12,12],[12,12],[24,14],[12,12],[12,12],[12,12],[12,13]]);
+  assert.equal(S.filter(s=>s.k==='t').length,145);assert.equal(S.filter(s=>s.k==='n').length,123);
+  assert.deepEqual([...G.u.map(u=>[count(u.id,'t'),count(u.id,'n')])],[[9,12],[12,12],[12,12],[12,12],[24,14],[14,12],[12,12],[12,12],[12,13],[26,12]]);
   for(const s of S){assert.ok(G.u.some(u=>u.id===s.u),'unknown unit '+s.u);assert.ok(s.cz,'no Czech: '+s.zh.join(''));assert.equal(s.k==='t',!!s.n,'a test sentence has its number, a new one none: '+s.zh.join(''))}
 }],
 ['every word has its pinyin; the polyphones are read as taught (得 děi/de, 觉 jiào/jué, 还, 了, 行, 便宜, 为什么)',()=>{
@@ -30,7 +30,7 @@ module.exports=[
 }],
 ['the sentences are not Chinese 1 data: those with words from outside the textbook are not in DATA_CIN1 or examples.json, and no Chinese 1 build script or card reads them',()=>{
   const OUT=['笨','桌子','斤','包','这些','捷克','本','高','汉语'];   // (a few new sentences are the same as Chinese 1 ones, which is fine)
-  const S=new Set(sents().filter(s=>s.zh.some(w=>OUT.includes(w))).map(s=>s.zh.join('')));assert.equal(S.size,13);
+  const S=new Set(sents().filter(s=>s.zh.some(w=>OUT.includes(w))).map(s=>s.zh.join('')));assert.equal(S.size,17);
   const ex=JSON.parse(fs.readFileSync(path.join(ROOT,'examples.json'),'utf8'));
   assert.deepEqual(Array.from(CIN1.st,s=>s[1].join('')).filter(z=>S.has(z)),[]);assert.deepEqual(ex.map(s=>s[1].join('')).filter(z=>S.has(z)),[]);
   for(const f of ['examples/build.py','grammar1/build.py','grammar-practice/build.py','reading/build.py'])
